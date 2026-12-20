@@ -24,6 +24,8 @@ All facts were first checked against primary sources on 19 December 2026, and th
 1. Open `ai-security-fundamentals.html` in any modern browser (Chrome, Edge, Safari or Firefox).
 2. That's it. There is no install and no server, and it makes no network calls.
 
+**Prefer to read offline or print?** `ai-security-fundamentals.pdf` (211 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the same reference content: credentials, modules, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards and the interactive tools work only in the app.
+
 Your progress is saved only in that browser, in local storage. To move it to another device, use **About & sources → Export progress**, then **Import progress** on the other device.
 
 ---
@@ -91,6 +93,7 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 
 | Where | Keys |
 |---|---|
+| Anywhere | `/` or `Ctrl`/`⌘` + `K` search the whole app · `↑` / `↓` choose · `Enter` open · `Esc` close |
 | Flashcards | `Space` flip · `←` / `→` move · `K` know it · `L` still learning |
 | Quiz and mock exams | `1`–`4` answer · `Enter` next |
 
@@ -156,7 +159,7 @@ The app is built from source parts in `src/`. Edit those, then rebuild:
 cd src
 cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-data.js 02-certs-modules.js 02b-newcerts.js 02c-secai.js 02d-taise.js 02e-crage.js \
     04-glossary.js 04b-glossary2.js 05-quiz.js 05b-quiz2.js 05c-quizfix.js 05d-quiz3.js 05e-quiz4.js 05f-quiz5.js 05g-quiz6.js \
-    07-features.js 07b-newcerts.js 07c-atlas.js 07d-aigov.js 07e-drills.js 07f-secai.js 07g-prereq.js 07h-labs.js 07i-progress.js 07j-changes.js 07k-taise.js 07l-crage.js 06-app.js \
+    07-features.js 07b-newcerts.js 07c-atlas.js 07d-aigov.js 07e-drills.js 07f-secai.js 07g-prereq.js 07h-labs.js 07i-progress.js 07j-changes.js 07k-taise.js 07l-crage.js 07m-search.js 06-app.js \
     > ../ai-security-fundamentals.html
 ```
 
@@ -186,6 +189,7 @@ cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-
 | `07h-labs.js` | Hands-on tasks (SecAI+-style performance-based practice) |
 | `07i-progress.js` | Weak-areas dashboard |
 | `07j-changes.js` | What's changed page (changelog and watch list) and the printable handbook |
+| `07m-search.js` | App-wide search: index, search dialog and keyboard shortcuts (off during mock and exam-mode quizzes) |
 | `06-app.js` | Helpers, state, router and views. **Must be last**, because it starts the app |
 
 Load order matters:
@@ -194,3 +198,15 @@ Load order matters:
 - `06-app.js` must come last.
 
 When you add questions, give each one a `t` (module id) and a `c` (certs) value. This puts it in the right exam domain for mock exams; `05e-quiz4.js` adds `AAIG` and `ISC2AI` tags to existing questions by rule, `05f-quiz5.js` adds `SECAI`, and `07k-taise.js` adds `TAISE` to every question except audit-technique items. Keep the four options similar in length.
+
+### Rebuilding the PDF and EPUB
+
+The book editions are generated from the built app, so they always match it. The scripts are in `src/book/`. You need Node.js with `playwright-core` and Chrome, Python with `pypdf`, and `pandoc` (3.x).
+
+1. `node gen.js` reads the app's data in Chrome and writes `body.html`.
+2. `node make.js` adds the contents and cover, prints the PDF in Chrome and makes the cover image.
+3. Merge `cover.pdf` and `out.pdf` (for example with `pypdf`, keeping the outline).
+4. Flatten the `<section>` wrappers in `book-epub.html`, then run `pandoc book-epub2.html meta.yaml -t epub3 -o out.epub --toc --toc-depth=2 --split-level=1 --css=epub.css --epub-cover-image=cover.png`.
+5. Check the EPUB with EPUBCheck.
+
+The scripts use paths under `/tmp/book` and `/tmp/pw`, so adjust them for your machine.

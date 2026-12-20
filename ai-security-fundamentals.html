@@ -47,6 +47,21 @@ button{font:inherit;color:inherit}
 main{padding:28px 36px 80px;max-width:1180px;width:100%}
 main:focus{outline:none}
 .topbar{display:none}
+.sr-open{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;margin:0 0 14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:14px;background:var(--card)}
+.sr-open:hover{color:var(--text)} .sr-open:focus-visible{outline:2px solid var(--accent)}
+.sr-open kbd{margin-left:auto;font:12px monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.sr-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;justify-content:center;align-items:flex-start;padding:8vh 14px 14px}
+.sr-box{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);width:min(760px,100%);max-height:80vh;display:flex;flex-direction:column;padding:14px}
+.sr-in{display:flex;gap:8px;align-items:center}.sr-in input{flex:1;min-width:0;font-size:16px}
+.sr-meta{margin:8px 2px}
+.sr-list{overflow:auto;flex:1}
+.sr-item{padding:9px 10px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+.sr-item.on,.sr-item:hover{background:var(--card2);border-color:var(--line)}
+.sr-k{font-size:12px;color:var(--muted)} .sr-t{font-weight:600;margin:1px 0} .sr-s{color:var(--muted)}
+.sr-item mark{background:#f2d27a;color:#14181f;border-radius:2px}
+.sr-ans{margin-top:6px} .sr-right{font-weight:600}
+.sr-flash{outline:3px solid var(--accent);outline-offset:3px;transition:outline-color 1.5s}
+
 h1{font-size:30px;line-height:1.2;margin:0 0 6px}
 h2{font-size:22px;margin:28px 0 10px}
 h3{font-size:17px;margin:20px 0 8px}
@@ -229,10 +244,12 @@ a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.
 <div class="topbar no-print">
   <button class="btn hamb" style="display:inline-block" id="hambBtn" aria-label="Open menu">☰</button>
   <b>AI Security Fundamentals</b>
+  <button class="btn js-search" style="margin-left:auto" aria-label="Search" aria-keyshortcuts="/ Control+K Meta+K">🔍</button>
 </div>
 <div class="app">
   <aside class="side" id="side">
     <div class="brand"><div class="logo">AI</div><div><b>AI Security Fundamentals</b><small>AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 · SecAI+ · TAISE · C|RAGE</small></div></div>
+    <button class="sr-open js-search" aria-keyshortcuts="/ Control+K Meta+K" title="Search the app (/ or Ctrl+K)"><span aria-hidden="true">🔍</span> Search<kbd aria-hidden="true">/</kbd></button>
     <nav class="nav" id="nav" aria-label="Main">
       <button data-view="home"><span class="ico">⌂</span>Dashboard</button>
       <div class="grp">Learn</div>
@@ -4647,6 +4664,7 @@ function progress(el,[cert]){
    WHAT'S CHANGED (app changelog and watch list) and PRINTABLE HANDBOOK
    ============================================================ */
 const CHANGELOG=[
+ ["20 Dec 2026","App-wide search (sidebar button, / or Ctrl/⌘+K) across credentials, modules, frameworks, OWASP, MITRE ATLAS, case studies, drills, glossary and practice questions; off during mock and exam-mode quizzes. PDF and EPUB book editions published."],
  ["20 Dec 2026","EC-Council C|RAGE (Certified Responsible AI Governance & Ethics, exam 612-51) added as the ninth credential: five blueprint domains, 100-question mock, study plan, cheat sheet, prerequisite and module lenses."],
  ["20 Dec 2026","CSA TAISE (Trusted AI Safety Expert) certificate added as the eighth credential: 10 equally weighted modules, 60-question mock, study plan, cheat sheet and module lenses."],
  ["20 Dec 2026","Full re-verification of every page, source link, case study and question: corrected the ETSI publication date (and added EN 304 223), the EchoLeak source credit, AIGP exam facts and prerequisite, Colorado and Council of Europe status, three exam-outline references, and added the September 2026 US \"Super Intelligence\" executive order."],
@@ -4739,6 +4757,121 @@ PREREQ.CRAGE={gate:true,short:"Official training or 2 years in InfoSec",
   GLOSSARY.forEach(g=>{ if(!/\bCRAGE\b/.test(g[2])) g[2]+=" CRAGE"; });
   DRILLS.forEach(d=>{ if(!d.certs.includes("CRAGE")) d.certs.push("CRAGE"); });
 })();
+/* ============================================================
+   APP-WIDE SEARCH: one index over every page's content.
+   Opens with the sidebar button, "/" or Ctrl/⌘+K. Off during a mock exam or exam-mode quiz.
+   ============================================================ */
+const SR={idx:null,sel:0,hits:[],last:null};
+function srText(h){return String(h==null?"":h).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g," ").trim();}
+function srBuild(){
+  const I=[];const add=(kind,title,route,text,extra)=>I.push(Object.assign({kind,title:srText(title),route,text:srText(text)},extra||{}));
+  const H=x=>typeof x==="function"?x():x;
+  CERT_KEYS.forEach(k=>{const c=CERTS[k];add("Credential",c.name+": "+c.full,"study/"+k,[c.facts,c.who,c.mindset,c.domains.map(d=>d.n+" "+d.subs.join(" ")).join(" "),PREREQ[k]?PREREQ[k].text:"",(CHEAT[k]||[]).join(" ")].join(" "));});
+  MODULES.forEach(m=>{add("Module",m.title,"modules/"+m.id,m.summary+" "+m.takeaways.join(" "));
+    m.sections.forEach(s=>add("Module section",s.h,"modules/"+m.id,H(s.html),{sub:m.title,anchor:srText(s.h)}));});
+  AGENTIC.forEach(a=>add("OWASP Agentic",a.code+" "+a.name,"agentic",[a.what,a.example,a.mitigate.join(" ")].join(" "),{anchor:a.code}));
+  LLM10.forEach(r=>add("OWASP LLM",r[0]+" "+r[1],"llm",r[3]+" "+(r[4]||""),{anchor:r[0]}));
+  FRAMEWORKS.forEach(f=>add("Framework",f.name,"frameworks/"+f.id,[f.issuer,f.status,f.summary,H(f.html),f.exam].join(" ")));
+  CASES.forEach(c=>add("Case study",c.title,"cases/"+c.id,[c.where,c.what,c.lessons.join(" "),c.maps.join(" ")].join(" ")));
+  DRILLS.forEach(d=>add("Scenario drill",d.title,"drills/"+d.id,[d.context,d.lesson,d.owasp.join(" ")].join(" ")));
+  (typeof LABS!=="undefined"?LABS:[]).forEach(l=>add("Hands-on task",l.title,"labs/"+l.id,l.intro));
+  const A=ATLAS_DATA;
+  A.tac.forEach(t=>add("ATLAS tactic",t.n,"atlas/"+t.id,t.d,{code:t.id}));
+  Object.entries(A.tech).forEach(([id,t])=>add(t.pa?"ATLAS sub-technique":"ATLAS technique",t.n,"atlas/"+id,t.d,{code:id}));
+  Object.entries(A.mit).forEach(([id,m])=>add("ATLAS mitigation",m.n,"atlas/"+id,m.d||"",{code:id}));
+  Object.entries(A.cs).forEach(([id,c])=>add("ATLAS case study",c.n,"atlas/"+id,c.d||c.s||"",{code:id}));
+  GLOSSARY.forEach(g=>add("Glossary",g[0],"glossary",g[1],{gl:g[0]}));
+  QUIZ.forEach((q,i)=>add("Practice question",q.q,null,q.o.join(" "),{qi:i}));
+  I.forEach(e=>{e.lt=e.title.toLowerCase();e.lx=e.text.toLowerCase();if(e.code)e.lc=e.code.toLowerCase();});
+  return I;
+}
+const SR_RANK={"Credential":0,"Module":1,"Framework":2,"OWASP Agentic":3,"OWASP LLM":3,"Glossary":4,"Case study":5,"Scenario drill":6,"Hands-on task":6,"Module section":7,"ATLAS tactic":8,"ATLAS technique":9,"ATLAS sub-technique":10,"ATLAS mitigation":10,"ATLAS case study":11,"Practice question":12};
+function srSearch(q){
+  if(!SR.idx)SR.idx=srBuild();
+  const toks=q.toLowerCase().split(/\s+/).filter(Boolean);if(!toks.length)return[];
+  const out=[];
+  for(const e of SR.idx){let s=0,ok=true;
+    for(const t of toks){const inT=e.lt.includes(t),inC=e.lc&&e.lc.includes(t),inX=e.lx.includes(t);
+      if(!inT&&!inC&&!inX){ok=false;break;}
+      s+=(inC?30:0)+(inT?(e.lt.startsWith(t)?14:9):0)+(inX?2:0);}
+    if(!ok)continue;
+    const full=toks.join(" ");if(e.lt===full||e.lc===full)s+=40;else if(e.lt.includes(full))s+=10;
+    s-=(SR_RANK[e.kind]||0)*0.6;
+    out.push([s,e]);}
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,60).map(x=>x[1]);
+}
+function srSnip(e,toks){
+  const src=e.text;if(!src)return"";const low=e.lx;let at=-1;
+  for(const t of toks){const i=low.indexOf(t);if(i>=0&&(at<0||i<at))at=i;}
+  const start=Math.max(0,at<0?0:at-60);let s=src.slice(start,start+190);
+  return (start>0?"…":"")+s+(start+190<src.length?"…":"");
+}
+function srHl(s,toks){
+  let h=esc(s);if(!toks.length)return h;
+  const re=new RegExp("("+toks.map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","ig");
+  return h.replace(re,"<mark>$1</mark>");
+}
+function srMockActive(){return typeof QZ!=="undefined"&&QZ.run&&!QZ.run.finished&&(QZ.run.mock||QZ.run.mode==="exam")&&location.hash.startsWith("#/quiz");}
+function openSearch(){
+  if(document.getElementById("srDlg"))return;
+  SR.last=document.activeElement;
+  const d=document.createElement("div");d.id="srDlg";d.className="sr-back no-print";
+  if(srMockActive()){
+    d.innerHTML=`<div class="sr-box" role="dialog" aria-modal="true" aria-labelledby="srT"><h2 id="srT" style="margin:0 0 8px">Search is off during an exam</h2><p class="small">Search would show answers, so it stays off until you finish or leave this mock or exam-mode quiz.</p><button class="btn primary" id="srClose">OK</button></div>`;
+    document.body.appendChild(d);const c=$("#srClose");c.onclick=closeSearch;c.focus();
+    d.addEventListener("click",e=>{if(e.target===d)closeSearch();});d.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="Tab"){e.preventDefault();if(e.key==="Escape")closeSearch();}});return;}
+  d.innerHTML=`<div class="sr-box" role="dialog" aria-modal="true" aria-label="Search the app">
+    <div class="sr-in"><span aria-hidden="true">🔍</span><input id="srQ" type="search" placeholder="Search modules, frameworks, ATLAS, OWASP, glossary, questions…" aria-label="Search the whole app" aria-controls="srList" autocomplete="off" spellcheck="false"><button class="btn" id="srClose" title="Close (Esc)">Close</button></div>
+    <div class="sr-meta small muted" id="srMeta" aria-live="polite">Type at least two letters. Use ↑ ↓ and Enter to open a result.</div>
+    <div id="srList" class="sr-list" role="listbox" aria-label="Results"></div></div>`;
+  document.body.appendChild(d);
+  const inp=$("#srQ");inp.value=SR.q||"";
+  inp.addEventListener("input",()=>{SR.q=inp.value;SR.sel=0;srDraw();});
+  inp.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"){e.preventDefault();SR.sel=Math.min(SR.sel+1,SR.hits.length-1);srMark();}
+    else if(e.key==="ArrowUp"){e.preventDefault();SR.sel=Math.max(SR.sel-1,0);srMark();}
+    else if(e.key==="Enter"){e.preventDefault();if(SR.hits[SR.sel])srOpen(SR.sel);}
+  });
+  $("#srClose").onclick=closeSearch;
+  d.addEventListener("click",e=>{if(e.target===d)closeSearch();});
+  d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();closeSearch();}
+    if(e.key==="Tab"){const f=[...d.querySelectorAll("input,button")].filter(x=>!x.disabled);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+  inp.focus();inp.select();srDraw();
+}
+function closeSearch(){const d=document.getElementById("srDlg");if(d)d.remove();if(SR.last&&SR.last.focus)SR.last.focus();}
+function srDraw(){
+  const q=(SR.q||"").trim();const list=$("#srList"),meta=$("#srMeta");if(!list)return;
+  if(q.length<2){SR.hits=[];list.innerHTML="";meta.textContent="Type at least two letters. Use ↑ ↓ and Enter to open a result.";return;}
+  const toks=q.toLowerCase().split(/\s+/).filter(Boolean);
+  SR.hits=srSearch(q);
+  meta.textContent=SR.hits.length?(SR.hits.length===60?"Top 60 results":SR.hits.length+" result"+(SR.hits.length===1?"":"s")):"No results. Try fewer or different words.";
+  list.innerHTML=SR.hits.map((e,i)=>`<div class="sr-item" role="option" id="sr${i}" data-i="${i}" aria-selected="${i===SR.sel}"><div class="sr-k">${esc(e.kind)}${e.code?` · ${esc(e.code)}`:""}${e.sub?` · ${esc(e.sub)}`:""}</div><div class="sr-t">${srHl(e.title,toks)}</div>${e.text?`<div class="sr-s small">${srHl(srSnip(e,toks),toks)}</div>`:""}<div class="sr-ans" id="sra${i}" hidden></div></div>`).join("");
+  list.querySelectorAll(".sr-item").forEach(el=>el.addEventListener("click",()=>{SR.sel=+el.dataset.i;srMark();srOpen(SR.sel);}));
+  srMark();
+}
+function srMark(){const inp=$("#srQ");document.querySelectorAll("#srList .sr-item").forEach((el,i)=>{const on=i===SR.sel;el.setAttribute("aria-selected",on);el.classList.toggle("on",on);if(on){el.scrollIntoView({block:"nearest"});if(inp)inp.setAttribute("aria-activedescendant",el.id);}});}
+function srOpen(i){
+  const e=SR.hits[i];if(!e)return;
+  if(e.qi!=null){ // practice question: show the answer here instead of leaving the page
+    const q=QUIZ[e.qi],box=$("#sra"+i);if(!box)return;
+    if(!box.hidden){box.hidden=true;return;}
+    box.innerHTML=`<ol type="A" class="small">${q.o.map((o,j)=>`<li${j===q.a?' class="sr-right"':""}>${esc(o)}${j===q.a?" <b>✓ correct</b>":""}</li>`).join("")}</ol><div class="small"><b>Why:</b> ${esc(q.e)}</div>`;
+    box.hidden=false;return;}
+  closeSearch();
+  const go="#/"+e.route;
+  const after=()=>{
+    if(e.gl){const g=$("#gq");if(g){g.value=e.gl;g.dispatchEvent(new Event("input"));}}
+    if(e.anchor){const t=e.anchor.toLowerCase();const el=[...$$("#main h2,#main h3,#main h4,#main td,#main b,#main .card")].find(x=>x.textContent.trim().toLowerCase().startsWith(t));if(el){el.scrollIntoView({block:"start"});el.classList.add("sr-flash");setTimeout(()=>el.classList.remove("sr-flash"),1600);}}
+  };
+  if(location.hash===go){route();after();}else{location.hash=go;setTimeout(after,60);}
+}
+document.addEventListener("keydown",e=>{
+  if(document.getElementById("srDlg")){if(e.key==="Escape"){e.preventDefault();closeSearch();}return;}
+  const typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
+  if((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey)){e.preventDefault();openSearch();}
+  else if(e.key==="/"&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!location.hash.startsWith("#/builder")){e.preventDefault();openSearch();}
+});
+document.querySelectorAll(".js-search").forEach(b=>b.addEventListener("click",openSearch));
 /* ============================================================
    APP
    ============================================================ */
