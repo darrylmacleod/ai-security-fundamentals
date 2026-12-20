@@ -42,11 +42,15 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 | **Architecture diagrams** | An LLM app that retrieves documents and calls tools, and a multi-agent system. Both mark trust boundaries and number each threat point |
 | **Data flow builder** | The AIGov AI governance data flow builder. Draw an AI system's components, flows and zones (personal data, trust boundary, high-risk, human oversight), or start from a template. The Review tab flags gaps with citations to the EU AI Act, GDPR, ISO/IEC 42001 and 27001, NIST AI RMF, OWASP and Canadian privacy law. Saves, opens and exports (governance report, SVG, PNG, JSON). Desktop and tablet; on phones, use Open full screen |
 | **Interactive tools** | EU AI Act classifier, AI risk scenario builder (heat map plus a register with CSV export), and a checklist for new AI uses |
-| **Flashcards** | 133 glossary terms with spaced repetition (1, 3, 7, 14 and 30-day intervals) |
-| **Practice quiz & mock exams** | 281 scenario questions. Practice mode and exam mode, plus **timed mock exams for each cert, weighted by domain**, with a score per domain |
-| **Scenario drills** | 8 hands-on drills on prompt injection and tool abuse: indirect injection with image exfiltration, refund-tool abuse, MCP tool poisoning, a confused-deputy HR bot, a coding agent running a shell command, memory poisoning, a multi-agent payment fraud and system-prompt leakage. Find where the attack enters and where harm happens in a simulated agent trace, pick up to three controls, then replay the attack. The debrief scores you out of 5, labels each control as deterministic, probabilistic or detective, and maps the drill to OWASP and MITRE ATLAS |
-| **Study plans & cheat sheets** | A six-week plan and a printable one-page cheat sheet for each cert |
-| **Glossary** | A searchable version of the 133 terms |
+| **Flashcards** | 165 glossary terms with spaced repetition (1, 3, 7, 14 and 30-day intervals) |
+| **Practice quiz & mock exams** | 335 scenario questions. Practice mode and exam mode, plus **timed mock exams for each cert, weighted by domain**, with a score per domain |
+| **Scenario drills** | 12 hands-on drills: indirect injection with image exfiltration, refund-tool abuse, MCP tool poisoning, a confused-deputy HR bot, a coding agent running a shell command, memory poisoning, a multi-agent payment fraud, system-prompt leakage, RAG poisoning, training-data poisoning, model extraction and denial of wallet. Find where the attack enters and where harm happens in a simulated agent trace, pick up to three controls, then replay the attack. The debrief scores you out of 5, labels each control as deterministic, probabilistic or detective, and maps the drill to OWASP and MITRE ATLAS |
+| **Hands-on tasks** | 5 performance-based tasks in the style of CompTIA SecAI+: read AI gateway logs, configure a gateway policy, match attacks to compensating controls, order an AI incident response, and choose protections for a training data set. Scored with explanations |
+| **Weak areas** | Your quiz and mock results grouped by the exam domains of any cert, with your weakest topics and links to the module, targeted questions and drills |
+| **What's changed** | The app changelog, plus a watch list of upcoming changes (AAIG outline, ISC2 launch, SecAI+ retirement, ATLAS and OWASP releases, EU AI Act milestones) |
+| **Printable handbook** | Every module, exam outline, OWASP list and glossary term on one page, ready to print or save as PDF (about 44 pages) |
+| **Study plans & cheat sheets** | A six-week plan and a printable one-page cheat sheet for each cert, with an eligibility warning up front for certs that have a prerequisite (for example, AAISM needs an active CISM or CISSP) |
+| **Glossary** | A searchable version of the 165 terms |
 
 ### Frameworks covered
 
@@ -96,7 +100,8 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 - **ISC2 AI Security** uses the Pilot Exam Outline effective 26 October 2026: 6 domains (10/17/19/18/19/17%), 160 items in 3 hours, linear. ISC2 will announce the name, pricing and launch after the pilot.
 - **AIGP domain weights** are approximate. They are derived from the question ranges in Body of Knowledge v2.1 (effective 2 February 2026).
 - **AAISM question count and timing** come from training-provider summaries, because ISACA's public pages don't state them. Confirm with ISACA, IAPP or ISC2 before booking.
-- **Mock exam length:** half-length mocks are fully weighted by domain for all seven certs. Full-length mocks are shorter than the real exams because the bank is smaller: 78–88 questions for the ISACA and IAPP certs, and about 137 of the 160 ISC2 items. The SecAI+ full mock is 59 questions in 59 minutes, close to the real 60-question, 60-minute exam, but multiple-choice only: the real exam also has performance-based tasks. The app says when a domain is short.
+- **Mock exam length:** full-length mocks now match each real exam's length and are fully weighted by domain for all seven certs: 90 questions for the ISACA certs, 100 for AIGP, 160 for ISC2 AI Security and 60 for SecAI+. Mocks are multiple-choice only; SecAI+ also has performance-based tasks, which the Hands-on tasks section practises. AAIG uses an even split until ISACA publishes weights.
+- **Accessibility:** checked with axe-core against WCAG 2.1 AA on every view in light and dark mode, with no violations. The embedded data flow builder is a separate tool and was not part of that audit.
 - **Regulatory dates change.** Check the "checked" date on each framework page against the linked source.
 
 ---
@@ -148,8 +153,8 @@ The app is built from source parts in `src/`. Edit those, then rebuild:
 ```bash
 cd src
 cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-data.js 02-certs-modules.js 02b-newcerts.js 02c-secai.js \
-    04-glossary.js 05-quiz.js 05b-quiz2.js 05c-quizfix.js 05d-quiz3.js 05e-quiz4.js 05f-quiz5.js \
-    07-features.js 07b-newcerts.js 07c-atlas.js 07d-aigov.js 07e-drills.js 07f-secai.js 06-app.js \
+    04-glossary.js 04b-glossary2.js 05-quiz.js 05b-quiz2.js 05c-quizfix.js 05d-quiz3.js 05e-quiz4.js 05f-quiz5.js 05g-quiz6.js \
+    07-features.js 07b-newcerts.js 07c-atlas.js 07d-aigov.js 07e-drills.js 07f-secai.js 07g-prereq.js 07h-labs.js 07i-progress.js 07j-changes.js 06-app.js \
     > ../ai-security-fundamentals.html
 ```
 
@@ -162,8 +167,8 @@ cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-
 | `02-certs-modules.js` | Cert outlines and exam facts, the 16 learning modules |
 | `02b-newcerts.js` | AAIG and ISC2 AI Security outlines, module lenses and crosswalk columns |
 | `02c-secai.js` | CompTIA SecAI+ (CY0-001) outline, module lenses and crosswalk column |
-| `04-glossary.js` | Glossary and flashcard terms |
-| `05-quiz.js`, `05b-quiz2.js`, `05d-quiz3.js`, `05e-quiz4.js`, `05f-quiz5.js` | Question bank (`{q, o[4], a, e, c[], t}`) |
+| `04-glossary.js`, `04b-glossary2.js` | Glossary and flashcard terms |
+| `05-quiz.js`, `05b-quiz2.js`, `05d-quiz3.js`, `05e-quiz4.js`, `05f-quiz5.js`, `05g-quiz6.js` | Question bank (`{q, o[4], a, e, c[], t}`) |
 | `05c-quizfix.js` | Revised options that keep the correct answer from standing out by length |
 | `07-features.js` | Case studies, mock exam logic, tools, diagrams, study plans, spaced repetition |
 | `07e-drills.js` | Scenario drills: the control catalog, the 8 drills (trace, entry and harm lines, attack chain, ideal controls, OWASP and ATLAS mappings) and the drill player. Each attack step lists the controls that `stop` it, those that `maybe` catch it, and those that `detect` it |
@@ -171,6 +176,10 @@ cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-
 | `07c-atlas.js` | ATLAS matrix explorer and the auto-linking of ATLAS IDs |
 | `07b-newcerts.js` | Mock exam mapping, study plans and cheat sheets for AAIG and ISC2 AI Security |
 | `07f-secai.js` | Mock exam mapping, study plan and cheat sheet for SecAI+ |
+| `07g-prereq.js` | Exam prerequisites for each cert (checked 20 Dec 2026), shown on the dashboard, study plans and mock exam set-up |
+| `07h-labs.js` | Hands-on tasks (SecAI+-style performance-based practice) |
+| `07i-progress.js` | Weak-areas dashboard |
+| `07j-changes.js` | What's changed page (changelog and watch list) and the printable handbook |
 | `06-app.js` | Helpers, state, router and views. **Must be last**, because it starts the app |
 
 Load order matters:
