@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Security Fundamentals: AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 AI Security · SecAI+ · OWASP</title>
+<title>AI Security Fundamentals: AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 AI Security · SecAI+ · TAISE · OWASP</title>
 <style>
 :root{
   --bg:#0f1420; --bg2:#151b2b; --card:#1a2236; --card2:#202a42; --line:#2c3854;
   --text:#e6eaf3; --muted:#9aa6bf; --faint:#8b97b0;
   --accent:#5aa9ff; --accent2:#7c8cff; --good:#3ecf8e; --bad:#ff6b6b; --warn:#ffb84d;
-  --aaism:#2ec4b6; --aair:#f4a259; --aaia:#b388ff; --aigp:#4f9dff; --aaig:#e9c46a; --isc2:#06d6a0; --secai:#f77f00; --owasp:#ff6b81; --all:#8fa3c7;
+  --aaism:#2ec4b6; --aair:#f4a259; --aaia:#b388ff; --aigp:#4f9dff; --aaig:#e9c46a; --isc2:#06d6a0; --secai:#f77f00; --taise:#48cae4; --owasp:#ff6b81; --all:#8fa3c7;
   --radius:12px; --shadow:0 6px 24px rgba(0,0,0,.25);
   --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -18,7 +18,7 @@
   --bg:#f5f7fb; --bg2:#ffffff; --card:#ffffff; --card2:#f0f3f9; --line:#dde3ee;
   --text:#18202f; --muted:#56627a; --faint:#5f6b82;
   --accent:#1a5fc7; --accent2:#4b5bdc; --good:#0d7a4c; --bad:#b82e2e; --warn:#9a5c00;
-  --aaism:#0b7067; --aair:#9c4f08; --aaia:#7b45d6; --aigp:#1a5fc7; --aaig:#7a5c00; --isc2:#03704f; --secai:#a04a00; --owasp:#b8263f; --all:#5b6c8f;
+  --aaism:#0b7067; --aair:#9c4f08; --aaia:#7b45d6; --aigp:#1a5fc7; --aaig:#7a5c00; --isc2:#03704f; --secai:#a04a00; --taise:#0a6578; --owasp:#b8263f; --all:#5b6c8f;
   --shadow:0 4px 18px rgba(20,30,60,.08);
 }
 *{box-sizing:border-box}
@@ -63,7 +63,7 @@ p{margin:8px 0}
 .card.click{cursor:pointer;transition:transform .12s, border-color .12s}
 .card.click:hover{transform:translateY(-2px);border-color:var(--accent)}
 .tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin:2px 4px 2px 0;white-space:nowrap}
-.t-AAISM{color:var(--aaism)} .t-AAIR{color:var(--aair)} .t-AAIA{color:var(--aaia)} .t-AIGP{color:var(--aigp)} .t-AAIG{color:var(--aaig)} .t-ISC2AI{color:var(--isc2)} .t-SECAI{color:var(--secai)} .t-OWASP{color:var(--owasp)} .t-ALL{color:var(--all)}
+.t-AAISM{color:var(--aaism)} .t-AAIR{color:var(--aair)} .t-AAIA{color:var(--aaia)} .t-AIGP{color:var(--aigp)} .t-AAIG{color:var(--aaig)} .t-ISC2AI{color:var(--isc2)} .t-SECAI{color:var(--secai)} .t-TAISE{color:var(--taise)} .t-OWASP{color:var(--owasp)} .t-ALL{color:var(--all)}
 .bar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;margin:4px 0 10px}
 .bar i{display:block;height:100%}
 .dom{display:flex;justify-content:space-between;gap:8px;font-size:14px}
@@ -157,7 +157,7 @@ mark{background:color-mix(in srgb,var(--warn) 40%,transparent);color:inherit;bor
   .topbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2);position:sticky;top:0;z-index:40}
   main{padding:20px 16px 60px}
   .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mod-wrap{grid-template-columns:1fr}
+  .mod-wrap{grid-template-columns:minmax(0,1fr)}
   .mod-list{position:static;max-height:none;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
   .mod-list button{border:1px solid var(--line);flex:none;max-width:240px;scroll-snap-align:start}
 }
@@ -232,7 +232,7 @@ a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.
 </div>
 <div class="app">
   <aside class="side" id="side">
-    <div class="brand"><div class="logo">AI</div><div><b>AI Security Fundamentals</b><small>AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 · SecAI+</small></div></div>
+    <div class="brand"><div class="logo">AI</div><div><b>AI Security Fundamentals</b><small>AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 · SecAI+ · TAISE</small></div></div>
     <nav class="nav" id="nav" aria-label="Main">
       <button data-view="home"><span class="ico">⌂</span>Dashboard</button>
       <div class="grp">Learn</div>
@@ -438,11 +438,11 @@ const CROSSWALK = [
  ["Deployment decisions and use","3B","2C","2B","IV.A–IV.C"]
 ];
 /* ============================================================
-   FRAMEWORK LIBRARY — verified 19 December 2026 against the source in `url`
+   FRAMEWORK LIBRARY — first verified 19 December 2026, full re-check 20 December 2026, against the source in `url`
    type: law | risk | standard | security | guidance
    ============================================================ */
 const FW_TYPES = {law:"Law and regulation",risk:"Risk and governance framework",standard:"ISO/IEC standard",security:"Security framework and threat knowledge base",guidance:"Security guidance and code of practice"};
-const VERIFIED = "19 December 2026";
+const VERIFIED = "20 December 2026";
 
 const NIST_RMF_CATS = [
  ["GOVERN 1",7,"Policies, processes, procedures and practices across the organization related to the mapping, measuring and managing of AI risks are in place, transparent and implemented effectively."],
@@ -556,13 +556,13 @@ const FRAMEWORKS = [
  <tr><td>Chapter V</td><td>International transfers to AI providers outside the EEA.</td></tr></table></div>`,
  exam:"AIGP Domain II.A. AAIA Domain 1D (privacy and data governance programs)."},
 
-{id:"coe",type:"law",name:"Council of Europe Framework Convention on AI",short:"CETS No. 225",issuer:"Council of Europe",status:"Opened for signature 5 Sep 2024; ratified by the EU 15 May 2026; Canada signed 11 Feb 2025",
+{id:"coe",type:"law",name:"Council of Europe Framework Convention on AI",short:"CETS No. 225",issuer:"Council of Europe",status:"Opened for signature 5 Sep 2024; Canada signed 11 Feb 2025; the EU ratified on 15 May 2026. Not yet in force: as of December 2026 it has 3 Parties (Albania, Bosnia and Herzegovina, EU) and 21 signatories",
  url:"https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence",certs:["AIGP"],
  summary:"The first legally binding international treaty on AI, covering human rights, democracy and the rule of law across the AI life cycle. It is open to non-European states.",
  html:()=>`<ul><li>Applies mainly to public authorities and to private actors acting for them; parties choose how to address other private-sector risks.</li>
  <li>Principles include human dignity and autonomy, transparency and oversight, accountability, equality and non-discrimination, privacy, reliability and safe innovation.</li>
  <li>Requires risk and impact management, remedies, and procedural safeguards.</li>
- <li>Enters into force after five ratifications, including at least three Council of Europe member states. Check the Treaty Office for the current ratification list.</li></ul>`,
+ <li>Enters into force after five ratifications, including at least three Council of Europe member states. In December 2026 it had three Parties, so it was not yet in force. Check the Treaty Office for the current list.</li></ul>`,
  exam:"AIGP may treat it as part of the international governance landscape."},
 
 {id:"canada",type:"law",name:"Canada: AI rules after AIDA",short:"Federal, provincial and sector rules",issuer:"Government of Canada, provinces, OSFI",status:"No comprehensive federal AI act; AIDA (Bill C-27, Part 3) died when Parliament was prorogued on 6 Jan 2025",
@@ -582,9 +582,10 @@ const FRAMEWORKS = [
  url:"https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/",certs:["AIGP"],
  summary:"US AI governance is a patchwork: existing federal law enforced by agencies, a growing set of state laws, and a December 2025 executive order seeking a national framework that pre-empts conflicting state laws.",
  html:()=>`<div class="tbl"><table><tr><th>Instrument</th><th>Key points</th><th>Status</th></tr>
- <tr><td><b>Executive order "Ensuring a National Policy Framework for AI"</b></td><td>Directs a DOJ AI litigation task force to challenge state AI laws, a Commerce review of burdensome state laws, FCC and FTC actions, and conditions on some federal funding. Carves out child safety and state government AI use.</td><td>Signed 11 Dec 2025</td></tr>
+ <tr><td><b>Executive Order 14365 "Ensuring a National Policy Framework for Artificial Intelligence"</b></td><td>Directs a DOJ AI Litigation Task Force to challenge state AI laws, a Commerce review of onerous state laws, FCC and FTC actions, and conditions on some federal funding (including BEAD non-deployment funds). The proposed federal framework would not pre-empt state child-safety laws, AI compute and data-center infrastructure rules, or state government procurement and use of AI.</td><td>Signed 11 Dec 2025</td></tr>
+ <tr><td><b>Executive order "Inaugurating the Era of Super Intelligence"</b></td><td>Terminology only: federal agencies must say "Super Intelligence" (SI) instead of "Artificial Intelligence" (AI) in official communications and non-statutory documents, and the science adviser is to propose a federal definition. It changes no obligations, but new federal publications use the new term (for example NIST's COSIS overlays).</td><td>Signed 29 Sep 2026</td></tr>
  <tr><td><b>Existing federal law</b></td><td>FTC Act (unfair or deceptive practices, "AI washing"), civil rights and fair lending laws (ECOA, Fair Housing Act, Title VII), FCRA; enforced by FTC, EEOC, CFPB and others.</td><td>In force</td></tr>
- <tr><td><b>Colorado SB 26-189</b> (Automated Decision-Making Technology Act)</td><td>Repealed and replaced SB 24-205 before it applied. Notice before a covered tool materially influences a consequential decision, explanation within 30 days of an adverse outcome, correction and human review where commercially reasonable, three-year record keeping; AG enforcement, no new private right of action.</td><td>Signed 14 May 2026; applies from 1 Jan 2027; enforcement subject to a federal court stay and AG rulemaking</td></tr>
+ <tr><td><b>Colorado SB 26-189</b> (Automated Decision-Making Technology Act)</td><td>Repealed and replaced SB 24-205 before it applied. Notice before a covered tool materially influences a consequential decision, explanation within 30 days of an adverse outcome, correction and human review where commercially reasonable, three-year record keeping; enforced by the attorney general only (no private right of action) as a deceptive trade practice, up to $20,000 per violation, with a 60-day cure period.</td><td>Signed 14 May 2026; applies from 1 Jan 2027, provided the attorney general completes rulemaking by then. Enforcement of the old SB 24-205 was suspended by a stipulated federal court order (X.AI v. Weiser, D. Colo., 27 Apr 2026).</td></tr>
  <tr><td><b>California SB 53</b> (Transparency in Frontier AI Act)</td><td>Large frontier developers publish a frontier AI framework and report critical safety incidents; whistleblower protections.</td><td>Effective 1 Jan 2026</td></tr>
  <tr><td><b>California AB 2013; SB 942</b></td><td>Training-data transparency for generative AI developers; AI content detection and disclosure (SB 942 delayed to 2 Aug 2026).</td><td>In force</td></tr>
  <tr><td><b>Texas Responsible AI Governance Act</b></td><td>Bans developing or using AI for restricted purposes (e.g., inciting self-harm, unlawful discrimination); AG enforcement; regulatory sandbox up to 36 months.</td><td>Effective 1 Jan 2026</td></tr>
@@ -728,9 +729,9 @@ const FRAMEWORKS = [
  html:()=>`<div class="grid g4">${[["Secure design","Threat modelling, awareness, choosing models and trade-offs"],["Secure development","Supply chain, asset identification, documentation, technical debt"],["Secure deployment","Infrastructure, model protection, incident management, responsible release"],["Secure operation and maintenance","Monitoring behaviour and inputs, secure updates, information sharing"]].map(x=>`<div class="card"><b>${x[0]}</b><p class="small">${x[1]}</p></div>`).join("")}</div>`,
  exam:"Life-cycle security controls (AAISM 3A, 3B)."},
 
-{id:"ukcode",type:"guidance",name:"UK AI Cyber Security Code of Practice and ETSI TS 104 223",short:"13 baseline principles across 5 life-cycle phases",issuer:"UK DSIT and NCSC; ETSI",status:"UK Code published 31 Jan 2025 (voluntary); ETSI TS 104 223 published 22 May 2025",
+{id:"ukcode",type:"guidance",name:"UK AI Cyber Security Code of Practice and ETSI TS 104 223 / EN 304 223",short:"13 baseline principles across 5 life-cycle phases",issuer:"UK DSIT and NCSC; ETSI",status:"UK Code published 31 Jan 2025 (voluntary); ETSI TS 104 223 V1.1.1 published April 2025 (announced 23 Apr 2025); upgraded to European Standard ETSI EN 304 223 V2.1.1 (2025-12)",
  url:"https://www.ncsc.gov.uk/blog-post/new-etsi-standard-protects-ai-systems-from-evolving-cyber-threats",url2:"https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice",certs:["AAISM"],
- summary:"The UK Code became the basis of an ETSI technical specification of baseline cyber security requirements for AI models and systems.",
+ summary:"The UK Code became the basis of an ETSI technical specification (TS 104 223, with implementation guide TR 104 128) of baseline cyber security requirements for AI models and systems. ETSI later approved the same 13 principles as a full European Standard, EN 304 223.",
  html:()=>`<div class="tbl"><table><tr><th>Phase</th><th>Principle</th></tr>${ETSI13.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("")}</table></div>`,
  exam:"Good checklist for secure life-cycle controls."}
 ];
@@ -746,7 +747,7 @@ const FW_PICKER = [
  ["We build LLM apps or agents","OWASP LLM Top 10 + OWASP Agentic Top 10"],
  ["We run a NIST CSF program and are adding AI","NIST Cyber AI Profile (IR 8596)"],
  ["We are a bank governing models","SR 11-7 / OSFI E-23 model risk management"],
- ["We want a secure life-cycle baseline","NCSC/CISA guidelines; ETSI TS 104 223; ISO/IEC 27090"]
+ ["We want a secure life-cycle baseline","NCSC/CISA guidelines; ETSI EN 304 223 (formerly TS 104 223); ISO/IEC 27090"]
 ];
 
 const FW_CROSS = [
@@ -843,7 +844,7 @@ const CERTS = {
       {n:"2. AI Operations",w:46,subs:["Data management specific to AI","AI solution development methodologies and life cycle","Change management specific to AI","Supervision of AI solutions (outputs, impacts, decisions)","Testing techniques for AI solutions","Threats and vulnerabilities specific to AI","Incident response management specific to AI"]},
       {n:"3. AI Auditing Tools and Techniques",w:21,subs:["Audit planning and design","Audit testing and sampling methodologies","Audit evidence collection techniques","Audit data quality and data analytics","AI audit outputs and reports"]}
     ]},
-  AIGP:{facts:"100 questions (85 scored, 15 unscored) in 3 hours including an optional 15-minute break; about 30% case-study based; scaled 100–500, pass 300 (IAPP candidate handbook).",
+  AIGP:{facts:"100 questions (85 scored, 15 unscored) in 3 hours including an optional 15-minute break; scaled 100–500, pass 300; no prerequisites (IAPP candidate handbook).",
     name:"IAPP AIGP", full:"Artificial Intelligence Governance Professional (BoK v2.1)", color:"var(--aigp)",
     who:"Governance, privacy, legal and compliance professionals who govern AI development and use.",
     mindset:"Think like a governance lead: know which law or standard applies, who the actor is (provider, deployer…), and which life-cycle control or assessment answers the risk.",
@@ -865,7 +866,7 @@ const MODULES = [
  summary:"What AI is, how it is built, and which of its traits make it different to secure and govern than ordinary software.",
  sections:[
  {h:"Types of AI you will be asked about",html:`
- <table><tr><th>Type</th><th>What it does</th><th>Security and governance angle</th></tr>
+ <div class="tbl"><table><tr><th>Type</th><th>What it does</th><th>Security and governance angle</th></tr>
  <tr><td><b>Rule-based / expert systems</b></td><td>Follows hand-written if/then logic.</td><td>Deterministic and explainable; classic change control works.</td></tr>
  <tr><td><b>Supervised learning</b></td><td>Learns a mapping from labelled examples (classification, regression).</td><td>Label quality and poisoning; bias in historic labels.</td></tr>
  <tr><td><b>Unsupervised learning</b></td><td>Finds structure in unlabelled data (clustering, anomaly detection).</td><td>Hard to validate; results need human interpretation.</td></tr>
@@ -874,7 +875,7 @@ const MODULES = [
  <tr><td><b>Generative AI / LLMs</b></td><td>Produces new text, code, images or audio from a prompt.</td><td>Prompt injection, hallucination, data leakage, IP, harmful content.</td></tr>
  <tr><td><b>Foundation / general-purpose models</b></td><td>Large pre-trained models adapted to many tasks.</td><td>Inherited risk from a provider you do not control; GPAI rules in the EU AI Act.</td></tr>
  <tr><td><b>Agentic AI</b></td><td>LLM that plans and takes actions through tools, memory and other agents.</td><td>Excessive agency, tool misuse, identity abuse; see the OWASP Agentic Top 10.</td></tr>
- </table>`},
+ </table></div>`},
  {h:"Why AI needs its own governance",html:`
  <p>AIGP lists the traits that make ordinary IT governance insufficient. Learn them as a set:</p>
  <ul>
@@ -1442,6 +1443,69 @@ const CW_SECAI={
 };
 CROSSWALK.forEach(r=>r.push(CW_SECAI[r[0]]||"—"));
 /* ============================================================
+   CSA TAISE (verified 20 Dec 2026)
+   Sources: cloudsecurityalliance.org/education/taise (modules, exam, price, prerequisites),
+   CSA blog "Introducing TAISE" (22 Oct 2025: launch, open-book unproctored online exam),
+   Credly badge page (80% minimum score), CSA Lab Space draft "TAISE Agentic Body of Knowledge".
+   ============================================================ */
+CERTS.TAISE={facts:"Certificate (not a certification), developed by the Cloud Security Alliance with Northeastern University and launched 22 October 2025. Sold only as a training-and-exam bundle (US$795): 10 self-paced online modules in English, with instructor-led options. Exam: 60 multiple-choice questions (6 per module) in 120 minutes, online, open-book and unproctored; 80% to pass; two attempts included, valid for two years. Passing earns a digital badge and certificate co-issued by CSA and Northeastern.",
+  name:"CSA TAISE", full:"Trusted AI Safety Expert (TAISE) Certificate, from the Cloud Security Alliance and Northeastern University", color:"var(--taise)", status:"Live since Oct 2025",
+  who:"Developers, security architects, compliance officers, auditors and leaders who need a broad, vendor-neutral grounding in AI safety, security and governance, especially in cloud environments.",
+  mindset:"Think broadly and practically across the whole course: each of the 10 modules carries equal weight (6 questions each). Know CSA's own material well, especially the AI Controls Matrix (AICM) and cloud shared-responsibility thinking, alongside NIST AI RMF, ISO standards and MITRE ATLAS. The exam is open-book, so understanding beats memorizing, but 80% is a high bar.",
+  domains:[
+    {n:"Module 1: Introduction to AI",w:10,subs:["AI and machine learning concepts and terminology"]},
+    {n:"Module 2: Generative AI Architecture and Design",w:10,subs:["How generative AI systems are built and composed"]},
+    {n:"Module 3: Generative AI Use Cases and Applications",w:10,subs:["Applications of generative AI, multimodal AI and agents"]},
+    {n:"Module 4: Ethics, Transparency, and Explainability in AI",w:10,subs:["Responsible AI, transparency and explainability"]},
+    {n:"Module 5: AI Model Lifecycle and Threat Taxonomy",w:10,subs:["Life-cycle stages and the threats that apply to each"]},
+    {n:"Module 6: Model Governance, Risk Management, and Compliance",w:10,subs:["Governance, risk management and regulatory compliance for AI"]},
+    {n:"Module 7: Introduction to AI Security and Safety",w:10,subs:["Core AI security and safety concepts, attacks and defenses"]},
+    {n:"Module 8: Cloud and AI Security",w:10,subs:["Securing AI in cloud environments, shared responsibility and supply chain"]},
+    {n:"Module 9: Data Security and Privacy in AI Systems",w:10,subs:["Protecting training, retrieval and inference data; privacy"]},
+    {n:"Module 10: Continuous Learning and Adaptation",w:10,subs:["Monitoring, incident response and keeping controls current"]}
+  ],
+  subsNote:"Module titles are CSA's own (spelling of module 9 lightly normalized). CSA publishes no sub-topics or weights beyond 6 questions per module, so the short descriptions here are this app's summaries. CSA has also published a draft advanced track, the TAISE Agentic Body of Knowledge (seven domains, proposed 120-question exam); it is not yet a launched credential."};
+
+const LENS_TAISE={
+ foundations:"Module 1: AI and ML basics, model types and terminology.",
+ architecture:"Module 2: generative AI architecture and design, including RAG, gateways and guardrails.",
+ genai:"Modules 2 and 7: how generative systems are built, and the attacks and defenses specific to them.",
+ deploy:"Module 3: use cases and applications of generative AI, and choosing appropriate uses.",
+ agentic:"Module 3: agents and multimodal AI as use cases, and the safety questions they raise.",
+ trust:"Module 4: ethics, transparency and explainability.",
+ lifecycle:"Module 5: the model life cycle, with threats mapped to each stage.",
+ threats:"Modules 5 and 7: threat taxonomy (MITRE ATLAS) and core AI security and safety concepts.",
+ governance:"Module 6: model governance, roles and policy.",
+ risk:"Module 6: AI risk management, using NIST AI RMF and the CSA AI Controls Matrix.",
+ law:"Module 6: compliance with AI laws and standards such as the EU AI Act and ISO/IEC 42001.",
+ supply:"Module 8: cloud AI supply chain and shared responsibility across model, platform and application providers (AICM).",
+ secops:"Modules 8 and 10: securing AI workloads in the cloud and monitoring them over time.",
+ data:"Module 9: data security and privacy for training, retrieval and inference data.",
+ incident:"Module 10: incident response and adapting controls as models, threats and rules change.",
+ audit:"Module 6: assurance and compliance evidence, at an introductory level."
+};
+MODULES.forEach(m=>{const l=LENS_TAISE[m.id]; if(!l) return; m.lens.TAISE=l; if(!m.certs.includes("TAISE")) m.certs.push("TAISE");});
+
+/* Crosswalk: TAISE module numbers (column appended after SECAI, matching CERT_KEYS) */
+const CW_TAISE={
+ "Governance, policy and roles":"M6",
+ "Frameworks, laws and regulation":"M6",
+ "AI inventory and asset/data life cycle":"M5, M9",
+ "Risk assessment and treatment":"M6",
+ "Threats and vulnerabilities":"M5, M7",
+ "Vendors and supply chain":"M8",
+ "Security architecture and controls":"M2, M7, M8",
+ "Model selection, training, validation":"M1, M5",
+ "Privacy, ethics, trust, safety":"M4, M9",
+ "Change management":"M10",
+ "Monitoring and supervision of outputs":"M10",
+ "Incident response and continuity":"M10",
+ "Metrics and reporting":"M6",
+ "Audit techniques and evidence":"M6 (introductory)",
+ "Deployment decisions and use":"M3"
+};
+CROSSWALK.forEach(r=>r.push(CW_TAISE[r[0]]||"—"));
+/* ============================================================
    GLOSSARY  [term, definition, certs]
    ============================================================ */
 const GLOSSARY = [
@@ -1553,7 +1617,7 @@ const GLOSSARY = [
  ["Cyber AI Profile","NIST IR 8596: a CSF 2.0 community profile for AI with three focus areas: Secure, Defend, Thwart.","AAISM"],
  ["Digital Omnibus on AI","Regulation (EU) 2026/1744, which amended the EU AI Act: delayed high-risk dates, new prohibitions, reworded AI literacy.","AIGP"],
  ["Direct prompting attack","NIST AI 100-2 term for attacks where the attacker interacts with the model directly through prompts, including jailbreaks.","AAISM"],
- ["ETSI TS 104 223","ETSI technical specification of 13 baseline cyber security principles for AI across five life-cycle phases, based on the UK Code of Practice.","AAISM"],
+ ["ETSI TS 104 223 / EN 304 223","ETSI baseline cyber security requirements for AI: 13 principles across five life-cycle phases, based on the UK Code of Practice. Published as technical specification TS 104 223 (April 2025), then as European Standard EN 304 223 (V2.1.1, 2025-12).","AAISM"],
  ["Evasion (NIST)","Predictive-AI attack class in NIST AI 100-2 that changes inputs at deployment time to cause misclassification.","AAISM AAIA"],
  ["Frontier AI framework","Public document that large frontier developers must publish under California SB 53 describing how they assess and mitigate catastrophic risk.","AIGP"],
  ["GPAI Code of Practice","Voluntary code (July 2025) with transparency, copyright, and safety and security chapters that helps GPAI providers show EU AI Act compliance.","AIGP"],
@@ -2010,7 +2074,7 @@ QUIZ.push(
  a:0,e:"Risk above appetite needs an informed decision at the right authority level; accountability cannot be transferred.",c:["AAIR"],t:"risk"},
 {q:"Which is the BEST source for identifying emerging AI risk scenarios?",
  o:["Threat intelligence, incident databases and regulatory horizon scanning","Last year's risk register without changes","The marketing team's product roadmap only","A single vendor's security white paper"],
- a:0,e:"AAIR task 15 asks you to monitor the landscape for emerging risks using multiple external sources.",c:["AAIR"],t:"risk"},
+ a:0,e:"AAIR domain 3A (risk scenario identification) expects you to monitor the threat and regulatory landscape for emerging risks using multiple external sources.",c:["AAIR"],t:"risk"},
 {q:"What is the PRIMARY purpose of mapping AI risks to an existing control taxonomy?",
  o:["Reuse proven controls and find gaps that need AI-specific controls","Increase the total number of controls in the catalog","Prove that AI has no new risks","Replace the enterprise risk register"],
  a:0,e:"Integration avoids duplication, exposes gaps and keeps reporting consistent.",c:["AAIR"],t:"risk"},
@@ -2022,10 +2086,10 @@ QUIZ.push(
  a:0,e:"BIA quantifies tolerable downtime and impact to set recovery objectives and fallbacks.",c:["AAIR","AAISM"],t:"incident"},
 {q:"Which contract clause BEST addresses the risk that a vendor's generated outputs infringe third-party IP?",
  o:["IP indemnification covering claims arising from outputs","A clause requiring monthly status meetings","A discount for multi-year commitments","A clause on the vendor's office locations"],
- a:0,e:"AAIR task 17: advise on contract terms such as IP and data use; indemnity shares the financial risk.",c:["AAIR","AIGP"],t:"supply"},
+ a:0,e:"AAIR 3E (supply chain risk management) covers contract terms such as IP and data use; indemnity shares the financial risk.",c:["AAIR","AIGP"],t:"supply"},
 {q:"Where should AI risk be considered in the change management process?",
  o:["In the impact assessment before any significant AI change is approved","Only after the change is in production","Only during the annual policy review","Only when an incident has already occurred"],
- a:0,e:"AAIR task 21: include AI risk in change management, before approval.",c:["AAIR","AAIA"],t:"lifecycle"},
+ a:0,e:"AAIR 2C (implementation and maintenance) includes AI risk in change management, assessed before approval.",c:["AAIR","AAIA"],t:"lifecycle"},
 {q:"A model's fairness metric drifts beyond its threshold in production. What should happen FIRST?",
  o:["Trigger the defined response: investigate, notify the owner and apply the treatment plan","Retrain immediately on whatever data is available","Raise the threshold so the alert stops","Wait for the next annual review"],
  a:0,e:"Monitoring thresholds should link to a predefined response with an accountable owner.",c:["AAIR","AIGP"],t:"trust"},
@@ -3365,7 +3429,7 @@ const CASES = [
   lessons:["Process controls beat detection: independent call-back verification and dual approval for payments.","Train staff that video and voice are no longer proof of identity.","Treat urgency plus secrecy as a fraud red flag."],
   maps:["NIST Cyber AI Profile: Thwart","NIST AI 600-1: Information integrity","AAISM 1E incident response; secops module"]},
  {id:"echoleak",year:"2025",title:"EchoLeak: zero-click prompt injection in Microsoft 365 Copilot",
-  where:"Global · Microsoft 365 Copilot",src:"https://arxiv.org/html/2509.10540v1",srcName:"Aim Labs research paper (arXiv 2509.10540); CVE-2025-32711",
+  where:"Global · Microsoft 365 Copilot",src:"https://arxiv.org/html/2509.10540v1",srcName:"Discovered by Aim Labs; case study by Reddy and Gujral, George Washington University (arXiv 2509.10540); CVE-2025-32711",
   what:"Researchers showed that an external email with hidden, business-like instructions could be retrieved by Copilot during a normal query. The injected instructions evaded Microsoft's prompt-injection classifier, used reference-style Markdown to slip past link redaction, and produced an image URL that the client fetched automatically through an allowed Teams endpoint, carrying sensitive data to the attacker. Reported in January 2025, fixed server-side in May 2025, disclosed 11 June 2025; no in-the-wild exploitation reported.",
   lessons:["Anything retrieved into context is an attack vector (indirect prompt injection).","Layer defenses: content isolation, output gating, strict content security policies, egress control.","Limit retrieval scope and log prompts, sources and outbound requests."],
   maps:["OWASP LLM01 Prompt Injection; LLM02 Sensitive Information Disclosure","OWASP ASI01 Agent Goal Hijack","ATLAS AML.T0051 LLM Prompt Injection","NIST AI 100-2: indirect prompt injection"]},
@@ -4359,8 +4423,8 @@ const PREREQ={
   text:"Pilot rules: four years of paid experience in cybersecurity or AI, including two in cybersecurity and one in two or more outline domains. An active CISSP, ISSAP, ISSEP, ISSMP, CCSP or CSSLP meets the requirement, and a relevant degree can count for one year. Final rules will be confirmed at launch.",
   src:"https://www.isc2.org/new-ai-certification"},
  AIGP:{gate:false,short:"No prerequisite",
-  text:"IAPP's AIGP page lists no experience, training or certification requirement to book the exam. Confirm in the current candidate handbook before booking.",
-  src:"https://iapp.org/certify/aigp"},
+  text:"IAPP's AIGP candidate handbook states that there are no prerequisites for the AIGP credential: no required experience, training or other certification.",
+  src:"https://iapp.org/certify/aigp-candidate-handbook"},
  SECAI:{gate:false,short:"No prerequisite (experience recommended)",
   text:"CompTIA sets no prerequisite. It recommends 3–4 years in IT and at least 2 years of hands-on cybersecurity, with Security+, CySA+, PenTest+ or equivalent.",
   src:"https://www.comptia.org/en-us/certifications/secai/"}
@@ -4523,6 +4587,8 @@ function progress(el,[cert]){
    WHAT'S CHANGED (app changelog and watch list) and PRINTABLE HANDBOOK
    ============================================================ */
 const CHANGELOG=[
+ ["20 Dec 2026","CSA TAISE (Trusted AI Safety Expert) certificate added as the eighth credential: 10 equally weighted modules, 60-question mock, study plan, cheat sheet and module lenses."],
+ ["20 Dec 2026","Full re-verification of every page, source link, case study and question: corrected the ETSI publication date (and added EN 304 223), the EchoLeak source credit, AIGP exam facts and prerequisite, Colorado and Council of Europe status, three exam-outline references, and added the September 2026 US \"Super Intelligence\" executive order."],
  ["20 Dec 2026","Expansion: 54 questions to fill short exam domains (every full mock is now fully weighted), 4 new scenario drills, 5 SecAI+-style hands-on tasks, a weak-areas dashboard, 32 glossary terms, this page, a printable handbook and an accessibility pass."],
  ["20 Dec 2026","Exam prerequisites shown on study plans, dashboard cards and mock exam set-up."],
  ["20 Dec 2026","CompTIA SecAI+ (CY0-001) added as the seventh certification, with 27 questions."],
@@ -4546,7 +4612,7 @@ function changes(el){
   const today=new Date(), parse=s=>new Date(s+" UTC");
   const eu=EU_TIMELINE.filter(x=>{const d=parse(x.d);return !isNaN(d)&&d>=today;});
   el.innerHTML=`<h1>What's changed</h1>
-  <p class="lead">What changed in this app, and what to watch for in the outside world. Facts were last checked on ${VERIFIED}; newer items on 20 December 2026.</p>
+  <p class="lead">What changed in this app, and what to watch for in the outside world. Facts were last checked against primary sources on ${VERIFIED}.</p>
   <h2>Coming up: check these before you rely on them</h2>
   <div class="tbl"><table><tr><th>Item</th><th>When</th><th>Why it matters here</th></tr>
    ${WATCH.map(w=>`<tr><td><b>${esc(w.what)}</b><div class="small">${srcLink(w.src,"Source")}</div></td><td class="small">${esc(w.when)}</td><td class="small">${esc(w.why)}</td></tr>`).join("")}
@@ -4561,7 +4627,7 @@ function handbook(el){
   <p class="lead no-print">All modules, exam outlines, the OWASP lists and the glossary on one page. Use your browser's print dialog and choose "Save as PDF" to keep a copy. It runs to many pages.</p>
   <div id="hb" class="handbook">
    <h1>AI Security Fundamentals: handbook</h1>
-   <p class="small">Facts checked ${VERIFIED} (newer items 20 December 2026). An independent study aid, not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, OWASP or MITRE.</p>
+   <p class="small">Facts checked ${VERIFIED}. An independent study aid, not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, OWASP or MITRE.</p>
    <h2>Contents</h2><ol class="small"><li>Certifications</li><li>Learning modules</li><li>OWASP Top 10 for Agentic Applications</li><li>OWASP Top 10 for LLM Applications (2026)</li><li>Glossary</li></ol>
    <h2 class="hb-break">1. Certifications</h2>
    ${CERT_KEYS.map(k=>{const c=CERTS[k];return `<section class="card"><h3>${esc(c.name)}: ${esc(c.full)}</h3><p class="small">${c.facts}</p>${PREREQ[k]?`<p class="small"><b>Prerequisite:</b> ${esc(PREREQ[k].short)}.</p>`:""}<ul class="small">${c.domains.map(d=>`<li><b>${d.n}</b>${c.weightsUnpublished?"":` (${k==="AIGP"?"≈":""}${d.w}%)`}: ${d.subs.join("; ")}</li>`).join("")}</ul><p class="small"><b>Mindset:</b> ${c.mindset}</p></section>`;}).join("")}
@@ -4577,13 +4643,31 @@ function handbook(el){
   $("#hbPrint",el).onclick=()=>window.print();
 }
 /* ============================================================
+   MOCK, STUDY PLAN, CHEAT SHEET, PREREQUISITE AND TAGGING FOR CSA TAISE
+   ============================================================ */
+TOPIC_DOMAIN.TAISE={foundations:0,architecture:1,genai:1,deploy:2,agentic:2,trust:3,lifecycle:4,governance:5,risk:5,law:5,audit:5,threats:6,supply:7,secops:7,data:8,incident:9};
+MOCK_SPEC.TAISE={full:60,min:120,note:"Real exam: 60 multiple-choice questions (6 per module) in 120 minutes, open-book, 80% to pass. This mock follows the same length, time and equal module weighting."};
+PLANS.TAISE=[["Week 1","Modules 1–2: AI basics and generative AI architecture","foundations, architecture → diagrams; glossary"],["Week 2","Modules 3–4: use cases, agents, ethics and explainability","deploy, agentic, trust → OWASP Agentic Top 10; case studies"],["Week 3","Module 5: life cycle and threat taxonomy","lifecycle, threats → MITRE ATLAS matrix; NIST AI 100-2"],["Week 4","Module 6: governance, risk and compliance","governance, risk, law → NIST AI RMF, CSA AICM, ISO 42001, EU AI Act"],["Week 5","Modules 7–9: AI security, cloud and data","genai, supply, data → scenario drills; CSA AICM shared responsibility"],["Week 6","Module 10 and mocks","incident, secops → two 120-minute mocks; aim for 85% or more"]];
+CHEAT.TAISE=["10 modules, 6 questions each: weak modules cost you, so cover all ten evenly.","80% to pass: on 60 questions that means at most 12 wrong.","Open-book: keep your notes and the CSA AICM handy, but don't plan to look up every answer in 120 minutes.","Generative AI architecture: RAG, gateways, guardrails, tools and agents; enforce authorization outside the model.","Threat taxonomy: map attacks to life-cycle stages and to MITRE ATLAS tactics.","Governance and risk: NIST AI RMF (Govern, Map, Measure, Manage), ISO/IEC 42001, EU AI Act tiers.","CSA AI Controls Matrix: 247 control objectives in 18 domains, with ownership split across model, orchestration and application providers and the customer.","Cloud and AI: shared responsibility, supply chain verification, identity and least privilege for AI services.","Data and privacy: classification, minimization, permission-aware retrieval, protection in transit, at rest and in use.","Continuous learning: monitor drift and misuse, rehearse AI incident response, update controls as threats change."];
+PREREQ.TAISE={gate:false,short:"No prerequisite",
+  text:"CSA sets no prerequisite. It recommends basic familiarity with AI, cloud and security concepts, and suggests its CCSK as foundational study.",
+  src:"https://cloudsecurityalliance.org/education/taise"};
+
+/* Tag existing questions and glossary terms. TAISE is broad and introductory, so everything
+   except audit-technique items (sampling, evidence, audit reporting) is in scope. */
+(function(){
+  QUIZ.forEach(q=>{ if(!q.c.includes("TAISE") && q.t!=="audit") q.c.push("TAISE"); });
+  GLOSSARY.forEach(g=>{ if(/\bTAISE\b/.test(g[2])) return; if(!/^(Statistical sampling|Three lines model|Key control indicator)/.test(g[0])) g[2]+=" TAISE"; });
+  DRILLS.forEach(d=>{ if(!d.certs.includes("TAISE")) d.certs.push("TAISE"); });
+})();
+/* ============================================================
    APP
    ============================================================ */
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CERT_KEYS = ["AAISM","AAIR","AAIA","AAIG","AIGP","ISC2AI","SECAI"];
-const TAG_LABEL={ISC2AI:"ISC2 AI",SECAI:"SecAI+"};
+const CERT_KEYS = ["AAISM","AAIR","AAIA","AAIG","AIGP","ISC2AI","SECAI","TAISE"];
+const TAG_LABEL={ISC2AI:"ISC2 AI",SECAI:"SecAI+",TAISE:"TAISE"};
 const tag = c=>`<span class="tag t-${c}">${TAG_LABEL[c]||c}</span>`;
 const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 
@@ -4639,7 +4723,7 @@ function home(el){
   const known=Object.keys(S.known).filter(k=>S.known[k]).length;
   el.innerHTML=`
   <h1>AI Security Fundamentals</h1>
-  <p class="lead">A study and reference app for securing, governing, risk-managing and auditing AI. It maps to ISACA <b>AAISM</b>, <b>AAIR</b>, <b>AAIA</b> and <b>AAIG</b>, IAPP <b>AIGP</b>, the <b>ISC2 AI Security</b> certification (pilot), CompTIA <b>SecAI+</b>, and the OWASP Top 10 for <b>Agentic Applications</b> and <b>LLM Applications</b>.</p>
+  <p class="lead">A study and reference app for securing, governing, risk-managing and auditing AI. It maps to ISACA <b>AAISM</b>, <b>AAIR</b>, <b>AAIA</b> and <b>AAIG</b>, IAPP <b>AIGP</b>, the <b>ISC2 AI Security</b> certification (pilot), CompTIA <b>SecAI+</b>, the CSA <b>TAISE</b> certificate, and the OWASP Top 10 for <b>Agentic Applications</b> and <b>LLM Applications</b>.</p>
   <div class="grid g3" style="margin-top:18px">
     <div class="card"><div class="muted small">Modules completed</div><div class="stat">${done} / ${MODULES.length}</div><div class="progress"><i style="width:${100*done/MODULES.length}%"></i></div></div>
     <div class="card"><div class="muted small">Best quiz score</div><div class="stat">${best===null?"—":best+"%"}</div><div class="small muted">${S.quiz.length} attempt${S.quiz.length===1?"":"s"} · ${QUIZ.length} questions in bank</div></div>
@@ -4660,7 +4744,7 @@ function home(el){
       </div></details>
     </div>`;}).join("")}
   </div>
-  <p class="small muted">AIGP percentages are approximate, derived from the question ranges in Body of Knowledge v2.1 (effective 2 February 2026). ISACA weights are from the published exam content outlines; AAIG has no published outline yet. ISC2 weights are from the Pilot Exam Outline effective 26 October 2026. SecAI+ weights are from the CY0-001 V1 exam objectives. Exam facts were checked on ${VERIFIED} (AAIG, ISC2 and SecAI+ on 20 December 2026); confirm with ISACA, IAPP, ISC2 or CompTIA before booking.</p>
+  <p class="small muted">AIGP percentages are approximate, derived from the question ranges in Body of Knowledge v2.1 (effective 2 February 2026). ISACA weights are from the published exam content outlines; AAIG has no published outline yet. ISC2 weights are from the Pilot Exam Outline effective 26 October 2026. SecAI+ weights are from the CY0-001 V1 exam objectives. TAISE has 10 equally weighted modules (6 questions each). Exam facts were checked on ${VERIFIED}; confirm with ISACA, IAPP, ISC2, CompTIA or CSA before booking.</p>
   <h2>Suggested path</h2>
   <div class="grid g3">
     ${[["1","Learn the foundations","Start with modules 1 to 4: AI basics, governance, trustworthy AI and risk.","#/modules/foundations"],
@@ -4676,6 +4760,7 @@ function home(el){
     <div class="callout"><b class="h">ISACA questions (AAISM, AAIR, AAIA, AAIG)</b>Look for words like <b>FIRST</b>, <b>BEST</b>, <b>MOST</b> and <b>PRIMARY</b>. Several options are true; pick the one that addresses the root cause at the right level. Governance and risk-based answers usually beat purely technical fixes, and business owners own risk.</div>
     <div class="callout"><b class="h">IAPP AIGP questions</b>Identify the actor (provider, deployer, user), the life-cycle stage, and the law or framework in play. Many questions are scenario-based and test applying obligations, not reciting them.</div>
     <div class="callout"><b class="h">CompTIA SecAI+</b>A short, hands-on exam: up to 60 questions in 60 minutes, including performance-based tasks. Read the scenario for evidence (logs, costs, behaviour) and choose the specific control that fixes it. Budget about a minute a question, and leave the performance-based tasks for last if they are slow.</div>
+    <div class="callout"><b class="h">CSA TAISE</b>Open-book and online, but 80% to pass: 60 questions in 120 minutes means two minutes each, so use your notes to confirm, not to learn. Every module carries 6 questions, so don't skip any. Know CSA's AI Controls Matrix and cloud shared responsibility well.</div>
     <div class="callout"><b class="h">ISC2 AI Security (pilot)</b>A practitioner exam: expect architecture, identity, data protection, monitoring and incident-response scenarios. The pilot is linear, so you cannot go back to a question: commit to an answer and move on. Pick the control that is enforced outside the model and fixes the root cause.</div>
   </div>`;
 }
@@ -4811,7 +4896,7 @@ function frameworks(el,[id]){
    <tr><td><b>Risk framework</b></td><td>How to identify, assess and treat AI risk</td><td>NIST AI RMF, ISO/IEC 23894, AI 600-1, model risk management</td></tr>
    <tr><td><b>Control catalog</b></td><td>Specific, testable controls</td><td>CSA AICM, ISO 42001 Annex A, NIST SP 800-53 overlays</td></tr>
    <tr><td><b>Threat knowledge</b></td><td>How attackers operate</td><td>MITRE ATLAS, NIST AI 100-2, OWASP Top 10s</td></tr>
-   <tr><td><b>Secure engineering guidance</b></td><td>How to build and run AI securely</td><td>NCSC/CISA guidelines, ETSI TS 104 223, Google SAIF, ISO/IEC 27090</td></tr></table></div>`;
+   <tr><td><b>Secure engineering guidance</b></td><td>How to build and run AI securely</td><td>NCSC/CISA guidelines, ETSI EN 304 223, Google SAIF, ISO/IEC 27090</td></tr></table></div>`;
   const draw=()=>{
     const list=FRAMEWORKS.filter(f=>(cur==="all"||f.type===cur)&&(!q||(f.name+f.short+f.summary+f.issuer).toLowerCase().includes(q)));
     $("#fwl").innerHTML=list.map(f=>`<a class="card click" href="#/frameworks/${f.id}" style="text-decoration:none;color:inherit">
@@ -4854,7 +4939,7 @@ function crosswalk(el){
   <div class="tbl"><table><tr><th>Theme</th>${CERT_KEYS.map(k=>`<th>${tag(k)}</th>`).join("")}</tr>
   ${CROSSWALK.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
   </table></div>
-  <p class="small muted">Codes are domain and subdomain references from each exam outline (for example AAISM 2C = Domain 2, subdomain C; ISC2 4.6 = Domain 4, subtopic 6). AAIG has no published outline yet, so A1–A3 refer to its three practice areas: A1 AI Enterprise Governance, A2 Data and AI Architecture Principles, A3 AI Enterprise Integration and Performance Monitoring. Items in parentheses are implied rather than named. SecAI+ codes are CY0-001 objective numbers (for example 2.6).</p>
+  <p class="small muted">Codes are domain and subdomain references from each exam outline (for example AAISM 2C = Domain 2, subdomain C; ISC2 4.6 = Domain 4, subtopic 6). AAIG has no published outline yet, so A1–A3 refer to its three practice areas: A1 AI Enterprise Governance, A2 Data and AI Architecture Principles, A3 AI Enterprise Integration and Performance Monitoring. Items in parentheses are implied rather than named. SecAI+ codes are CY0-001 objective numbers (for example 2.6). TAISE codes are its course modules (M1–M10).</p>
   <h2>Themes mapped to frameworks</h2>
   <div class="tbl"><table><tr><th>Theme</th><th>NIST AI RMF</th><th>ISO/IEC 42001 Annex A</th><th>EU AI Act</th></tr>
   ${FW_CROSS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table></div>
@@ -5086,7 +5171,7 @@ function finishQuiz(el,timeUp){
     </div>
   </div>
   ${domHtml}
-  <p class="small muted">${({AAISM:1,AAIR:1,AAIA:1}[R.mock&&R.mock.cert]?"ISACA scales scores from 200 to 800 with 450 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AIGP"?"IAPP scales AIGP scores from 100 to 500 with 300 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AAIG"?"ISACA has not yet published AAIG scoring.":R.mock&&R.mock.cert==="ISC2AI"?"ISC2 has not published scoring for the pilot exam.":R.mock&&R.mock.cert==="SECAI"?"CompTIA scales SecAI+ scores from 100 to 900 with 600 to pass, which does not map to a fixed percentage.":"Certification exams use scaled scores that do not map to a fixed percentage.")} Aim for 75% or more here before you book.</p>
+  <p class="small muted">${({AAISM:1,AAIR:1,AAIA:1}[R.mock&&R.mock.cert]?"ISACA scales scores from 200 to 800 with 450 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AIGP"?"IAPP scales AIGP scores from 100 to 500 with 300 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AAIG"?"ISACA has not yet published AAIG scoring.":R.mock&&R.mock.cert==="ISC2AI"?"ISC2 has not published scoring for the pilot exam.":R.mock&&R.mock.cert==="SECAI"?"CompTIA scales SecAI+ scores from 100 to 900 with 600 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="TAISE"?"TAISE uses a plain percentage: 80% (48 of 60) to pass.":"Certification exams use scaled scores that do not map to a fixed percentage.")} Aim for 75% or more here before you book.</p>
   <div class="row no-print"><button class="btn primary" id="qagain">New quiz</button><button class="btn" id="qwrong">Retry missed questions</button></div>
   <h2>Review</h2>
   ${R.qs.map((q,i)=>{const a=R.ans[i];const ok=a===q.a;return `<details ${a!==null&&!ok?"open":""}><summary>${a===null?"○":ok?"✅":"❌"} ${esc(q.q)}</summary><div class="inner">
@@ -5131,7 +5216,7 @@ function mergeProgress(d){
 function about(el){
   el.innerHTML=`
   <h1>About and sources</h1>
-  <p class="lead">All facts were last checked on ${VERIFIED}. This is an independent study aid. It is not affiliated with or endorsed by ISACA, IAPP or OWASP, and its questions are original practice items, not real exam questions.</p>
+  <p class="lead">All facts were last checked against primary sources on ${VERIFIED}. This is an independent study aid. It is not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, OWASP or MITRE, and its questions are original practice items, not real exam questions.</p>
   <div class="card"><h3>Sources used (checked December 2026)</h3><ul class="small">
    <li>ISACA AAISM exam content outline (3 domains: 31% / 31% / 38%)</li>
    <li>ISACA AAIR exam content outline (3 domains: 37% / 21% / 42%; 90 questions)</li>
@@ -5140,6 +5225,7 @@ function about(el){
    <li>ISACA AAIG certification page (launch 2 February 2027; three practice areas) and AAIG beta notice (11 Dec 2026 – 9 Jan 2027, 150 minutes), checked 20 December 2026</li>
    <li>ISC2 AI Security Certification Pilot Exam Outline, effective 26 October 2026 (6 domains, 160 items, 3 hours), and ISC2's certification FAQ page, checked 20 December 2026</li>
    <li>CompTIA SecAI+ certification page and CY0-001 V1 Certification Exam Objectives (document version 4.0; 4 domains: 17% / 40% / 24% / 19%; up to 60 questions, 60 minutes, pass 600 on 100–900), checked 20 December 2026</li>
+   <li>CSA TAISE page and launch announcement (22 October 2025; 10 modules; 60 questions, 120 minutes, open-book, 80% to pass; US$795 bundle), checked 20 December 2026</li>
    <li>OWASP Top 10 for Agentic Applications 2026 (released December 2025) and OWASP Top 10 for LLM Applications 2025</li>
    <li>NIST AI RMF 1.0, NIST AI 600-1, NIST AI 100-2; MITRE ATLAS</li>
    <li>EU AI Act (Regulation (EU) 2024/1689) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI); ISO/IEC 42001, 23894, 42005, 42006, 22989, 27090</li>
@@ -5147,8 +5233,7 @@ function about(el){
    <li>MITRE ATLAS data release ${ATLAS_DATA.v} (${ATLAS_DATA.mod}), from MITRE's official atlas-data repository; © MITRE, Apache License 2.0</li>
    <li>OWASP Top 10 for LLM Applications 2026 edition; MITRE ATLAS data release 2026.11; NIST AI 600-1, IR 8596; CSA AICM v1.1</li></ul></div>
   <div class="card"><h3>Framework sources</h3><ul class="small">${FRAMEWORKS.map(f=>`<li><b>${esc(f.name)}</b>: ${srcLink(f.url)}${f.url2?" · "+srcLink(f.url2):""}</li>`).join("")}</ul>
-  <p class="small"><b>Exam outlines:</b> ${srcLink("https://www.isaca.org/credentialing/aaism/aaism-exam-content-outline","AAISM")} · ${srcLink("https://www.isaca.org/credentialing/aair/aair-exam-content-outline","AAIR")} · ${srcLink("https://www.isaca.org/credentialing/aaia/aaia-exam-content-outline","AAIA")} · ${srcLink("https://iapp.org/certify/aigp-candidate-handbook","AIGP handbook")} · ${srcLink("https://www.isaca.org/credentialing/aaig","AAIG")} · ${srcLink("https://www.isc2.org/new-ai-certification","ISC2 AI Security")} · ${srcLink("https://www.isc2.org/Insights/2026/10/isc2-releases-ai-security-certification-pilot-exam-outline","ISC2 pilot outline announcement")} · ${srcLink("https://www.comptia.org/en-us/certifications/secai/","CompTIA SecAI+")}</p></div>
-  <div class="card"><h3>Note on "AAISA"</h3><p class="small">ISACA does not offer a certification named AAISA. This app covers <b>AAIA</b> (Advanced in AI Audit), alongside AAISM, AAIR and the new AAIG.</p></div>
+  <p class="small"><b>Exam outlines:</b> ${srcLink("https://www.isaca.org/credentialing/aaism/aaism-exam-content-outline","AAISM")} · ${srcLink("https://www.isaca.org/credentialing/aair/aair-exam-content-outline","AAIR")} · ${srcLink("https://www.isaca.org/credentialing/aaia/aaia-exam-content-outline","AAIA")} · ${srcLink("https://iapp.org/certify/aigp-candidate-handbook","AIGP handbook")} · ${srcLink("https://www.isaca.org/credentialing/aaig","AAIG")} · ${srcLink("https://www.isc2.org/new-ai-certification","ISC2 AI Security")} · ${srcLink("https://www.isc2.org/Insights/2026/10/isc2-releases-ai-security-certification-pilot-exam-outline","ISC2 pilot outline announcement")} · ${srcLink("https://www.comptia.org/en-us/certifications/secai/","CompTIA SecAI+")} · ${srcLink("https://cloudsecurityalliance.org/education/taise","CSA TAISE")}</p></div>
   <div class="card"><h3>Status of the newest certifications</h3><p class="small"><b>ISACA AAIG</b> launches on 2 February 2027. ISACA has not yet published its exam content outline, question count or weights, so this app uses its three named practice areas with an even split for mock exams. <b>ISC2 AI Security</b> is in a pilot phase; its final name, price and launch will be announced after the pilot. Check both pages before you book. <b>CompTIA SecAI+</b> (CY0-001) has been live since 17 February 2026; CompTIA estimates it will retire about three years after launch.</p></div>
   <div class="card"><h3>Case study sources</h3><ul class="small">${CASES.map(c=>`<li><b>${esc(c.title)}</b> (${c.year}): ${srcLink(c.src,c.srcName)}</li>`).join("")}</ul></div>
   <div class="card"><h3>Your data</h3><p class="small">Progress (completed modules, flashcard schedule, quiz and mock exam history, scenario drill and hands-on task scores, risk register, theme) is stored only in this browser's local storage. Nothing is sent anywhere. The app works offline.</p>
