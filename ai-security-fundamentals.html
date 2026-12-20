@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Security Fundamentals: AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 AI Security · SecAI+ · TAISE · OWASP</title>
+<title>AI Security Fundamentals: AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 AI Security · SecAI+ · TAISE · C|RAGE · OWASP</title>
 <style>
 :root{
   --bg:#0f1420; --bg2:#151b2b; --card:#1a2236; --card2:#202a42; --line:#2c3854;
   --text:#e6eaf3; --muted:#9aa6bf; --faint:#8b97b0;
   --accent:#5aa9ff; --accent2:#7c8cff; --good:#3ecf8e; --bad:#ff6b6b; --warn:#ffb84d;
-  --aaism:#2ec4b6; --aair:#f4a259; --aaia:#b388ff; --aigp:#4f9dff; --aaig:#e9c46a; --isc2:#06d6a0; --secai:#f77f00; --taise:#48cae4; --owasp:#ff6b81; --all:#8fa3c7;
+  --aaism:#2ec4b6; --aair:#f4a259; --aaia:#b388ff; --aigp:#4f9dff; --aaig:#e9c46a; --isc2:#06d6a0; --secai:#f77f00; --taise:#48cae4; --crage:#a3e635; --owasp:#ff6b81; --all:#8fa3c7;
   --radius:12px; --shadow:0 6px 24px rgba(0,0,0,.25);
   --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -18,7 +18,7 @@
   --bg:#f5f7fb; --bg2:#ffffff; --card:#ffffff; --card2:#f0f3f9; --line:#dde3ee;
   --text:#18202f; --muted:#56627a; --faint:#5f6b82;
   --accent:#1a5fc7; --accent2:#4b5bdc; --good:#0d7a4c; --bad:#b82e2e; --warn:#9a5c00;
-  --aaism:#0b7067; --aair:#9c4f08; --aaia:#7b45d6; --aigp:#1a5fc7; --aaig:#7a5c00; --isc2:#03704f; --secai:#a04a00; --taise:#0a6578; --owasp:#b8263f; --all:#5b6c8f;
+  --aaism:#0b7067; --aair:#9c4f08; --aaia:#7b45d6; --aigp:#1a5fc7; --aaig:#7a5c00; --isc2:#03704f; --secai:#a04a00; --taise:#0a6578; --crage:#4d6b0a; --owasp:#b8263f; --all:#5b6c8f;
   --shadow:0 4px 18px rgba(20,30,60,.08);
 }
 *{box-sizing:border-box}
@@ -63,7 +63,7 @@ p{margin:8px 0}
 .card.click{cursor:pointer;transition:transform .12s, border-color .12s}
 .card.click:hover{transform:translateY(-2px);border-color:var(--accent)}
 .tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin:2px 4px 2px 0;white-space:nowrap}
-.t-AAISM{color:var(--aaism)} .t-AAIR{color:var(--aair)} .t-AAIA{color:var(--aaia)} .t-AIGP{color:var(--aigp)} .t-AAIG{color:var(--aaig)} .t-ISC2AI{color:var(--isc2)} .t-SECAI{color:var(--secai)} .t-TAISE{color:var(--taise)} .t-OWASP{color:var(--owasp)} .t-ALL{color:var(--all)}
+.t-AAISM{color:var(--aaism)} .t-AAIR{color:var(--aair)} .t-AAIA{color:var(--aaia)} .t-AIGP{color:var(--aigp)} .t-AAIG{color:var(--aaig)} .t-ISC2AI{color:var(--isc2)} .t-SECAI{color:var(--secai)} .t-TAISE{color:var(--taise)} .t-CRAGE{color:var(--crage)} .t-OWASP{color:var(--owasp)} .t-ALL{color:var(--all)}
 .bar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;margin:4px 0 10px}
 .bar i{display:block;height:100%}
 .dom{display:flex;justify-content:space-between;gap:8px;font-size:14px}
@@ -232,7 +232,7 @@ a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.
 </div>
 <div class="app">
   <aside class="side" id="side">
-    <div class="brand"><div class="logo">AI</div><div><b>AI Security Fundamentals</b><small>AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 · SecAI+ · TAISE</small></div></div>
+    <div class="brand"><div class="logo">AI</div><div><b>AI Security Fundamentals</b><small>AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 · SecAI+ · TAISE · C|RAGE</small></div></div>
     <nav class="nav" id="nav" aria-label="Main">
       <button data-view="home"><span class="ico">⌂</span>Dashboard</button>
       <div class="grp">Learn</div>
@@ -1505,6 +1505,66 @@ const CW_TAISE={
  "Deployment decisions and use":"M3"
 };
 CROSSWALK.forEach(r=>r.push(CW_TAISE[r[0]]||"—"));
+/* ============================================================
+   EC-COUNCIL C|RAGE (verified 20 Dec 2026)
+   Sources: EC-Council C|RAGE exam blueprint v1 (cert.eccouncil.org, exam 612-51: domains, weights, sub-domains),
+   EC-Council exam application page (100 MCQ, 3 hours, cut score 60–85% by form, eligibility, US$100 application fee),
+   eccouncil.org/ai-courses/crage (11 course modules, frameworks, audience, training prices),
+   EC-Council news 10 Feb 2026 (launched with three other role-based AI certifications),
+   EC-Council news Nov 2026 (ANAB accreditation under ISO/IEC 17024).
+   ============================================================ */
+CERTS.CRAGE={facts:"Certification from EC-Council, launched 10 February 2026 as one of four role-based AI certifications, and accredited by ANAB under ISO/IEC 17024 in November 2026. Exam 612-51: 100 multiple-choice questions in 3 hours, not open-book; the pass mark is set per exam form and ranges from 60% to 85%. Taken at an EC-Council exam centre or by remote proctoring. Official training has 11 modules (about 10 hours) and starts at US$999 on demand.",
+  name:"EC-Council C|RAGE", full:"Certified Responsible AI Governance & Ethics (C|RAGE), from EC-Council", color:"var(--crage)", status:"Live since Feb 2026",
+  who:"CISOs, GRC and compliance professionals, data protection officers, AI program managers and internal auditors who need to govern AI responsibly across strategy, risk, development and operations. No technical AI background is required.",
+  mindset:"Think like an enterprise governance lead: strategy and policy first, then risk, then controls across the life cycle, then assurance. The largest domain (27%) is development and implementation governance, so know life-cycle documentation, security architecture controls and privacy and trust controls well. Expect ethics questions grounded in named principles (OECD, UNESCO, the US DoD's five AI ethical principles) and framework questions on NIST AI RMF, ISO/IEC 42001 and the EU AI Act.",
+  domains:[
+    {n:"1. AI Technology Ecosystem and Ethical Considerations",w:17,subs:["1.1 AI Fundamentals and Technology Ecosystem (9%): AI concepts, use cases, development and operations, infrastructure, organizational readiness","1.2 AI Ethics, Principles, and Responsible AI (8%): ethical challenges, international guidelines, DoD AI ethical principles, ethics across the life cycle, sustainability"]},
+    {n:"2. AI Strategy & Governance",w:24,subs:["2.1 AI Strategic Planning and Organizational Alignment (8%): strategy and vision, policies, change management and culture, performance measurement","2.2 AI Governance and Frameworks (8%): governance structures and stakeholders, governance across development, deployment, operations and maintenance","2.3 AI Compliance, Legal Frameworks, and Regulatory Requirements (8%): global regulation, accountability and liability, industry compliance, legal risk"]},
+    {n:"3. AI Risk Management",w:16,subs:["3.1 AI Risk Assessment and Threat Management (8%): assessment methods, threats and vulnerabilities, risk monitoring and reporting","3.2 Third-Party AI Risk Management and Supply Chain Security (8%): vendor risk and due diligence, data and model provenance, contracts and liability, procurement checks"]},
+    {n:"4. Development and Implementation Governance",w:27,subs:["4.1 AI Lifecycle and Asset Management (9%): data governance, lineage and traceability, continuity, model documentation","4.2 AI Security Architecture and Design Controls (9%): secure design, version and access control, encryption, API and network protection, model security, testing and monitoring","4.3 Privacy, Trust, Safety, and Ethical Controls (9%): privacy mechanisms, anonymization, trustworthiness and safety frameworks, transparency, ethical auditing, trust monitoring"]},
+    {n:"5. Operations and Audit Governance",w:16,subs:["5.1 Incident Response and Business Continuity Planning (8%): response frameworks, stakeholder communication, post-incident review, continuity and disaster recovery, testing and training","5.2 AI Assurance, Testing, Auditing, and Validation (8%): security, privacy and fairness testing, acceptance testing, model validation, audit procedures and evidence, remediation"]}
+  ],
+  subsNote:"Domain and sub-domain titles and weights are from EC-Council's C|RAGE exam blueprint v1 (exam 612-51). The short descriptions after each sub-domain are this app's summaries of the blueprint topics."};
+
+const LENS_CRAGE={
+ foundations:"Domain 1.1: AI concepts, use cases, infrastructure and organizational readiness.",
+ trust:"Domains 1.2 and 4.3: ethical principles (OECD, UNESCO, DoD), and the privacy, trust, safety and transparency controls that put them into practice.",
+ deploy:"Domains 1.1 and 2.1: choosing use cases that fit the AI strategy and the organization's readiness.",
+ governance:"Domains 2.1 and 2.2: AI strategy, policy, governance structures, stakeholders, change management and performance measures.",
+ law:"Domain 2.3: global AI regulation, accountability and liability, industry rules and legal risk.",
+ risk:"Domain 3.1: AI risk assessment methods, risk monitoring and reporting.",
+ threats:"Domains 3.1 and 4.2: identifying AI threats and vulnerabilities, and the design controls that address them.",
+ supply:"Domain 3.2: third-party AI risk, vendor due diligence, data and model provenance, contracts and procurement.",
+ lifecycle:"Domain 4.1: life-cycle governance, data lineage and traceability, model documentation.",
+ architecture:"Domain 4.2: secure AI architecture, access control, encryption, API and network protection.",
+ genai:"Domain 4.2: model security and security testing for generative AI systems.",
+ agentic:"Domains 4.2 and 4.3: design controls and safety frameworks for autonomous AI.",
+ data:"Domains 4.1 and 4.3: data governance, privacy mechanisms and anonymization.",
+ secops:"Domain 4.2: monitoring AI systems in operation; Domain 5.2: ongoing testing.",
+ incident:"Domain 5.1: AI incident response, communication, post-incident review and continuity.",
+ audit:"Domain 5.2: assurance, testing (security, privacy, fairness), model validation and audit evidence."
+};
+MODULES.forEach(m=>{const l=LENS_CRAGE[m.id]; if(!l) return; m.lens.CRAGE=l; if(!m.certs.includes("CRAGE")) m.certs.push("CRAGE");});
+
+/* Crosswalk: C|RAGE sub-domain numbers (column appended after TAISE, matching CERT_KEYS) */
+const CW_CRAGE={
+ "Governance, policy and roles":"2.1, 2.2",
+ "Frameworks, laws and regulation":"2.3",
+ "AI inventory and asset/data life cycle":"4.1",
+ "Risk assessment and treatment":"3.1",
+ "Threats and vulnerabilities":"3.1, 4.2",
+ "Vendors and supply chain":"3.2",
+ "Security architecture and controls":"4.2",
+ "Model selection, training, validation":"4.1, 5.2",
+ "Privacy, ethics, trust, safety":"1.2, 4.3",
+ "Change management":"2.1",
+ "Monitoring and supervision of outputs":"4.2, 4.3",
+ "Incident response and continuity":"5.1",
+ "Metrics and reporting":"2.1, 3.1",
+ "Audit techniques and evidence":"5.2",
+ "Deployment decisions and use":"1.1, 2.1"
+};
+CROSSWALK.forEach(r=>r.push(CW_CRAGE[r[0]]||"—"));
 /* ============================================================
    GLOSSARY  [term, definition, certs]
    ============================================================ */
@@ -4587,6 +4647,7 @@ function progress(el,[cert]){
    WHAT'S CHANGED (app changelog and watch list) and PRINTABLE HANDBOOK
    ============================================================ */
 const CHANGELOG=[
+ ["20 Dec 2026","EC-Council C|RAGE (Certified Responsible AI Governance & Ethics, exam 612-51) added as the ninth credential: five blueprint domains, 100-question mock, study plan, cheat sheet, prerequisite and module lenses."],
  ["20 Dec 2026","CSA TAISE (Trusted AI Safety Expert) certificate added as the eighth credential: 10 equally weighted modules, 60-question mock, study plan, cheat sheet and module lenses."],
  ["20 Dec 2026","Full re-verification of every page, source link, case study and question: corrected the ETSI publication date (and added EN 304 223), the EchoLeak source credit, AIGP exam facts and prerequisite, Colorado and Council of Europe status, three exam-outline references, and added the September 2026 US \"Super Intelligence\" executive order."],
  ["20 Dec 2026","Expansion: 54 questions to fill short exam domains (every full mock is now fully weighted), 4 new scenario drills, 5 SecAI+-style hands-on tasks, a weak-areas dashboard, 32 glossary terms, this page, a printable handbook and an accessibility pass."],
@@ -4627,7 +4688,7 @@ function handbook(el){
   <p class="lead no-print">All modules, exam outlines, the OWASP lists and the glossary on one page. Use your browser's print dialog and choose "Save as PDF" to keep a copy. It runs to many pages.</p>
   <div id="hb" class="handbook">
    <h1>AI Security Fundamentals: handbook</h1>
-   <p class="small">Facts checked ${VERIFIED}. An independent study aid, not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, OWASP or MITRE.</p>
+   <p class="small">Facts checked ${VERIFIED}. An independent study aid, not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, EC-Council, OWASP or MITRE.</p>
    <h2>Contents</h2><ol class="small"><li>Certifications</li><li>Learning modules</li><li>OWASP Top 10 for Agentic Applications</li><li>OWASP Top 10 for LLM Applications (2026)</li><li>Glossary</li></ol>
    <h2 class="hb-break">1. Certifications</h2>
    ${CERT_KEYS.map(k=>{const c=CERTS[k];return `<section class="card"><h3>${esc(c.name)}: ${esc(c.full)}</h3><p class="small">${c.facts}</p>${PREREQ[k]?`<p class="small"><b>Prerequisite:</b> ${esc(PREREQ[k].short)}.</p>`:""}<ul class="small">${c.domains.map(d=>`<li><b>${d.n}</b>${c.weightsUnpublished?"":` (${k==="AIGP"?"≈":""}${d.w}%)`}: ${d.subs.join("; ")}</li>`).join("")}</ul><p class="small"><b>Mindset:</b> ${c.mindset}</p></section>`;}).join("")}
@@ -4661,13 +4722,31 @@ PREREQ.TAISE={gate:false,short:"No prerequisite",
   DRILLS.forEach(d=>{ if(!d.certs.includes("TAISE")) d.certs.push("TAISE"); });
 })();
 /* ============================================================
+   MOCK, STUDY PLAN, CHEAT SHEET, PREREQUISITE AND TAGGING FOR EC-COUNCIL C|RAGE
+   ============================================================ */
+TOPIC_DOMAIN.CRAGE={foundations:0,trust:0,deploy:1,governance:1,law:1,risk:2,threats:2,supply:2,lifecycle:3,architecture:3,genai:3,agentic:3,data:3,secops:4,incident:4,audit:4};
+MOCK_SPEC.CRAGE={full:100,min:180,note:"Real exam (612-51): 100 multiple-choice questions in 3 hours, weighted 17/24/16/27/16 across five domains. This mock follows the same length, time and weights."};
+PLANS.CRAGE=[["Week 1","Domain 1: AI ecosystem and ethics","foundations, trust → OECD principles; glossary"],["Week 2","Domain 2: strategy, governance and compliance","governance, law → NIST AI RMF, ISO/IEC 42001, EU AI Act"],["Week 3","Domain 3: risk and third parties","risk, supply → risk builder; CSA AICM; case studies"],["Week 4","Domain 4 (27%): life cycle, architecture, privacy and trust","lifecycle, architecture, data → diagrams; scenario drills"],["Week 5","Domain 5: incident response and assurance","incident, audit → case studies; IIA AI Auditing Framework"],["Week 6","Mocks and weak areas","two 3-hour mocks; aim for 85% or more, since the pass mark can be as high as 85%"]];
+CHEAT.CRAGE=["Five domains: 17 / 24 / 16 / 27 / 16. Domain 4, development and implementation governance, is the largest.","Pass mark varies by exam form, from 60% to 85%: prepare for the top of that range.","Not open-book: 100 questions in 3 hours is about 1.8 minutes each.","Ethics: know the OECD AI Principles, UNESCO's Recommendation, and the US DoD's five AI ethical principles (responsible, equitable, traceable, reliable, governable).","Strategy before tools: align AI use cases to business goals, readiness and risk appetite; measure performance with KPIs.","Governance: clear roles (board, AI committee, owners), policies covering the whole life cycle, and change management.","Frameworks: NIST AI RMF (Govern, Map, Measure, Manage), ISO/IEC 42001 AIMS, EU AI Act risk tiers and roles.","Third parties: due diligence, data and model provenance, contract terms for liability, audit rights and incident notice.","Life cycle: data lineage, model documentation (model cards), version control and traceability.","Assurance: test security, privacy and fairness; validate models independently; keep audit evidence; track remediation."];
+PREREQ.CRAGE={gate:true,short:"Official training or 2 years in InfoSec",
+  text:"EC-Council lets you sit the exam if you either attend official EC-Council training or have at least two years of information security work experience. The experience route needs an approved application (US$100, non-refundable), which is valid for three months.",
+  src:"https://cert.eccouncil.org/?p=2075"};
+
+/* Tag existing questions, glossary terms and drills. C|RAGE spans ethics, strategy, risk,
+   life-cycle controls, security architecture and assurance, so every topic is in scope. */
+(function(){
+  QUIZ.forEach(q=>{ if(!q.c.includes("CRAGE")) q.c.push("CRAGE"); });
+  GLOSSARY.forEach(g=>{ if(!/\bCRAGE\b/.test(g[2])) g[2]+=" CRAGE"; });
+  DRILLS.forEach(d=>{ if(!d.certs.includes("CRAGE")) d.certs.push("CRAGE"); });
+})();
+/* ============================================================
    APP
    ============================================================ */
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CERT_KEYS = ["AAISM","AAIR","AAIA","AAIG","AIGP","ISC2AI","SECAI","TAISE"];
-const TAG_LABEL={ISC2AI:"ISC2 AI",SECAI:"SecAI+",TAISE:"TAISE"};
+const CERT_KEYS = ["AAISM","AAIR","AAIA","AAIG","AIGP","ISC2AI","SECAI","TAISE","CRAGE"];
+const TAG_LABEL={ISC2AI:"ISC2 AI",SECAI:"SecAI+",TAISE:"TAISE",CRAGE:"C|RAGE"};
 const tag = c=>`<span class="tag t-${c}">${TAG_LABEL[c]||c}</span>`;
 const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 
@@ -4723,7 +4802,7 @@ function home(el){
   const known=Object.keys(S.known).filter(k=>S.known[k]).length;
   el.innerHTML=`
   <h1>AI Security Fundamentals</h1>
-  <p class="lead">A study and reference app for securing, governing, risk-managing and auditing AI. It maps to ISACA <b>AAISM</b>, <b>AAIR</b>, <b>AAIA</b> and <b>AAIG</b>, IAPP <b>AIGP</b>, the <b>ISC2 AI Security</b> certification (pilot), CompTIA <b>SecAI+</b>, the CSA <b>TAISE</b> certificate, and the OWASP Top 10 for <b>Agentic Applications</b> and <b>LLM Applications</b>.</p>
+  <p class="lead">A study and reference app for securing, governing, risk-managing and auditing AI. It maps to ISACA <b>AAISM</b>, <b>AAIR</b>, <b>AAIA</b> and <b>AAIG</b>, IAPP <b>AIGP</b>, the <b>ISC2 AI Security</b> certification (pilot), CompTIA <b>SecAI+</b>, the CSA <b>TAISE</b> certificate, EC-Council <b>C|RAGE</b>, and the OWASP Top 10 for <b>Agentic Applications</b> and <b>LLM Applications</b>.</p>
   <div class="grid g3" style="margin-top:18px">
     <div class="card"><div class="muted small">Modules completed</div><div class="stat">${done} / ${MODULES.length}</div><div class="progress"><i style="width:${100*done/MODULES.length}%"></i></div></div>
     <div class="card"><div class="muted small">Best quiz score</div><div class="stat">${best===null?"—":best+"%"}</div><div class="small muted">${S.quiz.length} attempt${S.quiz.length===1?"":"s"} · ${QUIZ.length} questions in bank</div></div>
@@ -4744,7 +4823,7 @@ function home(el){
       </div></details>
     </div>`;}).join("")}
   </div>
-  <p class="small muted">AIGP percentages are approximate, derived from the question ranges in Body of Knowledge v2.1 (effective 2 February 2026). ISACA weights are from the published exam content outlines; AAIG has no published outline yet. ISC2 weights are from the Pilot Exam Outline effective 26 October 2026. SecAI+ weights are from the CY0-001 V1 exam objectives. TAISE has 10 equally weighted modules (6 questions each). Exam facts were checked on ${VERIFIED}; confirm with ISACA, IAPP, ISC2, CompTIA or CSA before booking.</p>
+  <p class="small muted">AIGP percentages are approximate, derived from the question ranges in Body of Knowledge v2.1 (effective 2 February 2026). ISACA weights are from the published exam content outlines; AAIG has no published outline yet. ISC2 weights are from the Pilot Exam Outline effective 26 October 2026. SecAI+ weights are from the CY0-001 V1 exam objectives. TAISE has 10 equally weighted modules (6 questions each). C|RAGE weights are from EC-Council's exam blueprint v1 (612-51). Exam facts were checked on ${VERIFIED}; confirm with ISACA, IAPP, ISC2, CompTIA, CSA or EC-Council before booking.</p>
   <h2>Suggested path</h2>
   <div class="grid g3">
     ${[["1","Learn the foundations","Start with modules 1 to 4: AI basics, governance, trustworthy AI and risk.","#/modules/foundations"],
@@ -4761,6 +4840,7 @@ function home(el){
     <div class="callout"><b class="h">IAPP AIGP questions</b>Identify the actor (provider, deployer, user), the life-cycle stage, and the law or framework in play. Many questions are scenario-based and test applying obligations, not reciting them.</div>
     <div class="callout"><b class="h">CompTIA SecAI+</b>A short, hands-on exam: up to 60 questions in 60 minutes, including performance-based tasks. Read the scenario for evidence (logs, costs, behaviour) and choose the specific control that fixes it. Budget about a minute a question, and leave the performance-based tasks for last if they are slow.</div>
     <div class="callout"><b class="h">CSA TAISE</b>Open-book and online, but 80% to pass: 60 questions in 120 minutes means two minutes each, so use your notes to confirm, not to learn. Every module carries 6 questions, so don't skip any. Know CSA's AI Controls Matrix and cloud shared responsibility well.</div>
+    <div class="callout"><b class="h">EC-Council C|RAGE</b>100 questions in 3 hours, closed-book, and the pass mark can be as high as 85% depending on the exam form. Domain 4 (development and implementation governance) is 27%, so expect many questions on life-cycle documentation, security design controls and privacy and trust controls. Answer as the governance lead: strategy and policy before tools.</div>
     <div class="callout"><b class="h">ISC2 AI Security (pilot)</b>A practitioner exam: expect architecture, identity, data protection, monitoring and incident-response scenarios. The pilot is linear, so you cannot go back to a question: commit to an answer and move on. Pick the control that is enforced outside the model and fixes the root cause.</div>
   </div>`;
 }
@@ -4939,7 +5019,7 @@ function crosswalk(el){
   <div class="tbl"><table><tr><th>Theme</th>${CERT_KEYS.map(k=>`<th>${tag(k)}</th>`).join("")}</tr>
   ${CROSSWALK.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
   </table></div>
-  <p class="small muted">Codes are domain and subdomain references from each exam outline (for example AAISM 2C = Domain 2, subdomain C; ISC2 4.6 = Domain 4, subtopic 6). AAIG has no published outline yet, so A1–A3 refer to its three practice areas: A1 AI Enterprise Governance, A2 Data and AI Architecture Principles, A3 AI Enterprise Integration and Performance Monitoring. Items in parentheses are implied rather than named. SecAI+ codes are CY0-001 objective numbers (for example 2.6). TAISE codes are its course modules (M1–M10).</p>
+  <p class="small muted">Codes are domain and subdomain references from each exam outline (for example AAISM 2C = Domain 2, subdomain C; ISC2 4.6 = Domain 4, subtopic 6). AAIG has no published outline yet, so A1–A3 refer to its three practice areas: A1 AI Enterprise Governance, A2 Data and AI Architecture Principles, A3 AI Enterprise Integration and Performance Monitoring. Items in parentheses are implied rather than named. SecAI+ codes are CY0-001 objective numbers (for example 2.6). TAISE codes are its course modules (M1–M10). C|RAGE codes are blueprint sub-domains (for example 4.2).</p>
   <h2>Themes mapped to frameworks</h2>
   <div class="tbl"><table><tr><th>Theme</th><th>NIST AI RMF</th><th>ISO/IEC 42001 Annex A</th><th>EU AI Act</th></tr>
   ${FW_CROSS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table></div>
@@ -5171,7 +5251,7 @@ function finishQuiz(el,timeUp){
     </div>
   </div>
   ${domHtml}
-  <p class="small muted">${({AAISM:1,AAIR:1,AAIA:1}[R.mock&&R.mock.cert]?"ISACA scales scores from 200 to 800 with 450 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AIGP"?"IAPP scales AIGP scores from 100 to 500 with 300 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AAIG"?"ISACA has not yet published AAIG scoring.":R.mock&&R.mock.cert==="ISC2AI"?"ISC2 has not published scoring for the pilot exam.":R.mock&&R.mock.cert==="SECAI"?"CompTIA scales SecAI+ scores from 100 to 900 with 600 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="TAISE"?"TAISE uses a plain percentage: 80% (48 of 60) to pass.":"Certification exams use scaled scores that do not map to a fixed percentage.")} Aim for 75% or more here before you book.</p>
+  <p class="small muted">${({AAISM:1,AAIR:1,AAIA:1}[R.mock&&R.mock.cert]?"ISACA scales scores from 200 to 800 with 450 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AIGP"?"IAPP scales AIGP scores from 100 to 500 with 300 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AAIG"?"ISACA has not yet published AAIG scoring.":R.mock&&R.mock.cert==="ISC2AI"?"ISC2 has not published scoring for the pilot exam.":R.mock&&R.mock.cert==="SECAI"?"CompTIA scales SecAI+ scores from 100 to 900 with 600 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="TAISE"?"TAISE uses a plain percentage: 80% (48 of 60) to pass.":R.mock&&R.mock.cert==="CRAGE"?"EC-Council sets the C|RAGE pass mark per exam form, between 60% and 85%.":"Certification exams use scaled scores that do not map to a fixed percentage.")} Aim for 75% or more here before you book.</p>
   <div class="row no-print"><button class="btn primary" id="qagain">New quiz</button><button class="btn" id="qwrong">Retry missed questions</button></div>
   <h2>Review</h2>
   ${R.qs.map((q,i)=>{const a=R.ans[i];const ok=a===q.a;return `<details ${a!==null&&!ok?"open":""}><summary>${a===null?"○":ok?"✅":"❌"} ${esc(q.q)}</summary><div class="inner">
@@ -5216,7 +5296,7 @@ function mergeProgress(d){
 function about(el){
   el.innerHTML=`
   <h1>About and sources</h1>
-  <p class="lead">All facts were last checked against primary sources on ${VERIFIED}. This is an independent study aid. It is not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, OWASP or MITRE, and its questions are original practice items, not real exam questions.</p>
+  <p class="lead">All facts were last checked against primary sources on ${VERIFIED}. This is an independent study aid. It is not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, EC-Council, OWASP or MITRE, and its questions are original practice items, not real exam questions.</p>
   <div class="card"><h3>Sources used (checked December 2026)</h3><ul class="small">
    <li>ISACA AAISM exam content outline (3 domains: 31% / 31% / 38%)</li>
    <li>ISACA AAIR exam content outline (3 domains: 37% / 21% / 42%; 90 questions)</li>
@@ -5226,6 +5306,7 @@ function about(el){
    <li>ISC2 AI Security Certification Pilot Exam Outline, effective 26 October 2026 (6 domains, 160 items, 3 hours), and ISC2's certification FAQ page, checked 20 December 2026</li>
    <li>CompTIA SecAI+ certification page and CY0-001 V1 Certification Exam Objectives (document version 4.0; 4 domains: 17% / 40% / 24% / 19%; up to 60 questions, 60 minutes, pass 600 on 100–900), checked 20 December 2026</li>
    <li>CSA TAISE page and launch announcement (22 October 2025; 10 modules; 60 questions, 120 minutes, open-book, 80% to pass; US$795 bundle), checked 20 December 2026</li>
+   <li>EC-Council C|RAGE exam blueprint v1 and exam page (612-51; 100 questions, 3 hours, pass mark 60–85% by form; eligibility), launch news (10 February 2026) and ANAB accreditation news (November 2026), checked 20 December 2026</li>
    <li>OWASP Top 10 for Agentic Applications 2026 (released December 2025) and OWASP Top 10 for LLM Applications 2025</li>
    <li>NIST AI RMF 1.0, NIST AI 600-1, NIST AI 100-2; MITRE ATLAS</li>
    <li>EU AI Act (Regulation (EU) 2024/1689) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI); ISO/IEC 42001, 23894, 42005, 42006, 22989, 27090</li>
@@ -5233,7 +5314,7 @@ function about(el){
    <li>MITRE ATLAS data release ${ATLAS_DATA.v} (${ATLAS_DATA.mod}), from MITRE's official atlas-data repository; © MITRE, Apache License 2.0</li>
    <li>OWASP Top 10 for LLM Applications 2026 edition; MITRE ATLAS data release 2026.11; NIST AI 600-1, IR 8596; CSA AICM v1.1</li></ul></div>
   <div class="card"><h3>Framework sources</h3><ul class="small">${FRAMEWORKS.map(f=>`<li><b>${esc(f.name)}</b>: ${srcLink(f.url)}${f.url2?" · "+srcLink(f.url2):""}</li>`).join("")}</ul>
-  <p class="small"><b>Exam outlines:</b> ${srcLink("https://www.isaca.org/credentialing/aaism/aaism-exam-content-outline","AAISM")} · ${srcLink("https://www.isaca.org/credentialing/aair/aair-exam-content-outline","AAIR")} · ${srcLink("https://www.isaca.org/credentialing/aaia/aaia-exam-content-outline","AAIA")} · ${srcLink("https://iapp.org/certify/aigp-candidate-handbook","AIGP handbook")} · ${srcLink("https://www.isaca.org/credentialing/aaig","AAIG")} · ${srcLink("https://www.isc2.org/new-ai-certification","ISC2 AI Security")} · ${srcLink("https://www.isc2.org/Insights/2026/10/isc2-releases-ai-security-certification-pilot-exam-outline","ISC2 pilot outline announcement")} · ${srcLink("https://www.comptia.org/en-us/certifications/secai/","CompTIA SecAI+")} · ${srcLink("https://cloudsecurityalliance.org/education/taise","CSA TAISE")}</p></div>
+  <p class="small"><b>Exam outlines:</b> ${srcLink("https://www.isaca.org/credentialing/aaism/aaism-exam-content-outline","AAISM")} · ${srcLink("https://www.isaca.org/credentialing/aair/aair-exam-content-outline","AAIR")} · ${srcLink("https://www.isaca.org/credentialing/aaia/aaia-exam-content-outline","AAIA")} · ${srcLink("https://iapp.org/certify/aigp-candidate-handbook","AIGP handbook")} · ${srcLink("https://www.isaca.org/credentialing/aaig","AAIG")} · ${srcLink("https://www.isc2.org/new-ai-certification","ISC2 AI Security")} · ${srcLink("https://www.isc2.org/Insights/2026/10/isc2-releases-ai-security-certification-pilot-exam-outline","ISC2 pilot outline announcement")} · ${srcLink("https://www.comptia.org/en-us/certifications/secai/","CompTIA SecAI+")} · ${srcLink("https://cloudsecurityalliance.org/education/taise","CSA TAISE")} · ${srcLink("https://cert.eccouncil.org/images/doc/crage-exam-blueprint-v1.pdf","C|RAGE blueprint")}</p></div>
   <div class="card"><h3>Status of the newest certifications</h3><p class="small"><b>ISACA AAIG</b> launches on 2 February 2027. ISACA has not yet published its exam content outline, question count or weights, so this app uses its three named practice areas with an even split for mock exams. <b>ISC2 AI Security</b> is in a pilot phase; its final name, price and launch will be announced after the pilot. Check both pages before you book. <b>CompTIA SecAI+</b> (CY0-001) has been live since 17 February 2026; CompTIA estimates it will retire about three years after launch.</p></div>
   <div class="card"><h3>Case study sources</h3><ul class="small">${CASES.map(c=>`<li><b>${esc(c.title)}</b> (${c.year}): ${srcLink(c.src,c.srcName)}</li>`).join("")}</ul></div>
   <div class="card"><h3>Your data</h3><p class="small">Progress (completed modules, flashcard schedule, quiz and mock exam history, scenario drill and hands-on task scores, risk register, theme) is stored only in this browser's local storage. Nothing is sent anywhere. The app works offline.</p>
