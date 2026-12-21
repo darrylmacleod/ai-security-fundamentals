@@ -1,8 +1,17 @@
 # AI Security Fundamentals
 
-**A free, open-source study course and reference resource for AI security, risk, governance and audit.** Work through it as a course, or use it to look things up. It runs offline in your browser as a single HTML file, and comes with PDF and EPUB editions.
+**A free, open-source study course and reference resource for AI security, risk, governance and audit.**
 
-Learn the material in 16 study modules, practise with 335 questions, timed mock exams, flashcards and hands-on scenario drills, and see exactly what each of nine AI credentials tests:
+**The problem:** what you need to know about AI security, risk, governance and audit is scattered across nine overlapping certifications, dozens of frameworks and fast-changing laws, with no single place to learn it once and see what each exam expects.
+
+- **Learn it once:** 16 study modules with plain explanations, worked examples, exam traps and self-checks.
+- **Practise like the exam:** 335 scenario questions, flashcards, 12 hands-on attack drills and timed mock exams weighted to each exam's domains.
+- **Target your credential:** all nine credentials below, mapped domain by domain, with prerequisites shown up front and your weak areas tracked.
+- **Look things up fast:** the full MITRE ATLAS matrix, both OWASP Top 10s, 28 law and framework pages, real case studies and a glossary, all searchable.
+- **Trust what you read:** facts checked against primary sources and dated, with a log of every change.
+- **Free and private:** one HTML file that works offline, with no sign-up; your progress stays in your browser. PDF and EPUB editions are included.
+
+The credentials it covers:
 
 | Issuer | Credential | Status |
 |---|---|---|
@@ -178,8 +187,8 @@ The book editions are generated from the built app, so rebuild them whenever the
 
 1. `node gen.js` reads the app's data in Chrome and writes `body.html`. It turns self-checks and collapsible sections into visible text.
 2. `node make.js` adds the contents and cover, prints the PDF in Chrome and makes the cover image.
-3. Merge `cover.pdf` and `out.pdf` with `pypdf`, keeping the outline.
-4. Flatten the `<section>` wrappers in `book-epub.html`, then run `pandoc book-epub2.html meta.yaml -t epub3 -o out.epub --toc --toc-depth=2 --split-level=1 --css=epub.css --epub-cover-image=cover.png`.
+3. `python3 merge-and-flatten.py` merges `cover.pdf` and `out.pdf` with `pypdf` (keeping the outline) and flattens `book-epub.html` into `book-epub2.html`.
+4. Run `pandoc book-epub2.html meta.yaml -t epub3 -o out.epub --toc --toc-depth=2 --split-level=1 --css=epub.css --epub-cover-image=cover.png`.
 5. Check the EPUB with EPUBCheck.
 
 The scripts use paths under `/tmp/book` and `/tmp/pw`, so adjust them for your machine.

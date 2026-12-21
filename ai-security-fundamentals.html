@@ -47,6 +47,7 @@ button{font:inherit;color:inherit}
 main{padding:28px 36px 80px;max-width:1180px;width:100%}
 main:focus{outline:none}
 .topbar{display:none}
+.features{margin:4px 0 0;padding-left:1.2em;line-height:1.55}.features li{margin:3px 0}
 .start-here{border-left:4px solid var(--accent)}
 .steps{margin:0;padding-left:20px}.steps li{margin:6px 0}.steps .btn{margin-left:6px;padding:4px 10px;font-size:13px;text-decoration:none}
 .mod-toc{margin-top:10px}.mod-toc ol{margin:4px 0 0;padding-left:20px;columns:2;column-gap:24px}.mod-toc li{break-inside:avoid}
@@ -345,7 +346,7 @@ const AGENTIC = [
   what:"People over-trust agents. An agent (manipulated or simply wrong) presents confident, authoritative recommendations, and humans approve harmful actions without real verification.",
   example:"A manager approves a vendor payment based only on the agent's summary, which hides that the bank account details changed.",
   mitigate:["Show approvers the actual operation, affected resources and impact, not only the agent's summary","Require independent verification for consequential actions","Keep approval records outside the agent's control","Train staff on automation bias","Make agent uncertainty and sources visible"],
-  llm:"LLM07:2026 Misinformation (LLM09:2025)", cert:"AAIR task 23 · AIGP I.A"},
+  llm:"LLM07:2026 Misinformation (LLM09:2025)", cert:"AAIR skill 23 · AIGP I.A"},
  {code:"ASI10",name:"Rogue Agents",
   what:"Agents act outside their intended scope, through faulty reasoning, misalignment or compromise, and may persist, hide activity or pursue goals no one approved.",
   example:"An agent keeps running after its owner leaves the company, with stale access and outdated instructions, still sending reports externally.",
@@ -602,6 +603,8 @@ const FRAMEWORKS = [
  <tr><td><b>OSFI Guideline E-23</b> Model Risk Management</td><td>Federally regulated financial institutions: enterprise model risk management covering all models, including AI/ML; model inventory, risk rating, independent validation, monitoring, explainability, third-party models, decommissioning.</td><td>Final Sep 2025; effective 1 May 2027</td></tr>
  <tr><td><b>Treasury Board Directive on Automated Decision-Making</b></td><td>Federal institutions using automated administrative decisions must complete an Algorithmic Impact Assessment (impact levels I–IV) and apply matching safeguards (peer review, notice, human involvement, explanation).</td><td>In force</td></tr>
  <tr><td><b>Voluntary Code of Conduct on advanced generative AI</b></td><td>Non-binding commitments on accountability, safety, fairness, transparency, human oversight, validity and robustness.</td><td>Voluntary (ISED, 2023)</td></tr>
+ <tr><td><b>Bill C-36</b>, Protecting Privacy and Consumer Data Act</td><td>Would modernize federal private-sector privacy law, including transparency about automated decision-making used for significant decisions about individuals.</td><td>Tabled 15 Jun 2026; not yet law. Check its status</td></tr>
+ <tr><td><b>National AI strategy</b> ("AI for All")</td><td>Five-year federal strategy; favours targeted rules and existing law over a single AI act, with privacy reform (Bill C-36) as a cornerstone.</td><td>Published Jun 2026; policy, not law</td></tr>
  <tr><td><b>CoE AI Convention</b></td><td>Canada signed the treaty on 11 Feb 2025.</td><td>Signed</td></tr></table></div>`,
  exam:"Not tested by name, but a good example of governance through existing law, a recurring AIGP theme (Domain II.A–II.B)."},
 
@@ -996,7 +999,7 @@ const MODULES = [
  <ul><li><b>Human-in-the-loop (HITL)</b>: a human approves each decision before it takes effect.</li>
  <li><b>Human-on-the-loop (HOTL)</b>: the system acts; a human monitors and can intervene.</li>
  <li><b>Human-in-command</b>: humans decide when and whether to use the system at all.</li></ul>
- <p>Oversight only works if the reviewer has authority, time, competence and enough information to disagree. Watch for <b>automation bias</b>, where reviewers rubber-stamp outputs. AAIR task 23 asks you to assess human oversight at critical decision points.</p>`},
+ <p>Oversight only works if the reviewer has authority, time, competence and enough information to disagree. Watch for <b>automation bias</b>, where reviewers rubber-stamp outputs. AAIR lists this among its other skills tested (item 23): "Assess human oversight controls at critical decision points for risk and AI impact."</p>`},
  {h:"Explainability techniques",html:`<p>Global explanations describe overall model behaviour; local explanations explain one decision. Common tools: feature importance, <b>SHAP</b>, <b>LIME</b>, counterfactual explanations ("you would have been approved if income were X"), and choosing an interpretable model where stakes are high. Documentation artefacts include <b>model cards</b>, <b>datasheets for datasets</b> and <b>system cards</b>.</p>`},
  {h:"ESG and societal impact",html:`<p>AAIR 1F includes environmental, social and governance impacts: energy and water use of training and inference, workforce displacement, effects on vulnerable groups, misinformation and concentration of power. Impact assessments should consider people outside the organization, not only the business.</p>`}
  ],
@@ -1042,7 +1045,7 @@ const MODULES = [
  <li><b>Algorithmic impact assessment</b>: public-sector variant (for example Canada's Directive on Automated Decision-Making).</li>
  </ul>
  <div class="callout tip"><b class="h">Timing</b>Do the impact assessment at design, before build or purchase, and revisit it when the system or its context changes.</div>`},
- {h:"Using AI in the risk function",html:`<p>AAIR task 20 asks how AI can support risk management itself: anomaly detection, horizon scanning of regulation, control testing automation and summarizing incidents. These tools are themselves AI systems that need governance.</p>`}
+ {h:"Using AI in the risk function",html:`<p>AAIR also tests using AI to support the risk management program itself (item 20 of its other skills tested), for example: anomaly detection, horizon scanning of regulation, control testing automation and summarizing incidents. These tools are themselves AI systems that need governance.</p>`}
  ],
  lens:{AAISM:"Domain 2A: assessment, thresholds and treatment.",AAIR:"Core of Domains 1 and 3 (79% of the exam). Integrate into ERM; owner accepts residual risk.",AAIA:"Domain 1C: audit whether AI risk management is designed and operating effectively.",AIGP:"III.A: harm matrices, mitigation hierarchy, impact assessments."},
  takeaways:["Business owners own risk; security advises.","Residual risk must sit within tolerance or be formally accepted.","Run impact assessments early and re-run on change."]},
@@ -1142,7 +1145,7 @@ const MODULES = [
  <li><b>Segregation of duties</b>: those who train a model should not be the only ones who approve its release.</li>
  <li><b>Fail safe</b>: on guardrail failure or low confidence, refuse or escalate to a human.</li></ul>`},
  {h:"MLSecOps and the secure AI pipeline",html:`<p>Bring DevSecOps practice to ML: version data, code and models together; scan dependencies and model files; gate releases on security, fairness and performance tests; record lineage; sign artefacts; and keep an <b>AI bill of materials (AI-BOM)</b> listing models, datasets, libraries and services.</p>`},
- {h:"Security monitoring and tooling",html:`<p>Log prompts, responses, tool calls and model versions with privacy safeguards. Feed alerts into the SOC. Watch for spikes in queries (extraction), unusual outputs, guardrail hits, cost anomalies and data egress. AAISM task statements include evaluating and deploying AI security tools, and also using AI to strengthen security operations.</p>`}
+ {h:"Security monitoring and tooling",html:`<p>Log prompts, responses, tool calls and model versions with privacy safeguards. Feed alerts into the SOC. Watch for spikes in queries (extraction), unusual outputs, guardrail hits, cost anomalies and data egress. AAISM supporting task 19 is to "review and implement AI security tools as part of the information security program."</p>`}
  ],
  lens:{AAISM:"Domain 3A and 3E (part of the 38% domain).",AAIA:"Domain 2: evaluate controls over development, change, access and monitoring."},
  takeaways:["Sign and verify model artefacts; avoid unsafe formats.","Segregate duties between training and release approval.","Feed AI telemetry into the SOC."]},
@@ -1565,7 +1568,7 @@ const LENS_CRAGE={
  lifecycle:"Domain 4.1: life-cycle governance, data lineage and traceability, model documentation.",
  architecture:"Domain 4.2: secure AI architecture, access control, encryption, API and network protection.",
  genai:"Domain 4.2: model security and security testing for generative AI systems.",
- agentic:"Domains 4.2 and 4.3: design controls and safety frameworks for autonomous AI.",
+ agentic:"The blueprint does not name agentic AI. Agent questions fall under domain 4.2 (access and design controls) and 4.3 (safety and human oversight), at a governance level.",
  data:"Domains 4.1 and 4.3: data governance, privacy mechanisms and anonymization.",
  secops:"Domain 4.2: monitoring AI systems in operation; Domain 5.2: ongoing testing.",
  incident:"Domain 5.1: AI incident response, communication, post-incident review and continuity.",
@@ -2370,7 +2373,7 @@ deepen("law",[
 <tr><td>NIST AI RMF and AI 600-1</td><td>Voluntary framework and generative AI profile</td><td>Structuring risk management (Govern, Map, Measure, Manage)</td></tr>
 <tr><td>OECD AI Principles</td><td>Intergovernmental principles</td><td>Shared values that many laws build on</td></tr>
 <tr><td>OWASP lists, MITRE ATLAS, CSA AICM</td><td>Community and industry security resources</td><td>Threats and technical controls</td></tr></table></div>
-<p>A practical approach: use ISO/IEC 42001 or NIST AI RMF as the program backbone, map legal obligations into it, and use the security resources for technical controls. Outside the EU, Canada has no comprehensive federal AI act (the proposed AIDA died in January 2025) but has privacy law and sector guidance such as OSFI E-23; the US relies on sector regulators, executive policy and state laws such as Colorado's.</p>`},
+<p>A practical approach: use ISO/IEC 42001 or NIST AI RMF as the program backbone, map legal obligations into it, and use the security resources for technical controls. Outside the EU, Canada has no comprehensive federal AI act (the proposed AIDA died in January 2025). It relies on privacy law, sector guidance such as OSFI E-23 and its June 2026 national AI strategy, and Bill C-36 (tabled 15 June 2026) would add transparency duties for automated decisions; the US relies on sector regulators, executive policy and state laws such as Colorado's.</p>`},
 {h:"Worked example: classifying three systems under the EU AI Act",html:`
 <div class="tbl"><table><tr><th>System</th><th>Classification</th><th>Main consequence</th></tr>
 <tr><td>A bank uses a vendor model to score consumer credit applications in the EU</td><td>High-risk (Annex III, creditworthiness); the bank is the deployer, the vendor the provider</td><td>Vendor: full provider obligations and conformity assessment. Bank: deployer duties, human oversight, logs, and a fundamental rights impact assessment</td></tr>
@@ -5516,7 +5519,7 @@ function progress(el,[cert]){
    <div class="card"><h3 style="margin-top:0">Weakest topics</h3>${focus.length?`<ul class="small">${focus.map(x=>{const d=drillFor(x.t);return `<li><b>${esc(TOPIC_NAMES[x.t]||x.t)}</b>: ${x.c}/${x.n} (${Math.round(100*x.r)}%). <a href="#/modules/${x.t}">Review the module</a> · <a href="#" data-prac="${x.t}">Practise 20 questions</a>${d?` · <a href="#/drills/${d.id}">Try a drill</a>`:""}</li>`;}).join("")}</ul>`:`<p class="small">${tracked?"No topic is below 75% with at least 3 answers. Nice work.":"Nothing yet."}</p>`}
     ${untried.length?`<p class="small"><b>Not enough answers yet:</b> ${untried.map(x=>`<a href="#" data-prac="${x.t}">${esc(TOPIC_NAMES[x.t]||x.t)}</a>`).join(" · ")}</p>`:""}</div>
    <div class="card"><h3 style="margin-top:0">Hands-on practice</h3><ul class="small">
-     <li>Scenario drills for ${esc(C.name)}: ${drDone.length}/${dr.length} attempted${drAvg!=null?`, average best ${drAvg}%`:""}. <a href="#/drills">Open drills</a></li>
+     ${dr.length?`<li>Scenario drills for ${esc(C.name)}: ${drDone.length}/${dr.length} attempted${drAvg!=null?`, average best ${drAvg}%`:""}. <a href="#/drills">Open drills</a></li>`:""}
      <li>Hands-on tasks${k==="SECAI"?" (closest to SecAI+ performance-based items)":""}: ${labDone.length}/${LABS.length} attempted${labDone.length?`, average best ${Math.round(labDone.reduce((a,x)=>a+S.pbq[x.id],0)/labDone.length)}%`:""}. <a href="#/labs">Open tasks</a></li>
      <li>Flashcards due today: ${srsDue().length}. <a href="#/flash">Review them</a></li>
      <li><a href="#/study/${k}">Six-week plan and cheat sheet for ${esc(C.name)}</a></li></ul>
@@ -5528,6 +5531,9 @@ function progress(el,[cert]){
    WHAT'S CHANGED (app changelog and watch list) and PRINTABLE HANDBOOK
    ============================================================ */
 const CHANGELOG=[
+ ["21 Dec 2026","Dashboard and README now open with a one-sentence statement of the problem the app solves, followed by six feature lines."],
+ ["21 Dec 2026","Verification pass on the expanded modules. Corrected: AAISM's AI security tools item is supporting task 19 (review and implement AI security tools), with no separate task on using AI in security operations; AAIR items 20 and 23 are now cited as AAIR's 'other skills tested' with their exact wording; Canada now includes Bill C-36 (tabled 15 June 2026) and the June 2026 national AI strategy. All 22 MITRE ATLAS IDs in the modules, the OWASP 2026 LLM and Agentic IDs, and the EU AI Act articles, dates and fines were checked and are unchanged."],
+ ["21 Dec 2026","TAISE and C|RAGE question tags reviewed against CSA's module titles and EC-Council's exam blueprint v1. They had been applied to almost every question. Now 300 questions count toward TAISE (audit-practice items, regional regulator specifics and AI-in-the-SOC tooling left out) and 286 toward C|RAGE (attack-taxonomy trivia, security-only standards, SOC tooling, forensics, IS audit profession items and the hands-on drills left out). Glossary tags tightened to match, and the C|RAGE agentic lens now notes that the blueprint does not name agentic AI."],
  ["21 Dec 2026","Reworded as a study course and general reference resource: new dashboard introduction, sidebar regrouped into Learn, Practice, Reference and Tools, and matching wording in the About page, handbook and book editions."],
  ["21 Dec 2026","Study course upgrade: all 16 modules expanded with study notes, worked examples, exam traps and self-checks (about 18,600 words, up from about 5,000); a Start here path on the dashboard; an In this module contents list; and every exam domain now links to the modules that teach it."],
  ["20 Dec 2026","App-wide search (sidebar button, / or Ctrl/⌘+K) across credentials, modules, frameworks, OWASP, MITRE ATLAS, case studies, drills, glossary and practice questions; off during mock and exam-mode quizzes. PDF and EPUB book editions published."],
@@ -5598,11 +5604,19 @@ PREREQ.TAISE={gate:false,short:"No prerequisite",
   text:"CSA sets no prerequisite. It recommends basic familiarity with AI, cloud and security concepts, and suggests its CCSK as foundational study.",
   src:"https://cloudsecurityalliance.org/education/taise"};
 
-/* Tag existing questions and glossary terms. TAISE is broad and introductory, so everything
-   except audit-technique items (sampling, evidence, audit reporting) is in scope. */
+/* Tag questions, glossary terms and drills against CSA's ten module titles (CSA publishes no
+   sub-topics; reviewed 21 Dec 2026). TAISE is broad, so most items are in scope. Left out:
+   items about performing an audit (sampling, audit reporting, auditor tooling and independence),
+   US state and Canadian regulator specifics, using AI as a tool inside security operations
+   (SOC assistants, IDE and CI/CD plug-ins), and items framed around another exam's practices. */
+const TAISE_OUT=["When auditing a vendor-supplied AI service, the auditor cann", "An auditor tests whether AI incidents are handled properly. ", "Which is the BEST criterion for an auditor to assess the pri", "What happened to Colorado's original AI Act (SB 24-205)?", "In Canada, which instrument sets model risk management expec", "Several AI agents share one service account with broad permi", "A SOC wants its AI assistant to query the SIEM and ticketing", "A developer uses an AI plug-in in their IDE to review code f", "Which use of AI in vulnerability management gives the MOST v", "A team wants an AI agent to draft incident tickets from SIEM", "Where does an AI-assisted security step fit BEST in a CI/CD ", "A security team uses a low-code AI workflow to summarize thr", "An analyst uses a chatbot to help threat-model a new web app"];
+const TAISE_KEEP_AUDIT=["Which monitoring practice for an LLM application BEST"];
 (function(){
-  QUIZ.forEach(q=>{ if(!q.c.includes("TAISE") && q.t!=="audit") q.c.push("TAISE"); });
-  GLOSSARY.forEach(g=>{ if(/\bTAISE\b/.test(g[2])) return; if(!/^(Statistical sampling|Three lines model|Key control indicator)/.test(g[0])) g[2]+=" TAISE"; });
+  const out=q=>{const st=q.q.slice(0,60);
+    if(q.t==="audit" && !TAISE_KEEP_AUDIT.some(k=>q.q.startsWith(k))) return true;
+    return TAISE_OUT.includes(st);};
+  QUIZ.forEach(q=>{ q.c=q.c.filter(x=>x!=="TAISE"); if(!out(q)) q.c.push("TAISE"); });
+  GLOSSARY.forEach(g=>{ if(/\bTAISE\b/.test(g[2])) return; if(!/^(Statistical sampling|Three lines model|Key control indicator|Performance-based question)/.test(g[0])) g[2]+=" TAISE"; });
   DRILLS.forEach(d=>{ if(!d.certs.includes("TAISE")) d.certs.push("TAISE"); });
 })();
 /* ============================================================
@@ -5610,18 +5624,28 @@ PREREQ.TAISE={gate:false,short:"No prerequisite",
    ============================================================ */
 TOPIC_DOMAIN.CRAGE={foundations:0,trust:0,deploy:1,governance:1,law:1,risk:2,threats:2,supply:2,lifecycle:3,architecture:3,genai:3,agentic:3,data:3,secops:4,incident:4,audit:4};
 MOCK_SPEC.CRAGE={full:100,min:180,note:"Real exam (612-51): 100 multiple-choice questions in 3 hours, weighted 17/24/16/27/16 across five domains. This mock follows the same length, time and weights."};
-PLANS.CRAGE=[["Week 1","Domain 1: AI ecosystem and ethics","foundations, trust → OECD principles; glossary"],["Week 2","Domain 2: strategy, governance and compliance","governance, law → NIST AI RMF, ISO/IEC 42001, EU AI Act"],["Week 3","Domain 3: risk and third parties","risk, supply → risk builder; CSA AICM; case studies"],["Week 4","Domain 4 (27%): life cycle, architecture, privacy and trust","lifecycle, architecture, data → diagrams; scenario drills"],["Week 5","Domain 5: incident response and assurance","incident, audit → case studies; IIA AI Auditing Framework"],["Week 6","Mocks and weak areas","two 3-hour mocks; aim for 85% or more, since the pass mark can be as high as 85%"]];
+PLANS.CRAGE=[["Week 1","Domain 1: AI ecosystem and ethics","foundations, trust → OECD principles; glossary"],["Week 2","Domain 2: strategy, governance and compliance","governance, law → NIST AI RMF, ISO/IEC 42001, EU AI Act"],["Week 3","Domain 3: risk and third parties","risk, supply → risk builder; CSA AICM; case studies"],["Week 4","Domain 4 (27%): life cycle, architecture, privacy and trust","lifecycle, architecture, data → diagrams; ISO/IEC 42001 Annex A"],["Week 5","Domain 5: incident response and assurance","incident, audit → case studies; IIA AI Auditing Framework"],["Week 6","Mocks and weak areas","two 3-hour mocks; aim for 85% or more, since the pass mark can be as high as 85%"]];
 CHEAT.CRAGE=["Five domains: 17 / 24 / 16 / 27 / 16. Domain 4, development and implementation governance, is the largest.","Pass mark varies by exam form, from 60% to 85%: prepare for the top of that range.","Not open-book: 100 questions in 3 hours is about 1.8 minutes each.","Ethics: know the OECD AI Principles, UNESCO's Recommendation, and the US DoD's five AI ethical principles (responsible, equitable, traceable, reliable, governable).","Strategy before tools: align AI use cases to business goals, readiness and risk appetite; measure performance with KPIs.","Governance: clear roles (board, AI committee, owners), policies covering the whole life cycle, and change management.","Frameworks: NIST AI RMF (Govern, Map, Measure, Manage), ISO/IEC 42001 AIMS, EU AI Act risk tiers and roles.","Third parties: due diligence, data and model provenance, contract terms for liability, audit rights and incident notice.","Life cycle: data lineage, model documentation (model cards), version control and traceability.","Assurance: test security, privacy and fairness; validate models independently; keep audit evidence; track remediation."];
 PREREQ.CRAGE={gate:true,short:"Official training or 2 years in InfoSec",
   text:"EC-Council lets you sit the exam if you either attend official EC-Council training or have at least two years of information security work experience. The experience route needs an approved application (US$100, non-refundable), which is valid for three months.",
   src:"https://cert.eccouncil.org/?p=2075"};
 
-/* Tag existing questions, glossary terms and drills. C|RAGE spans ethics, strategy, risk,
-   life-cycle controls, security architecture and assurance, so every topic is in scope. */
+/* Tag questions, glossary terms and drills against EC-Council's C|RAGE exam blueprint v1
+   (exam 612-51; reviewed 21 Dec 2026). The blueprint is governance-level: it names threat
+   identification, design controls, security testing, monitoring, incident response and audit
+   procedures and evidence, but not specific attack techniques, agentic AI, audit sampling or
+   AI-assisted security operations. Left out: taxonomy and naming trivia (OWASP IDs, NIST AI
+   100-2 classes, ATLAS tactics, MAESTRO layers), security-only standards (ISO/IEC 27090, ETSI,
+   SAIF, SP 800-218A, NIST Cyber AI Profile), SOC tooling and AI-enabled attack techniques,
+   forensics, IS audit profession items (sampling, independence, reporting lines, audit
+   planning, auditor tooling), US state and Canadian regulator specifics, and the hands-on
+   drills, which test attack-trace analysis rather than governance. */
+const CRAGE_OUT=["In NIST AI 100-2 E2025, a jailbreak that makes a generative ", "In NIST AI 100-2 E2025, which three attack classes apply to ", "Which resource is BEST for building AI-specific adversary em", "In MITRE ATLAS, which tactic is specific to AI systems and h", "Which resource is BEST for mapping how real adversaries have", "The NIST Cyber AI Profile (IR 8596) organizes AI cybersecuri", "A finance clerk receives a video call from someone who looks", "A SOC wants its AI assistant to query the SIEM and ticketing", "A developer uses an AI plug-in in their IDE to review code f", "Which use of AI in vulnerability management gives the MOST v", "Why do AI-generated phishing emails make traditional user aw", "A finance clerk receives a video call from what appears to b", "How does AI MOST change the reconnaissance phase of an attac", "Which defensive implication follows MOST directly from attac", "A team wants an AI agent to draft incident tickets from SIEM", "Where does an AI-assisted security step fit BEST in a CI/CD ", "A security team uses a low-code AI workflow to summarize thr", "An analyst uses a chatbot to help threat-model a new web app", "A security team adds AI-specific detections to its SIEM. Whi", "Internal audit is asked to design the controls for a new AI ", "An auditor wants to project the error rate of AI-driven loan", "Before using data analytics on a model's decision logs, the ", "An auditor uses a generative AI tool to draft working papers", "An IS auditor is planning the first audit of the organizatio", "During fieldwork, an auditor finds the model owner has alrea", "Which is the PRIMARY reason to validate the completeness of ", "An auditor uses an AI tool to flag anomalous journal entries", "To whom should an auditor report a significant AI governance", "The IIA's AI Auditing Framework is organized around which th", "Which is the MOST important factor in an auditor's risk-base", "An auditor tests whether AI incidents are handled properly. ", "An LLM generates HTML that the web app renders directly, lea", "In the 2026 OWASP Top 10 for LLM Applications, what was 'Sys", "Which risk moved to number 3 in the 2026 OWASP LLM Top 10, r", "In MAESTRO, which layer covers the agent's interactions with", "In the EchoLeak vulnerability (CVE-2025-32711), what made th", "An employee connects an unreviewed MCP server to a shared te", "Several AI agents share one service account with broad permi", "During forensics on a suspected prompt injection incident, w", "What does the OWASP principle of 'least agency' require?", "Which BEST describes 'least agency' as a governance principl", "Singapore's Model AI Governance Framework for Agentic AI sta", "Which standard, published in October 2026, gives guidance on", "Which phase of ETSI TS 104 223 (based on the UK AI Cyber Sec", "Which Google SAIF element is about placing AI risk in the co", "What happened to Colorado's original AI Act (SB 24-205)?", "In Canada, which instrument sets model risk management expec", "Which joint guidance (May 2025) names data supply chain, mal", "NIST SP 800-218A extends which existing framework for genera"];
+const CRAGE_GLOSS_OUT=["Agent Goal Hijack", "Cascading failures (ASI08)", "Memory and context poisoning (ASI06)", "Rogue agents (ASI10)", "Tool misuse (ASI02)", "Hidden context exposure", "System prompt leakage", "Unbounded consumption", "Slopsquatting", "Tool poisoning", "Direct prompting attack", "Evasion (NIST)", "Integrity violation (NIST)", "Misuse violation (NIST)", "Property inference", "Supply chain attack (NIST GenAI)", "Black-box attack", "White-box attack", "Pickle (unsafe serialization)", "Safetensors", "Log-probabilities", "Spotlighting", "Chain-of-thought prompting", "Few-shot prompting", "Zero-shot prompting", "Performance-based question", "Statistical sampling", "COSAiS / COSIS", "Cyber AI Profile", "ETSI TS 104 223", "ISO/IEC 27090", "AI SecOps"];
 (function(){
-  QUIZ.forEach(q=>{ if(!q.c.includes("CRAGE")) q.c.push("CRAGE"); });
-  GLOSSARY.forEach(g=>{ if(!/\bCRAGE\b/.test(g[2])) g[2]+=" CRAGE"; });
-  DRILLS.forEach(d=>{ if(!d.certs.includes("CRAGE")) d.certs.push("CRAGE"); });
+  QUIZ.forEach(q=>{ q.c=q.c.filter(x=>x!=="CRAGE"); if(!CRAGE_OUT.includes(q.q.slice(0,60))) q.c.push("CRAGE"); });
+  GLOSSARY.forEach(g=>{ if(/\bCRAGE\b/.test(g[2])) return; if(!CRAGE_GLOSS_OUT.some(n=>g[0].startsWith(n))) g[2]+=" CRAGE"; });
+  DRILLS.forEach(d=>{ d.certs=d.certs.filter(x=>x!=="CRAGE"); });
 })();
 /* ============================================================
    APP-WIDE SEARCH: one index over every page's content.
@@ -5801,8 +5825,15 @@ function home(el){
   const known=Object.keys(S.known).filter(k=>S.known[k]).length;
   el.innerHTML=`
   <h1>AI Security Fundamentals</h1>
-  <p class="lead">A free study course and reference resource for AI security, risk, governance and audit. Use it as a <b>course</b>: work through ${MODULES.length} modules, then practise with ${QUIZ.length} questions, flashcards, hands-on drills and timed mock exams. Or use it as a <b>reference</b>: the MITRE ATLAS matrix, the OWASP Top 10s for agentic and LLM applications, ${FRAMEWORKS.length} law and framework pages, real case studies and a glossary, all searchable.</p>
-  <p class="small muted" style="margin-top:-4px">Preparing for an exam? Everything is mapped to nine AI credentials: ISACA <b>AAISM</b>, <b>AAIR</b>, <b>AAIA</b> and <b>AAIG</b>, IAPP <b>AIGP</b>, <b>ISC2 AI Security</b> (pilot), CompTIA <b>SecAI+</b>, CSA <b>TAISE</b> and EC-Council <b>C|RAGE</b>.</p>
+  <p class="lead"><b>The problem:</b> what you need to know about AI security, risk, governance and audit is scattered across nine overlapping certifications, dozens of frameworks and fast-changing laws, with no single place to learn it once and see what each exam expects.</p>
+  <ul class="features">
+   <li><b>Learn it once:</b> ${MODULES.length} study modules with plain explanations, worked examples, exam traps and self-checks.</li>
+   <li><b>Practise like the exam:</b> ${QUIZ.length} scenario questions, flashcards, ${DRILLS.length} hands-on attack drills and timed mock exams weighted to each exam's domains.</li>
+   <li><b>Target your credential:</b> ISACA <b>AAISM</b>, <b>AAIR</b>, <b>AAIA</b> and <b>AAIG</b>, IAPP <b>AIGP</b>, <b>ISC2 AI Security</b> (pilot), CompTIA <b>SecAI+</b>, CSA <b>TAISE</b> and EC-Council <b>C|RAGE</b>, mapped domain by domain, with prerequisites shown up front and your weak areas tracked.</li>
+   <li><b>Look things up fast:</b> the full MITRE ATLAS matrix, both OWASP Top 10s, ${FRAMEWORKS.length} law and framework pages, real case studies and a glossary, all searchable.</li>
+   <li><b>Trust what you read:</b> facts checked against primary sources and dated, with a log of every change.</li>
+   <li><b>Free and private:</b> one HTML file that works offline, with no sign-up; your progress stays in your browser.</li>
+  </ul>
   ${(()=>{const nx=MODULES.find(m=>!S.done[m.id])||MODULES[0];const started=MODULES.some(m=>S.done[m.id]);return `<div class="card start-here" style="margin-top:16px"><h2 style="margin:0 0 6px">${started?"Continue studying":"Start here"}</h2>
    <p class="small muted" style="margin:0 0 10px">New to the app? Work through these four steps. Each module takes about 5 to 10 minutes to read, plus its self-check and topic quiz.</p>
    <ol class="steps">
