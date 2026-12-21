@@ -1,6 +1,6 @@
 # AI Security Fundamentals
 
-**A free, open-source study course for AI security, risk, governance and audit.** It runs offline in your browser as a single HTML file, and comes with PDF and EPUB editions.
+**A free, open-source study course and reference resource for AI security, risk, governance and audit.** Work through it as a course, or use it to look things up. It runs offline in your browser as a single HTML file, and comes with PDF and EPUB editions.
 
 Learn the material in 16 study modules, practise with 335 questions, timed mock exams, flashcards and hands-on scenario drills, and see exactly what each of nine AI credentials tests:
 
@@ -31,7 +31,7 @@ Exam facts, laws and framework details were checked against primary sources on 1
 
 > **Opening it from GitHub?** GitHub shows HTML files as source code instead of running them. Download the file first, or open the GitHub Pages link if the repository provides one.
 
-**Prefer to read or print?** `ai-security-fundamentals.pdf` (243 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the reference and study content: credentials, modules with their self-checks, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards, search and the interactive tools work only in the app.
+**Prefer to read or print?** `ai-security-fundamentals.pdf` (244 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the reference and study content: credentials, modules with their self-checks, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards, search and the interactive tools work only in the app.
 
 ---
 
@@ -47,6 +47,8 @@ Exam facts, laws and framework details were checked against primary sources on 1
 ---
 
 ## What's inside
+
+The sidebar groups everything into four sections: **Learn** (learning modules and study plans), **Practice** (flashcards, quiz and mock exams, scenario drills, hands-on tasks and weak areas), **Reference** (frameworks, MITRE ATLAS, both OWASP Top 10s, threats and controls, case studies, diagrams, the crosswalk and the glossary) and **Tools** (interactive tools and the data flow builder). Search covers all of it.
 
 | Area | Contents |
 |---|---|

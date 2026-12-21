@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Security Fundamentals: AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 AI Security · SecAI+ · TAISE · C|RAGE · OWASP</title>
+<title>AI Security Fundamentals: a free study course and reference for AI security, risk, governance and audit</title>
 <style>
 :root{
   --bg:#0f1420; --bg2:#151b2b; --card:#1a2236; --card2:#202a42; --line:#2c3854;
@@ -256,30 +256,32 @@ a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.
 </div>
 <div class="app">
   <aside class="side" id="side">
-    <div class="brand"><div class="logo">AI</div><div><b>AI Security Fundamentals</b><small>AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 · SecAI+ · TAISE · C|RAGE</small></div></div>
+    <div class="brand"><div class="logo">AI</div><div><b>AI Security Fundamentals</b><small>Study course &amp; reference</small></div></div>
     <button class="sr-open js-search" aria-keyshortcuts="/ Control+K Meta+K" title="Search the app (/ or Ctrl+K)"><span aria-hidden="true">🔍</span> Search<kbd aria-hidden="true">/</kbd></button>
     <nav class="nav" id="nav" aria-label="Main">
       <button data-view="home"><span class="ico">⌂</span>Dashboard</button>
       <div class="grp">Learn</div>
       <button data-view="modules"><span class="ico">📘</span>Learning modules</button>
-      <button data-view="agentic"><span class="ico">🤖</span>OWASP Agentic Top 10</button>
-      <button data-view="llm"><span class="ico">💬</span>OWASP LLM Top 10</button>
-      <button data-view="threats"><span class="ico">🛡</span>Threats &amp; controls</button>
-      <button data-view="atlas"><span class="ico">🎯</span>MITRE ATLAS matrix</button>
-      <button data-view="frameworks"><span class="ico">⚖</span>Framework library</button>
-      <button data-view="crosswalk"><span class="ico">⇄</span>Cert crosswalk</button>
-      <button data-view="cases"><span class="ico">📰</span>Case studies</button>
-      <button data-view="diagrams"><span class="ico">🗺</span>Architecture diagrams</button>
-      <button data-view="tools"><span class="ico">🧭</span>Interactive tools</button>
-      <button data-view="builder"><span class="ico">🧩</span>Data flow builder</button>
+      <button data-view="study"><span class="ico">🗓</span>Study plans &amp; cheat sheets</button>
       <div class="grp">Practice</div>
       <button data-view="flash"><span class="ico">🃏</span>Flashcards</button>
       <button data-view="quiz"><span class="ico">✎</span>Practice quiz &amp; mock exams</button>
       <button data-view="drills"><span class="ico">🎯</span>Scenario drills</button>
       <button data-view="labs"><span class="ico">🧪</span>Hands-on tasks</button>
       <button data-view="progress"><span class="ico">📈</span>Weak areas</button>
-      <button data-view="study"><span class="ico">🗓</span>Study plans &amp; cheat sheets</button>
+      <div class="grp">Reference</div>
+      <button data-view="frameworks"><span class="ico">⚖</span>Framework library</button>
+      <button data-view="atlas"><span class="ico">🎯</span>MITRE ATLAS matrix</button>
+      <button data-view="agentic"><span class="ico">🤖</span>OWASP Agentic Top 10</button>
+      <button data-view="llm"><span class="ico">💬</span>OWASP LLM Top 10</button>
+      <button data-view="threats"><span class="ico">🛡</span>Threats &amp; controls</button>
+      <button data-view="cases"><span class="ico">📰</span>Case studies</button>
+      <button data-view="diagrams"><span class="ico">🗺</span>Architecture diagrams</button>
+      <button data-view="crosswalk"><span class="ico">⇄</span>Cert crosswalk</button>
       <button data-view="glossary"><span class="ico">🔎</span>Glossary</button>
+      <div class="grp">Tools</div>
+      <button data-view="tools"><span class="ico">🧭</span>Interactive tools</button>
+      <button data-view="builder"><span class="ico">🧩</span>Data flow builder</button>
       <div class="grp">More</div>
       <button data-view="about"><span class="ico">ℹ</span>About &amp; sources</button>
       <button data-view="changes"><span class="ico">🆕</span>What's changed</button>
@@ -5526,6 +5528,7 @@ function progress(el,[cert]){
    WHAT'S CHANGED (app changelog and watch list) and PRINTABLE HANDBOOK
    ============================================================ */
 const CHANGELOG=[
+ ["21 Dec 2026","Reworded as a study course and general reference resource: new dashboard introduction, sidebar regrouped into Learn, Practice, Reference and Tools, and matching wording in the About page, handbook and book editions."],
  ["21 Dec 2026","Study course upgrade: all 16 modules expanded with study notes, worked examples, exam traps and self-checks (about 18,600 words, up from about 5,000); a Start here path on the dashboard; an In this module contents list; and every exam domain now links to the modules that teach it."],
  ["20 Dec 2026","App-wide search (sidebar button, / or Ctrl/⌘+K) across credentials, modules, frameworks, OWASP, MITRE ATLAS, case studies, drills, glossary and practice questions; off during mock and exam-mode quizzes. PDF and EPUB book editions published."],
  ["20 Dec 2026","EC-Council C|RAGE (Certified Responsible AI Governance & Ethics, exam 612-51) added as the ninth credential: five blueprint domains, 100-question mock, study plan, cheat sheet, prerequisite and module lenses."],
@@ -5566,15 +5569,15 @@ function changes(el){
 }
 function handbook(el){
   el.innerHTML=`<div class="row no-print" style="margin-bottom:10px"><h1 style="margin:0">Printable handbook</h1><span class="spacer"></span><button class="btn primary" id="hbPrint">🖨 Print or save as PDF</button></div>
-  <p class="lead no-print">All modules, exam outlines, the OWASP lists and the glossary on one page. Use your browser's print dialog and choose "Save as PDF" to keep a copy. It runs to many pages.</p>
+  <p class="lead no-print">The course and reference material on one page: all modules, exam outlines, the OWASP lists and the glossary. Use your browser's print dialog and choose "Save as PDF" to keep a copy. It runs to many pages.</p>
   <div id="hb" class="handbook">
    <h1>AI Security Fundamentals: handbook</h1>
-   <p class="small">Facts checked ${VERIFIED}. An independent study aid, not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, EC-Council, OWASP or MITRE.</p>
-   <h2>Contents</h2><ol class="small"><li>Certifications</li><li>Learning modules</li><li>OWASP Top 10 for Agentic Applications</li><li>OWASP Top 10 for LLM Applications (2026)</li><li>Glossary</li></ol>
-   <h2 class="hb-break">1. Certifications</h2>
-   ${CERT_KEYS.map(k=>{const c=CERTS[k];return `<section class="card"><h3>${esc(c.name)}: ${esc(c.full)}</h3><p class="small">${c.facts}</p>${PREREQ[k]?`<p class="small"><b>Prerequisite:</b> ${esc(PREREQ[k].short)}.</p>`:""}<ul class="small">${c.domains.map(d=>`<li><b>${d.n}</b>${c.weightsUnpublished?"":` (${k==="AIGP"?"≈":""}${d.w}%)`}: ${d.subs.join("; ")}</li>`).join("")}</ul><p class="small"><b>Mindset:</b> ${c.mindset}</p></section>`;}).join("")}
-   <h2 class="hb-break">2. Learning modules</h2>
+   <p class="small">Facts checked ${VERIFIED}. A free, independent study course and reference resource, not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, EC-Council, OWASP or MITRE.</p>
+   <h2>Contents</h2><ol class="small"><li>Learning modules</li><li>Certifications</li><li>OWASP Top 10 for Agentic Applications</li><li>OWASP Top 10 for LLM Applications (2026)</li><li>Glossary</li></ol>
+   <h2 class="hb-break">1. Learning modules</h2>
    ${MODULES.map((m,i)=>`<section><h3>${i+1}. ${m.title}</h3><p>${m.summary}</p>${m.sections.map(s=>`<h4>${s.h}</h4>${s.html}`).join("")}<h4>Exam lens</h4><ul class="small">${Object.entries(m.lens).map(([k,v])=>`<li><b>${TAG_LABEL[k]||k}:</b> ${v}</li>`).join("")}</ul><h4>Key takeaways</h4><ul>${m.takeaways.map(t=>`<li>${t}</li>`).join("")}</ul></section>`).join("")}
+   <h2 class="hb-break">2. Certifications</h2>
+   ${CERT_KEYS.map(k=>{const c=CERTS[k];return `<section class="card"><h3>${esc(c.name)}: ${esc(c.full)}</h3><p class="small">${c.facts}</p>${PREREQ[k]?`<p class="small"><b>Prerequisite:</b> ${esc(PREREQ[k].short)}.</p>`:""}<ul class="small">${c.domains.map(d=>`<li><b>${d.n}</b>${c.weightsUnpublished?"":` (${k==="AIGP"?"≈":""}${d.w}%)`}: ${d.subs.join("; ")}</li>`).join("")}</ul><p class="small"><b>Mindset:</b> ${c.mindset}</p></section>`;}).join("")}
    <h2 class="hb-break">3. OWASP Top 10 for Agentic Applications</h2>
    ${AGENTIC.map(a=>`<section><h3>${a.code} ${esc(a.name)}</h3><p>${esc(a.what)}</p><p class="small"><b>Example:</b> ${esc(a.example)}</p><ul class="small">${a.mitigate.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}
    <h2 class="hb-break">4. OWASP Top 10 for LLM Applications (2026)</h2>
@@ -5798,7 +5801,8 @@ function home(el){
   const known=Object.keys(S.known).filter(k=>S.known[k]).length;
   el.innerHTML=`
   <h1>AI Security Fundamentals</h1>
-  <p class="lead">A free study course for AI security, risk, governance and audit. Learn the material in ${MODULES.length} modules, practise with ${QUIZ.length} questions, timed mock exams, flashcards and hands-on drills, and see exactly what each of ${CERT_KEYS.length} AI credentials tests: ISACA <b>AAISM</b>, <b>AAIR</b>, <b>AAIA</b> and <b>AAIG</b>, IAPP <b>AIGP</b>, <b>ISC2 AI Security</b> (pilot), CompTIA <b>SecAI+</b>, CSA <b>TAISE</b> and EC-Council <b>C|RAGE</b>. It also covers the OWASP Top 10 for <b>Agentic Applications</b> and <b>LLM Applications</b>.</p>
+  <p class="lead">A free study course and reference resource for AI security, risk, governance and audit. Use it as a <b>course</b>: work through ${MODULES.length} modules, then practise with ${QUIZ.length} questions, flashcards, hands-on drills and timed mock exams. Or use it as a <b>reference</b>: the MITRE ATLAS matrix, the OWASP Top 10s for agentic and LLM applications, ${FRAMEWORKS.length} law and framework pages, real case studies and a glossary, all searchable.</p>
+  <p class="small muted" style="margin-top:-4px">Preparing for an exam? Everything is mapped to nine AI credentials: ISACA <b>AAISM</b>, <b>AAIR</b>, <b>AAIA</b> and <b>AAIG</b>, IAPP <b>AIGP</b>, <b>ISC2 AI Security</b> (pilot), CompTIA <b>SecAI+</b>, CSA <b>TAISE</b> and EC-Council <b>C|RAGE</b>.</p>
   ${(()=>{const nx=MODULES.find(m=>!S.done[m.id])||MODULES[0];const started=MODULES.some(m=>S.done[m.id]);return `<div class="card start-here" style="margin-top:16px"><h2 style="margin:0 0 6px">${started?"Continue studying":"Start here"}</h2>
    <p class="small muted" style="margin:0 0 10px">New to the app? Work through these four steps. Each module takes about 5 to 10 minutes to read, plus its self-check and topic quiz.</p>
    <ol class="steps">
@@ -5806,13 +5810,14 @@ function home(el){
     <li><b>Test yourself on that topic.</b> Use "Quiz this topic" at the end of the module, then read every explanation, including for the ones you got right.</li>
     <li><b>Lock in the vocabulary.</b> Review the <a href="#/flash">flashcards</a> that are due each day.</li>
     <li><b>Aim at your exam.</b> Open your credential's <a href="#/study">study plan</a>: it links every exam domain to the modules that teach it. Then finish with a timed <a href="#/quiz">mock exam</a>.</li>
-   </ol></div>`;})()}
+   </ol>
+   <p class="small muted" style="margin:10px 0 0">Looking something up instead? Press <kbd>/</kbd> to search everything, or go straight to the <a href="#/frameworks">Framework library</a>, the <a href="#/atlas">MITRE ATLAS matrix</a> or the <a href="#/glossary">Glossary</a>.</p></div>`;})()}
   <div class="grid g3" style="margin-top:18px">
     <div class="card"><div class="muted small">Modules completed</div><div class="stat">${done} / ${MODULES.length}</div><div class="progress"><i style="width:${100*done/MODULES.length}%"></i></div></div>
     <div class="card"><div class="muted small">Best quiz score</div><div class="stat">${best===null?"—":best+"%"}</div><div class="small muted">${S.quiz.length} attempt${S.quiz.length===1?"":"s"} · ${QUIZ.length} questions in bank</div></div>
     <div class="card"><div class="muted small">Flashcards known</div><div class="stat">${known} / ${GLOSSARY.length}</div><div class="progress"><i style="width:${100*known/GLOSSARY.length}%"></i></div><div class="small muted"><a href="#/flash">${srsDue().length} due for review today</a></div></div>
   </div>
-  <h2>What each of the ${CERT_KEYS.length} credentials tests</h2><p class="small muted" style="margin-top:-6px">Exam facts, prerequisites and domain weights. Under each domain, "Study" links take you to the modules that teach it.</p>
+  <h2>What each of the ${CERT_KEYS.length} credentials tests</h2><p class="small muted" style="margin-top:-6px">For exam candidates: exam facts, prerequisites and domain weights. Under each domain, "Study" links take you to the modules that teach it.</p>
   <div class="grid g2">${CERT_KEYS.map(k=>{const c=CERTS[k];return `
     <div class="card">
       <div class="row"><h3 style="margin:0;color:${c.color}">${c.name}</h3><span class="spacer"></span>${c.status?`<span class="pill-stage">${c.status}</span>`:""}${tag(k)}</div>
@@ -5858,7 +5863,7 @@ function modules(el,[id]){
   const idx = MODULES.indexOf(m);
   el.innerHTML=`
   <h1>Learning modules</h1>
-  <p class="lead">${MODULES.length} modules that teach the shared body of knowledge behind every AI security and governance exam. Read them in order, or jump to the topics your exam weights most.</p>
+  <p class="lead">${MODULES.length} modules that teach the core of AI security, risk, governance and audit, from how models work to agentic AI, privacy, incident response and the law. Read them in order as a course, or open any one as a reference. They also cover the shared body of knowledge behind the main AI credentials.</p>
   <div class="mod-wrap" style="margin-top:16px">
     <nav class="mod-list" aria-label="Modules">${MODULES.map((x,i)=>`<button data-id="${x.id}" class="${x.id===m.id?"on":""}"><span class="chk">${S.done[x.id]?"✓":(i+1)+"."}</span><span>${x.title}</span></button>`).join("")}</nav>
     <article class="mod-body">
@@ -6303,7 +6308,7 @@ function mergeProgress(d){
 function about(el){
   el.innerHTML=`
   <h1>About and sources</h1>
-  <p class="lead">All facts were last checked against primary sources on ${VERIFIED}. This is an independent study aid. It is not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, EC-Council, OWASP or MITRE, and its questions are original practice items, not real exam questions.</p>
+  <p class="lead">All facts were last checked against primary sources on ${VERIFIED}. <b>AI Security Fundamentals</b> is a free, independent study course and reference resource for AI security, risk, governance and audit. It is not affiliated with or endorsed by ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, EC-Council, OWASP or MITRE, and its questions are original practice items, not real exam questions.</p>
   <div class="card"><h3>Sources used (checked December 2026)</h3><ul class="small">
    <li>ISACA AAISM exam content outline (3 domains: 31% / 31% / 38%)</li>
    <li>ISACA AAIR exam content outline (3 domains: 37% / 21% / 42%; 90 questions)</li>
