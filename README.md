@@ -7,7 +7,7 @@
 - **Learn it once:** 16 study modules with plain explanations, worked examples, exam traps and self-checks.
 - **Practise like the exam:** 335 scenario questions, flashcards, 12 hands-on attack drills and timed mock exams weighted to each exam's domains.
 - **Target your credential:** all nine credentials below, mapped domain by domain, with prerequisites shown up front and your weak areas tracked.
-- **Look things up fast:** the full MITRE ATLAS matrix, both OWASP Top 10s, 28 law and framework pages, real case studies and a glossary, all searchable.
+- **Look things up fast:** the full MITRE ATLAS matrix, both OWASP Top 10s, 29 law and framework pages, real case studies and a glossary, all searchable.
 - **Trust what you read:** facts checked against primary sources and dated, with a log of every change.
 - **Free and private:** one HTML file that works offline, with no sign-up; your progress stays in your browser. PDF and EPUB editions are included.
 
@@ -25,7 +25,7 @@ The credentials it covers:
 | Cloud Security Alliance with Northeastern University | **TAISE**: Trusted AI Safety Expert certificate | Live since 22 October 2025 |
 | EC-Council | **C\|RAGE**: Certified Responsible AI Governance & Ethics (exam 612-51) | Launched 10 February 2026; ANAB-accredited under ISO/IEC 17024 |
 
-It also covers the **OWASP Top 10 for Agentic Applications (2026)**, the **OWASP Top 10 for LLM Applications** (2025 and 2026 editions), the full **MITRE ATLAS** knowledge base and 28 laws, standards and frameworks.
+It also covers the **OWASP Top 10 for Agentic Applications (2026)**, the **OWASP Top 10 for LLM Applications** (2025 and 2026 editions), the full **MITRE ATLAS** knowledge base and 29 laws, standards and frameworks.
 
 Exam facts, laws and framework details were checked against primary sources on 19 and 20 December 2026; the study modules were expanded on 21 December 2026. Each framework page and case study links to its source.
 
@@ -40,7 +40,7 @@ Exam facts, laws and framework details were checked against primary sources on 1
 
 > **Opening it from GitHub?** GitHub shows HTML files as source code instead of running them. Download the file first, or open the GitHub Pages link if the repository provides one.
 
-**Prefer to read or print?** `ai-security-fundamentals.pdf` (244 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the reference and study content: credentials, modules with their self-checks, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards, search and the interactive tools work only in the app.
+**Prefer to read or print?** `ai-security-fundamentals.pdf` (246 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the reference and study content: credentials, modules with their self-checks, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards, search and the interactive tools work only in the app.
 
 ---
 
@@ -68,7 +68,7 @@ The sidebar groups everything into four sections: **Learn** (learning modules an
 | **OWASP LLM Top 10** | 2026 edition side by side with 2025 |
 | **Threats & controls** | Attack classes (NIST AI 100-2, 2025 edition) with the matching controls |
 | **MITRE ATLAS matrix** | The full ATLAS knowledge base (release 2026.11): 16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations and 85 case studies. Search and filter by platform and maturity, then click through to descriptions, how each mitigation applies, and step-by-step attack procedures. ATLAS IDs anywhere in the app link into it |
-| **Framework library** | 28 source-linked pages covering laws, risk frameworks, ISO standards and security frameworks. Each page has its issuer, status, structure, how the exams use it and the date it was checked |
+| **Framework library** | 29 source-linked pages covering laws, risk frameworks, ISO standards and security frameworks. Each page has its issuer, status, structure, how the exams use it and the date it was checked |
 | **Cert crosswalk** | Where each theme appears in all nine credentials, plus a NIST AI RMF / ISO 42001 / EU AI Act mapping |
 | **Case studies** | 10 verified real-world incidents, each mapped to OWASP, ATLAS and framework items |
 | **Architecture diagrams** | An LLM app that retrieves documents and calls tools, and a multi-agent system. Both mark trust boundaries and number each threat point |
@@ -89,6 +89,7 @@ The sidebar groups everything into four sections: **Learn** (learning modules an
 - **Laws and regulation:** EU AI Act as amended by the Digital Omnibus, Reg. (EU) 2026/1744; GDPR; EU Product Liability Directive 2024/2853; Council of Europe AI Convention; Canada, including OSFI E-23 and Québec Law 25; US federal and state, including Colorado SB 26-189; Korea, China and Japan.
 - **Risk and governance:** NIST AI RMF (all 19 categories); NIST AI 600-1; OECD AI Principles; model risk management; IIA AI Auditing Framework; Singapore Model AI Governance Framework for Agentic AI.
 - **Standards:** ISO/IEC 42001 (including all 38 Annex A controls), 22989, 23894, 42005, 42006 and 27090.
+- **Certification of AI agents:** AIUC-1 (private-sector standard, Q4 2026 release)
 - **Security:** NIST AI 100-2; MITRE ATLAS; OWASP LLM and Agentic Top 10s; NIST Cyber AI Profile and SP 800-53 overlays; NIST SP 800-218A; CSA AI Controls Matrix v1.1; CSA MAESTRO; Google SAIF; NCSC/CISA secure AI guidelines; ETSI EN 304 223 (formerly TS 104 223); AI Data Security guidance (May 2025).
 
 ---
