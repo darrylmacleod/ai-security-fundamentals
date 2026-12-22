@@ -40,7 +40,7 @@ Exam facts, laws and framework details were checked against primary sources on 1
 
 > **Opening it from GitHub?** GitHub shows HTML files as source code instead of running them. Download the file first, or open the GitHub Pages link if the repository provides one.
 
-**Prefer to read or print?** `ai-security-fundamentals.pdf` (246 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the reference and study content: credentials, modules with their self-checks, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards, search and the interactive tools work only in the app.
+**Prefer to read or print?** `ai-security-fundamentals.pdf` (247 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the reference and study content: credentials, modules with their self-checks, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards, search and the interactive tools work only in the app.
 
 ---
 
@@ -143,7 +143,7 @@ The app is built from source parts in `src/`. Edit those, then rebuild:
 ```bash
 cd src
 cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-data.js 02-certs-modules.js 02b-newcerts.js 02c-secai.js 02d-taise.js 02e-crage.js 02f-deep0.js 02f-deep1.js 02f-deep2.js 02f-deep3.js 02f-deep4.js \
-    04-glossary.js 04b-glossary2.js 05-quiz.js 05b-quiz2.js 05c-quizfix.js 05d-quiz3.js 05e-quiz4.js 05f-quiz5.js 05g-quiz6.js \
+    04-glossary.js 04b-glossary2.js 05-quiz.js 05b-quiz2.js 05c-quizfix.js 05d-quiz3.js 05e-quiz4.js 05f-quiz5.js 05g-quiz6.js 05h-quizbalance.js \
     07-features.js 07b-newcerts.js 07c-atlas.js 07d-aigov.js 07e-drills.js 07f-secai.js 07g-prereq.js 07h-labs.js 07i-progress.js 07j-changes.js 07k-taise.js 07l-crage.js 07m-search.js 06-app.js \
     > ../ai-security-fundamentals.html
 ```
@@ -161,6 +161,7 @@ cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-
 | `04-glossary.js`, `04b-glossary2.js` | Glossary and flashcard terms |
 | `05-quiz.js`, `05b-quiz2.js`, `05d-quiz3.js`, `05e-quiz4.js`, `05f-quiz5.js`, `05g-quiz6.js` | Question bank (`{q, o[4], a, e, c[], t}`) |
 | `05c-quizfix.js` | Revised options that keep the correct answer from standing out by length |
+| `05h-quizbalance.js` | Final options and answer positions for all questions, keyed by question text. It overrides the files above, so edit options here |
 | `07-features.js` | Case studies, mock exam logic, tools, diagrams, study plans and domain-to-module links, spaced repetition |
 | `07b-newcerts.js`, `07f-secai.js`, `07k-taise.js`, `07l-crage.js` | Mock exam mapping, study plans, cheat sheets and tagging for AAIG, ISC2 AI Security, SecAI+, TAISE and C\|RAGE |
 | `07c-atlas.js` | ATLAS matrix explorer and the auto-linking of ATLAS IDs |

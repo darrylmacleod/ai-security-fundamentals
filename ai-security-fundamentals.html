@@ -4382,6 +4382,2356 @@ QUIZ.push(
 {q:"An organization has AI policies but projects keep bypassing them. What is the MOST likely root cause?",o:["No clear ownership, intake process or enforcement", "The policies use too few technical terms and definitions", "There are too few AI vendors to choose from in the market", "The models in use are not large or capable enough yet"],a:0,e:"Policies only work with an intake process that catches new AI uses, named owners and consequences for bypassing them. Wording and model size aren't the issue.",c:G,t:"governance"}
 );
 })();
+/* Balanced options (22 Dec 2026): removes answer patterns (position, length, wording).
+   Keyed by full question text: [answer index, four options]. Applied after all quiz files. */
+const QBAL = {
+"Which characteristic of AI systems MOST justifies governance beyond traditional IT change control?": [
+1,
+"They depend on open-source libraries that must be licensed, tracked and patched",
+"Their outputs are probabilistic and shaped by training data, so behaviour can be opaque",
+"They are usually hosted on third-party cloud infrastructure with shared tenancy and access",
+"They need specialized hardware that standard IT change control does not cover"
+],
+"A bank uses a vendor's credit model under its own authority to decide loan applications in the EU. Under the EU AI Act, the bank is the:": [
+1,
+"Provider",
+"Deployer",
+"Importer",
+"Distributor"
+],
+"Which type of machine learning is MOST susceptible to 'reward hacking', where the system finds unintended ways to maximize its objective?": [
+1,
+"Unsupervised clustering",
+"Reinforcement learning",
+"Rule-based expert systems",
+"Supervised learning"
+],
+"Where is an AI gateway placed, and what does it MAINLY provide?": [
+2,
+"Inside the training pipeline, labelling and de-duplicating data before each training run",
+"At the network edge, replacing the web application firewall for AI-related traffic",
+"Between apps and model APIs, enforcing authentication, rate limits, logging and guardrails",
+"Between the model registry and production, signing model files before they are deployed"
+],
+"Which item BEST belongs in an AI bill of materials (AI-BOM)?": [
+0,
+"Names and versions of the models, datasets, libraries and AI services the system uses",
+"The approved use cases, business owners and risk ratings for the system's AI features",
+"Acceptable-use rules and training records for the employees who use the system",
+"Incident history and open audit findings for each release of the AI-enabled system"
+],
+"An organization wants to start governing AI across business units. What should the security manager do FIRST?": [
+1,
+"Write a technical standard for model validation and testing",
+"Build an inventory of AI systems and their owners",
+"Block access to public generative AI tools",
+"Deploy an AI security posture management tool and tune it"
+],
+"Employees are pasting customer data into a public chatbot. Which response BEST balances risk and business value?": [
+2,
+"Accept the risk, given the productivity gains for the business units",
+"Block generative AI domains at the proxy and lift the block after a full risk assessment",
+"Publish an acceptable-use policy, offer an approved enterprise tool and enforce DLP",
+"Ask HR to remind staff of confidentiality clauses and collect signed confirmations"
+],
+"Who should be accountable for the risk of an AI credit-scoring model?": [
+2,
+"The CISO, who owns the security risk register",
+"Internal audit, which provides independent assurance",
+"The business owner of the lending process",
+"The data science team that built and trained it"
+],
+"Internal audit is asked to design the controls for a new AI model risk process and then audit it next year. What is the MAIN concern?": [
+0,
+"Impairment of audit independence",
+"Lack of data science skills in audit",
+"The model may drift before the audit",
+"Insufficient audit budget"
+],
+"Which governance body structure is MOST appropriate for overseeing enterprise AI use?": [
+0,
+"A cross-functional AI committee with risk, security, privacy, legal and the business",
+"A data science center of excellence that sets standards and approves its own models",
+"The chief data officer acting alone, advised by the external audit firm each year",
+"The existing IT change advisory board, extended with one AI specialist reviewer"
+],
+"A residual AI risk exceeds the organization's risk tolerance. What should happen NEXT?": [
+2,
+"The CISO formally accepts the risk on behalf of the business to avoid delaying the project",
+"Record the risk as closed because compensating controls were designed and documented",
+"Treat it further or have the accountable risk owner formally accept it at the right level",
+"Transfer the risk by adding the AI system to the existing cyber insurance policy schedule"
+],
+"Which is the BEST example of a key risk indicator (KRI) for a deployed fraud-detection model?": [
+0,
+"Rising data drift score compared with the training baseline",
+"Average time taken to retrain the model on new data",
+"Number of model releases, rollbacks and hotfixes deployed last quarter",
+"Percentage of fraud analysts who completed AI training"
+],
+"An AI risk practitioner is asked to integrate AI risk into the enterprise. Which approach is BEST?": [
+0,
+"Add AI risk scenarios to the enterprise risk register and existing control taxonomy",
+"Wait until regulators publish AI risk categories, then align the register to them",
+"Report AI risks directly to the board, bypassing the enterprise risk function",
+"Create a separate AI risk register owned and maintained by the data science team"
+],
+"Buying insurance against AI liability claims is an example of which risk treatment?": [
+0,
+"Transfer (sharing)",
+"Mitigation (reduction)",
+"Acceptance (retention)",
+"Avoidance (termination)"
+],
+"When should an AI impact assessment be performed for a new hiring-screening tool?": [
+2,
+"Once a year, aligned with the annual internal audit plan for human resources systems",
+"After three months in production, once enough real outcomes are available to measure",
+"Before deployment, during design or procurement, and again after significant changes",
+"When the vendor cannot supply a model card or its own impact assessment results"
+],
+"Which element is MISSING from this risk scenario: 'A model may produce biased results'?": [
+1,
+"The control owner and the date the scenario was last reviewed",
+"The threat source, the affected asset or process and the business impact",
+"A likelihood and impact rating on the organization's risk scale",
+"The fairness metric, the threshold and the monitoring frequency that will be applied"
+],
+"An attacker repeatedly queries a public prediction API to build a copy of the model. What attack is this?": [
+0,
+"Model extraction",
+"Data poisoning",
+"Evasion",
+"Membership inference"
+],
+"Which control BEST reduces the risk of membership inference attacks?": [
+0,
+"Differential privacy during training",
+"Model watermarking of generated outputs",
+"Input validation on inference requests",
+"Adversarial training on perturbed inputs"
+],
+"A model behaves normally but outputs a chosen label whenever a small sticker appears in an image. What is this?": [
+3,
+"Model inversion attack",
+"Membership inference attack",
+"Concept drift in production",
+"Backdoor (trojan) attack"
+],
+"Which file format choice MOST reduces the risk of code execution when loading third-party model weights?": [
+1,
+"ZIP archive of pickle files",
+"Safetensors",
+"Joblib",
+"Python pickle"
+],
+"In NIST AI 100-2 E2025, a jailbreak that makes a generative model produce content its developer restricted is BEST described as which attacker objective?": [
+0,
+"Misuse violation",
+"Privacy compromise",
+"Model extraction",
+"Availability violation"
+],
+"In NIST AI 100-2 E2025, which three attack classes apply to predictive AI?": [
+3,
+"Reconnaissance, execution and impact",
+"Confidentiality, integrity and availability",
+"Prompt injection, jailbreak and misuse",
+"Evasion, poisoning and privacy"
+],
+"Which resource is BEST for building AI-specific adversary emulation plans for a red team?": [
+1,
+"ISO/IEC 22989",
+"MITRE ATLAS",
+"GDPR Article 22",
+"OECD AI Principles"
+],
+"A customer-support chatbot uses RAG over internal documents. Users are seeing documents they are not authorized to view. What is the BEST fix?": [
+1,
+"Block prompts that mention confidential document titles",
+"Enforce the user's access permissions at retrieval time",
+"Fine-tune the model on public and declassified documents",
+"Add 'do not reveal confidential documents' to the system prompt"
+],
+"Why should secrets such as API keys never be placed in an LLM system prompt?": [
+2,
+"Tokenization corrupts long random strings, so the keys will not work",
+"Keys in prompts are logged by the provider and used for model training",
+"System prompts can leak and are not an access-control mechanism",
+"The model may use the key to call external services without approval"
+],
+"An LLM generates HTML that the web app renders directly, leading to cross-site scripting. Which OWASP LLM risk is this?": [
+3,
+"Misinformation",
+"Prompt Injection",
+"Unbounded Consumption",
+"Improper Output Handling"
+],
+"Attackers send very long prompts to a paid LLM API to run up costs. What is the BEST control?": [
+1,
+"Stronger system prompt instructions to refuse long input",
+"Rate limits, input size caps and spending quotas",
+"Fine-tuning the model to give shorter, simpler responses",
+"Output filtering and moderation on each response"
+],
+"Which statement about prompt injection is MOST accurate?": [
+1,
+"It is prevented by fine-tuning the model on examples of known attack prompts",
+"It should be assumed possible, so the impact of a successful injection must be limited",
+"It can be eliminated with a well-written system prompt, strict output formatting and input filters",
+"It occurs when users type malicious text directly into the chat, not through documents"
+],
+"An agent can send email to any recipient. Hidden text on a supplier website makes it email internal pricing to an outside address. Which OWASP Agentic risks are MOST directly involved?": [
+0,
+"ASI01 Agent Goal Hijack and ASI02 Tool Misuse",
+"ASI05 Unexpected Code Execution and ASI08 Cascading Failures",
+"ASI10 Rogue Agents and ASI08 Cascading Failures",
+"ASI07 Insecure Inter-Agent Communication and ASI10 Rogue Agents"
+],
+"What does the OWASP principle of 'least agency' require?": [
+1,
+"Agents call tools that are hosted and monitored inside the organization's own network",
+"Agents get only the minimum autonomy, tools, permissions and lifetime they need",
+"Agents act after a human reviews and approves each individual tool call they make",
+"Agents use the smallest model that meets the accuracy, latency and cost targets for the task"
+],
+"An internal agent runs with its creator's administrator credentials, so every user effectively acts as admin. Which control BEST addresses this?": [
+3,
+"Add instructions in the system prompt telling the agent not to use admin functions",
+"Log the agent's actions and review the logs during the quarterly audit",
+"Rotate the creator's administrator password monthly and store it in a secrets vault",
+"Give the agent its own identity and short-lived credentials scoped to the user"
+],
+"A manager approves a payment based only on an agent's summary, which hides that the bank details changed. What is the BEST control?": [
+1,
+"Have a second agent review the first agent's summary before it reaches the manager",
+"Show the approver the actual transaction details and verify changes independently",
+"Fine-tune the model so its summaries mention changes to payment and bank details",
+"Require the manager to complete training on AI summaries and payment fraud"
+],
+"A team discovers an agent still running months after its owner left the company. What is the FIRST governance gap to fix?": [
+3,
+"The leaver process did not include a review of the owner's files",
+"The agent's model version was not updated after the owner left",
+"The agent's credentials were not rotated when its owner left",
+"There is no agent inventory with assigned owners and periodic review"
+],
+"Planted notes in a shared knowledge base keep influencing an HR agent's answers across sessions. Which control MOST directly addresses this?": [
+2,
+"Switch to a larger model that is better at detecting manipulative instructions",
+"Add a system prompt instruction telling the agent to detect and ignore suspicious stored notes",
+"Treat memory writes as privileged, record provenance and validate entries regularly",
+"Increase the context window so the agent can weigh more sources, notes and history"
+],
+"Where should authorization for an agent's tool calls be enforced?": [
+2,
+"In the agent framework's default settings and tool descriptions",
+"In the agent's reasoning, by instructing it to check permissions",
+"In the tool, API gateway or policy engine, outside the model",
+"In quarterly access reviews of the agent's service account"
+],
+"One agent's wrong output feeds several downstream automations and causes a large financial error. Which control BEST limits this?": [
+1,
+"A lower model temperature, giving more consistent outputs from run to run",
+"Validation checkpoints between stages, circuit breakers and blast-radius limits",
+"Extra agents that cross-check, score and vote on each other's outputs before an action",
+"One shared agent session that gives downstream automations the same context"
+],
+"An employee connects an unreviewed MCP server to a shared team agent. Which risk category is this?": [
+3,
+"LLM09 Misinformation",
+"ASI05 Unexpected Code Execution",
+"ASI09 Human-Agent Trust Exploitation",
+"ASI04 Agentic Supply Chain Vulnerabilities"
+],
+"Which practice BEST ensures that a deployed model is the one that was approved?": [
+0,
+"Model signing with hash verification at deployment",
+"Regression tests run against the deployed endpoint",
+"Change tickets that reference the model by name",
+"A model card that records the approved version and owner"
+],
+"The data scientist who trained a high-risk model is also the only person who approves its release. What is the MAIN control weakness?": [
+0,
+"Lack of segregation of duties and independent validation",
+"Insufficient monitoring of the model after release",
+"Missing documentation of the training data lineage",
+"A missing model card and transparency notice"
+],
+"A fraud model's accuracy falls because fraudsters change tactics, even though input data looks similar. What is this?": [
+3,
+"Overfitting",
+"Model inversion",
+"Data drift",
+"Concept drift"
+],
+"A SaaS AI vendor updated its underlying model and outputs changed overnight. Which control would have helped MOST?": [
+2,
+"An annual penetration test of the vendor's hosted service, APIs and network",
+"A higher service-level availability commitment with financial penalties",
+"A clause requiring the vendor to give notice of model changes and time for regression tests",
+"A right-to-audit clause exercised during the yearly vendor assessment"
+],
+"Which artefact BEST communicates a model's intended use, performance across groups and limitations?": [
+1,
+"Service level agreement",
+"Model card",
+"Penetration test report",
+"Network diagram"
+],
+"What should happen when an AI model is decommissioned?": [
+2,
+"Delete training data, logs and documentation immediately to reduce privacy and storage risk",
+"Transfer ownership of the model and its data to internal audit for review",
+"Revoke credentials, handle data and weights per retention policy, update inventories",
+"Archive the endpoint in read-only mode so it can be restored if users need it"
+],
+"A company wants to train a model on customer support transcripts collected only to resolve tickets. Which privacy principle is MOST at issue?": [
+3,
+"Storage limitation",
+"Data portability",
+"Accuracy",
+"Purpose limitation"
+],
+"Under GDPR, pseudonymized training data is:": [
+0,
+"Still personal data subject to GDPR",
+"Anonymous and outside GDPR",
+"Exempt if used for AI research and testing",
+"Regulated when it includes special categories"
+],
+"Which technique lets hospitals jointly train a model without sharing raw patient records?": [
+3,
+"Synthetic minority oversampling",
+"Model extraction",
+"Data lake consolidation",
+"Federated learning"
+],
+"GDPR Article 22 is MOST relevant when an AI system:": [
+1,
+"Profiles customers to personalize marketing offers and content on a website it runs",
+"Makes solely automated decisions with legal or similarly significant effects",
+"Processes special-category data such as health or biometric information",
+"Transfers personal data to a model provider outside the EU or EEA"
+],
+"Which contract clause is MOST important when using a third-party generative AI service with confidential data?": [
+2,
+"The vendor provides a dedicated account manager and quarterly business reviews",
+"The vendor holds an ISO/IEC 27001 certificate covering its corporate office",
+"The vendor will not use your inputs or outputs to train models without consent",
+"The vendor guarantees 99.9% availability with service credits for downtime"
+],
+"An organization uses a vendor's AI hiring tool. Who remains accountable for discriminatory outcomes affecting applicants?": [
+1,
+"The hiring manager who acted on the tool's recommendation",
+"The deploying organization, because accountability cannot be transferred to the vendor",
+"The vendor, because it designed and trained the model",
+"The vendor and deployer equally, as set out in the contract and service terms"
+],
+"A public chatbot starts producing offensive content after a jailbreak spreads online. What should be done FIRST?": [
+0,
+"Contain by disabling or restricting the feature and switching to a fallback",
+"Collect the logs and complete a root-cause analysis",
+"Retrain the model on examples of the jailbreak to make it robust",
+"Notify regulators, affected users and the press office"
+],
+"During an AI incident investigation, which evidence is MOST important to preserve?": [
+1,
+"The vendor's model card, security whitepaper and contract with the organization",
+"Prompts, outputs, model and prompt versions, tool-call logs and configuration",
+"The final model weights and the training dataset used for the latest release",
+"Screenshots from users who reported the issue and the help-desk ticket history"
+],
+"Which BCP measure is MOST important for a critical process that depends on an external foundation model?": [
+3,
+"A contract clause giving service credits if the provider misses its SLA",
+"Caching recent model responses so they can be replayed during an outage",
+"Monitoring the provider's public status page and subscribing to alerts",
+"A tested fallback (manual or alternate model) and defined recovery objectives"
+],
+"An auditor wants to project the error rate of AI-driven loan decisions to the whole population. Which sampling approach is required?": [
+2,
+"Asking management for representative examples",
+"Sampling the cases flagged by the model and its reviewers",
+"Statistical (random) sampling",
+"Judgmental sampling of the riskiest cases"
+],
+"Which audit evidence is generally MOST reliable?": [
+0,
+"Results the auditor obtains by independently re-performing the validation",
+"A screenshot of the monitoring dashboard provided by the model owner",
+"The validation report prepared, reviewed and signed by the model risk function",
+"Written confirmation from the model developer that validation was done"
+],
+"Before using data analytics on a model's decision logs, the auditor should FIRST:": [
+3,
+"Define the exceptions and thresholds to report",
+"Select a statistical sample of decisions to test",
+"Agree the analytics approach with the model owner",
+"Verify the completeness and integrity of the extract"
+],
+"An auditor uses a generative AI tool to draft working papers. What is the PRIMARY concern?": [
+2,
+"The tool may not follow the audit department's standard working-paper template",
+"Working papers drafted by AI may take longer for the audit manager to review",
+"Confidentiality of audit data and accuracy of output that the auditor answers for",
+"The tool's licence may not allow it to be used for professional services work"
+],
+"An audit finds no process for monitoring model drift. Who should own fixing it?": [
+2,
+"Internal audit",
+"The external regulator",
+"Management (the system owner)",
+"The board risk committee"
+],
+"Which NIST AI RMF function is cross-cutting and establishes culture, policies and accountability?": [
+0,
+"Govern",
+"Map",
+"Manage",
+"Measure"
+],
+"In the NIST AI RMF, establishing context, intended purpose and potential impacts happens in which function?": [
+2,
+"Manage",
+"Govern",
+"Map",
+"Measure"
+],
+"Under the EU AI Act, which practice is PROHIBITED?": [
+1,
+"A credit-scoring model used by a bank to assess loan applicants",
+"Social scoring of individuals leading to detrimental treatment",
+"A spam filter that profiles senders by behaviour",
+"An emotion-recognition system used in a hospital for safety"
+],
+"An AI system used to screen job applicants in the EU is classified as:": [
+1,
+"Prohibited (Art. 5, manipulative practice)",
+"High risk (Annex III, employment)",
+"Limited risk (Art. 50, transparency duties)",
+"Minimal risk (Art. 95, voluntary codes)"
+],
+"A customer-service chatbot in the EU must at minimum:": [
+1,
+"Have a fundamental rights impact assessment completed",
+"Inform people that they are interacting with an AI system",
+"Undergo a conformity assessment before being placed on the market",
+"Be registered in the EU database for high-risk AI systems"
+],
+"Which ISO standard is a certifiable AI management system standard?": [
+3,
+"ISO/IEC 22989",
+"ISO/IEC 23894",
+"ISO/IEC 42005",
+"ISO/IEC 42001"
+],
+"A deployer substantially modifies a high-risk AI system and markets it under its own name. Under the EU AI Act, it:": [
+1,
+"Becomes an importer and must verify the original provider's conformity",
+"May be considered a provider and take on provider obligations",
+"Shares provider obligations jointly with the original provider by default",
+"Keeps its deployer obligations while the original provider stays responsible"
+],
+"After the 2026 Digital Omnibus amendments, high-risk obligations for Annex III systems apply from:": [
+2,
+"2 August 2025",
+"2 August 2030",
+"2 December 2027",
+"2 August 2026"
+],
+"Which existing law area MOST directly applies when a company falsely advertises its product as 'AI-powered'?": [
+0,
+"Consumer protection (unfair or deceptive practices)",
+"Product liability (defective products causing harm)",
+"Data protection (transparency of automated processing)",
+"Intellectual property (trademark and passing off)"
+],
+"A model's approval rate for one group is 45% and for the most-favoured group 75%. Under the four-fifths rule this indicates:": [
+2,
+"No disparate impact, because the 30-point gap is below the 40% threshold",
+"No disparate impact, because both groups' approval rates exceed 40%",
+"Potential disparate impact, because 45/75 = 60%, which is below 80%",
+"Potential disparate impact, because 45% is below the 50% parity line"
+],
+"Reviewers approve 99.8% of AI recommendations within seconds. What risk does this MOST suggest?": [
+0,
+"Automation bias making human oversight ineffective",
+"Concept drift causing the model to become overconfident",
+"Underfitting, because the model is too simple to err",
+"Model extraction through repeated reviewer queries"
+],
+"Which statement about fairness metrics is TRUE?": [
+0,
+"Fairness definitions can conflict and the chosen one should be justified for the context",
+"Demographic parity is the legally required fairness metric in most jurisdictions",
+"A model that is equally accurate across groups satisfies the main fairness definitions",
+"Removing protected attributes from the data makes a model fair and compliant"
+],
+"Which NIST AI RMF trustworthiness characteristic is the necessary base for the others?": [
+2,
+"Fair with harmful bias managed",
+"Explainable and interpretable",
+"Valid and reliable",
+"Privacy-enhanced"
+],
+"A company needs its assistant to answer from frequently changing policy documents. Which adaptation approach is MOST suitable?": [
+2,
+"Place the policy documents and a change log in the system prompt",
+"Pre-train a domain-specific model on the organization's documents",
+"Retrieval-augmented generation with permission-aware retrieval",
+"Fine-tune the model on the policy documents each time they change"
+],
+"A tool built to summarize claims is now being used informally to deny claims. Which governance concern is this?": [
+0,
+"Secondary use beyond the assessed purpose",
+"Hallucination in the generated summaries",
+"Automation bias among claims handlers",
+"Data drift affecting the summary quality"
+],
+"How many categories and subcategories does the NIST AI RMF 1.0 Core contain?": [
+1,
+"4 functions, 12 categories, 38 subcategories",
+"4 functions, 19 categories, 72 subcategories",
+"6 functions, 22 categories, 106 subcategories",
+"5 functions, 23 categories, 108 subcategories"
+],
+"Under NIST AI RMF, establishing mechanisms to inventory AI systems falls under which function?": [
+1,
+"Manage",
+"Govern",
+"Map",
+"Measure"
+],
+"Which NIST AI RMF category addresses risks from third-party software and data at the policy level?": [
+3,
+"MEASURE 4",
+"MAP 2",
+"MANAGE 1",
+"GOVERN 6"
+],
+"In the NIST AI 600-1 Generative AI Profile, the term 'confabulation' refers to:": [
+3,
+"Outputs that reveal parts of the training data",
+"Agreement between models trained on similar data",
+"Content that mixes copyrighted and original material",
+"Confidently presented false or erroneous content"
+],
+"How many Annex A controls does ISO/IEC 42001:2023 contain?": [
+2,
+"114",
+"93",
+"38",
+"72"
+],
+"Which ISO/IEC 42001 Annex A area contains the control on AI system impact assessment process?": [
+1,
+"A.7 Data for AI systems",
+"A.5 Assessing impacts of AI systems",
+"A.10 Third-party and customer relationships",
+"A.9 Use of AI systems"
+],
+"An organization wants guidance specifically on how to perform an AI system impact assessment. Which standard is MOST relevant?": [
+0,
+"ISO/IEC 42005",
+"ISO/IEC 27001",
+"ISO/IEC 22989",
+"ISO/IEC 42006"
+],
+"Which standard, published in October 2026, gives guidance on addressing security threats and compromises to AI systems?": [
+2,
+"ISO/IEC 23894",
+"ISO/IEC 42001",
+"ISO/IEC 27090",
+"ISO/IEC 27701"
+],
+"In MITRE ATLAS, which tactic is specific to AI systems and has no direct ATT&CK equivalent?": [
+2,
+"Exfiltration",
+"Lateral Movement",
+"AI Model Access",
+"Initial Access"
+],
+"A team wants a vendor questionnaire aligned to an AI-specific control framework. Which is the BEST fit?": [
+3,
+"NIST AI 600-1 Generative AI Profile actions",
+"OWASP AI Exchange threat and control list",
+"ISO/IEC 42001 Annex A control objectives",
+"CSA AI-CAIQ from the AI Controls Matrix"
+],
+"The NIST Cyber AI Profile (IR 8596) organizes AI cybersecurity outcomes into which three focus areas?": [
+0,
+"Secure, Defend, Thwart",
+"Govern, Map, Measure",
+"Identify, Protect, Recover",
+"Design, Develop, Deploy"
+],
+"Which phase of ETSI TS 104 223 (based on the UK AI Cyber Security Code of Practice) includes 'Ensure proper data and model disposal'?": [
+0,
+"End of life",
+"Secure deployment",
+"Secure development",
+"Secure design"
+],
+"Which document type in the EU AI Act is required of certain deployers, such as public bodies and those scoring creditworthiness?": [
+1,
+"Post-market monitoring plan (Art. 72)",
+"Fundamental rights impact assessment (Art. 27)",
+"Quality management system documentation (Art. 17)",
+"Conformity assessment with a notified body (Art. 43)"
+],
+"Under the EU AI Act, the maximum fine for engaging in a prohibited AI practice is:": [
+1,
+"€15 million or 3% of worldwide annual turnover, whichever is higher",
+"€35 million or 7% of worldwide annual turnover, whichever is higher",
+"€7.5 million or 1% of worldwide annual turnover, whichever is higher",
+"€20 million or 4% of worldwide annual turnover, whichever is higher"
+],
+"A general-purpose AI model is presumed to have systemic risk under the EU AI Act when its cumulative training compute exceeds:": [
+0,
+"10^25 floating-point operations",
+"1 billion parameters",
+"100 million users",
+"10^20 floating-point operations"
+],
+"What did the 2026 Digital Omnibus change about the AI literacy obligation in Article 4?": [
+2,
+"It limited AI literacy to providers of general-purpose AI models with systemic risk",
+"It postponed the obligation until the Annex III high-risk rules apply in December 2027",
+"It now requires measures to support AI literacy rather than ensuring a sufficient level",
+"It removed the obligation for deployers and kept it for providers of high-risk AI"
+],
+"Which new EU AI Act prohibition applies from 2 December 2026 following the Digital Omnibus?": [
+1,
+"Real-time biometric identification by private security firms in shopping centres",
+"AI used to generate non-consensual intimate imagery or child sexual abuse material",
+"Chatbots that interact with children without verified parental consent being given",
+"Emotion recognition by retailers to measure customer reactions to products in stores"
+],
+"Which GDPR article requires a DPIA for processing likely to result in a high risk, which many AI uses trigger?": [
+1,
+"Article 6",
+"Article 35",
+"Article 22",
+"Article 25"
+],
+"Which OECD values-based principle MOST directly concerns the ability of people to understand and challenge AI outcomes?": [
+2,
+"Robustness, security and safety",
+"International co-operation",
+"Transparency and explainability",
+"Inclusive growth, sustainable development and well-being"
+],
+"What happened to Colorado's original AI Act (SB 24-205)?": [
+3,
+"It was narrowed by amendment to cover state government use",
+"It was blocked by a federal court on interstate commerce grounds",
+"It took effect as enacted and remains in force without amendment",
+"It was repealed and replaced by SB 26-189 before its duties applied"
+],
+"In Canada, which instrument sets model risk management expectations, including for AI/ML models, at federally regulated financial institutions from 1 May 2027?": [
+2,
+"The Voluntary Code of Conduct",
+"Quebec Law 25",
+"OSFI Guideline E-23",
+"AIDA"
+],
+"In model risk management practice, what is the PRIMARY purpose of independent validation?": [
+3,
+"Certify the model as compliant with regulations before deployment",
+"Confirm the model meets the business owner's performance requirements",
+"Replace ongoing monitoring with a thorough pre-release review",
+"Provide effective challenge by staff who were not involved in developing the model"
+],
+"In the 2026 OWASP Top 10 for LLM Applications, what was 'System Prompt Leakage' renamed and broadened to?": [
+0,
+"Hidden Context Exposure",
+"Vector and Embedding Weaknesses",
+"Sensitive Information Disclosure",
+"Excessive Agency"
+],
+"Which risk moved to number 3 in the 2026 OWASP LLM Top 10, reflecting the rise of tool-using agents?": [
+2,
+"Unbounded Consumption",
+"Supply Chain",
+"Excessive Agency",
+"Misinformation"
+],
+"Which Google SAIF element is about placing AI risk in the context of the business processes it supports?": [
+1,
+"Harmonize platform-level controls to ensure consistent security",
+"Contextualize AI system risks in surrounding business processes",
+"Adapt controls to adjust mitigations and create faster feedback",
+"Expand strong security foundations to the AI ecosystem"
+],
+"A finance clerk receives a video call from someone who looks and sounds like the CFO, urgently requesting a transfer. Which control is MOST effective?": [
+3,
+"Awareness training so staff can spot visual artefacts, lip-sync errors and odd phrasing in deepfakes",
+"Asking the caller to answer personal security questions during the call",
+"Deepfake detection software on video-conferencing endpoints and phones",
+"Mandatory out-of-band call-back verification and dual approval for payments"
+],
+"The SOC deploys an LLM agent that can isolate endpoints automatically. What is the MOST important governance control?": [
+3,
+"Grant it domain administrator rights so it can contain threats quickly across the whole estate",
+"Exempt it from change management, as security tools have to respond at once",
+"Rely on its built-in guardrails and SOC 2 report instead of internal testing",
+"Govern it as an AI system: owner, scoped privileges, human approval for disruptive actions, monitoring"
+],
+"Which metric BEST shows the coverage of an AI security program to the board?": [
+1,
+"Number of AI security incidents detected, contained and closed during the quarter",
+"Percentage of AI systems inventoried, risk-rated and assigned an owner",
+"AI security policies and standards approved and published",
+"Percentage of staff who completed AI acceptable-use training this year"
+],
+"An IS auditor is planning the first audit of the organization's AI portfolio. What should the auditor do FIRST?": [
+2,
+"Select a statistical sample of model decisions to re-perform",
+"Interview data scientists about model accuracy and tuning",
+"Obtain the AI inventory and perform a risk assessment to set scope",
+"Run a vulnerability scan on inference endpoints"
+],
+"No complete AI inventory exists when the audit starts. What is the BEST course of action for the auditor?": [
+2,
+"Build the inventory for management first, then audit the AI systems it contains",
+"Limit the audit scope to the AI systems that management has already identified",
+"Report the absence as a finding and use other sources to estimate the population",
+"Postpone the audit until management produces a complete and approved inventory"
+],
+"Which audit criterion is MOST appropriate when assessing whether an organization's AI management system is designed effectively?": [
+1,
+"The NIST AI 100-2 adversarial machine learning attack taxonomy",
+"ISO/IEC 42001 requirements and the organization's own AI policy",
+"Published model cards and accuracy benchmarks",
+"The OWASP Top 10 for LLM Applications risk list and mitigations"
+],
+"An auditor wants to test whether a loan model's decisions match its documented logic. Which technique gives the MOST direct evidence?": [
+1,
+"Ask the model owner to confirm in writing that decisions are correct",
+"Re-perform a sample of decisions using the documented logic",
+"Inspect the change approval record for the last model release",
+"Review the model card and validation report prepared by developers"
+],
+"During fieldwork, an auditor finds the model owner has already fixed a control gap. How should it be handled in the report?": [
+3,
+"Raise it verbally with the owner and leave it out of the working papers",
+"Report it if the fix has been operating for less than one year",
+"Omit it from the report and record it as resolved and verified",
+"Report the finding and note the corrective action taken by management"
+],
+"Which is the PRIMARY reason to validate the completeness of a decision-log extract before analyzing it?": [
+2,
+"Management has to sign off the extract before testing",
+"Auditing standards require a reconciliation and sign-off for each data request",
+"Conclusions about the population are unreliable if records are missing",
+"Analytics tools fail to run when the extract contains null values"
+],
+"An auditor uses an AI tool to flag anomalous journal entries. Which control is MOST important to rely on the tool's output?": [
+0,
+"Validate the tool's accuracy on known cases and document its limitations",
+"Have a second auditor review the entries that the tool flags as anomalous and sign them off",
+"Confirm the tool is the latest version and covered by vendor support",
+"Obtain a SOC 2 Type II report on the tool's hosting service"
+],
+"Which finding should an auditor rate as the HIGHEST risk?": [
+1,
+"An AI training deck that has not been refreshed since last year",
+"A high-impact credit model released without independent validation",
+"A low-risk chatbot whose model card is two months out of date",
+"Inconsistent naming of datasets in a test environment"
+],
+"To whom should an auditor report a significant AI governance weakness involving senior management?": [
+0,
+"The audit committee of the board",
+"The external regulator directly, before the board",
+"The chief data officer",
+"The data science team lead"
+],
+"What is the MAIN purpose of a follow-up audit on AI findings?": [
+3,
+"Confirm that management has accepted the residual risk of each open finding",
+"Re-assess the rating of each finding using the latest risk data and methodology",
+"Re-perform the original procedures and confirm the original findings",
+"Verify that management's agreed actions were implemented and are effective"
+],
+"Which change to an AI system should MOST clearly go through formal change management?": [
+3,
+"Adjusting the dashboard used to display model metrics",
+"Updating the user guide that explains the model's outputs",
+"Re-running the test suite in the development environment",
+"Retraining the production model on a new data set"
+],
+"When auditing human oversight of an AI system, which evidence BEST shows oversight is effective?": [
+0,
+"Records of reviewers overriding outputs with documented reasons",
+"Training records showing that reviewers completed and passed the course",
+"A signed policy requiring humans to review the model's decisions",
+"Review-queue metrics showing that decisions were reviewed on time"
+],
+"A CISO is asked to build an AI security program. Which should come FIRST?": [
+0,
+"Align the program's objectives with business strategy and risk appetite",
+"Write hardening standards for models, prompts and AI infrastructure",
+"Deploy an AI security posture management platform across the cloud",
+"Inventory the AI systems in use, assign owners and rate each system's inherent risk"
+],
+"Which metric BEST demonstrates the effectiveness of AI security controls to senior management?": [
+2,
+"Count of AI security tools deployed and licences purchased",
+"Total hours of AI security awareness training delivered to staff",
+"This year's trend in AI incidents and near misses against risk tolerance",
+"AI security policies and standards published to date"
+],
+"Business units deploy AI tools faster than security can review them. What is the BEST long-term solution?": [
+2,
+"Let business units self-certify and have audit sample them yearly",
+"Require the CISO to review and approve each new AI use case",
+"Embed a risk-tiered AI intake process into procurement and change",
+"Block AI tools at the proxy until the review backlog is cleared"
+],
+"Which control MOST directly reduces the impact of a successful prompt injection against an internal agent?": [
+1,
+"Increasing the model's context window so it sees more instructions",
+"Limiting the agent's tool permissions to the minimum required",
+"Adding examples of known attacks to the system prompt as warnings",
+"Switching to a model with higher scores on safety benchmarks"
+],
+"Which is the BEST way to protect proprietary model weights deployed in the cloud?": [
+1,
+"Store the weights inside the container image used for inference",
+"Encrypt at rest, restrict access via cloud IAM, and log all access",
+"Rely on the cloud provider's default encryption, logging and shared IAM roles",
+"Publish the weight hashes so tampering can be detected by anyone"
+],
+"A security manager must decide how much AI red teaming to perform. What should drive the decision?": [
+3,
+"The amount done by comparable competitors",
+"The size and budget of the security team",
+"The number and size of models in use",
+"The risk tier and exposure of each AI system"
+],
+"Which BEST describes the role of the AI security function in AI risk acceptance?": [
+3,
+"Accept AI risks on behalf of the enterprise and report them",
+"Refuse AI risks until they are reduced close to zero",
+"Delegate acceptance to the AI vendor through the contract",
+"Advise and document; the business risk owner accepts"
+],
+"An AI security awareness program should be tailored PRIMARILY by:": [
+2,
+"Employee seniority and length of service in the company",
+"The results of the most recent phishing simulation",
+"Role, because users, builders, approvers and executives face different risks",
+"The AI tools, licences and vendors each department uses this year"
+],
+"An AI use case exceeds risk appetite even after planned controls. What should the risk practitioner recommend?": [
+1,
+"Lower the residual risk rating to reflect the planned controls",
+"Escalate for a decision to modify, defer or avoid the use case",
+"Transfer the risk and the accountability to a supplier by contract",
+"Accept the risk for now, and revisit it once the project is live"
+],
+"Which is the BEST source for identifying emerging AI risk scenarios?": [
+2,
+"Last year's risk register, refreshed through workshops with model owners",
+"The vendor's model card and the security sections of its documentation",
+"Threat intelligence, incident databases and regulatory horizon scanning",
+"Results of the most recent internal audit of the AI governance program"
+],
+"What is the PRIMARY purpose of mapping AI risks to an existing control taxonomy?": [
+2,
+"Reduce the number of risks by merging duplicates and closing old ones",
+"Demonstrate to regulators and auditors that AI risks are fully controlled",
+"Reuse proven controls and find gaps that need AI-specific controls",
+"Assign each AI risk to the control owner rather than a risk owner"
+],
+"Which KRI would BEST warn of rising third-party AI risk?": [
+3,
+"Number of AI vendor review meetings held this quarter",
+"Number of AI vendors approved by procurement this year",
+"Total annual spend on AI licences and API usage fees",
+"Number of AI vendors overdue for a security reassessment"
+],
+"In a business impact analysis, which question is MOST important for an AI-driven claims process?": [
+0,
+"How long can claims processing run without the model before harm occurs?",
+"How much does each model inference cost compared with manual processing?",
+"How accurate is the claims model compared with human claims assessors?",
+"How many claims has the model processed since it was put into production?"
+],
+"Which contract clause BEST addresses the risk that a vendor's generated outputs infringe third-party IP?": [
+2,
+"A warranty that the model was trained only on public data",
+"A limitation of liability capped at twelve months of fees",
+"An indemnity from the vendor covering IP claims arising from outputs",
+"A right-to-audit clause covering the vendor's training data"
+],
+"Where should AI risk be considered in the change management process?": [
+3,
+"In the annual risk review, which covers the changes made that year",
+"In the post-implementation review once the change has gone live",
+"In the release notes so users are informed about the model change",
+"In the impact assessment before any significant AI change is approved"
+],
+"A model's fairness metric drifts beyond its threshold in production. What should happen FIRST?": [
+1,
+"Suspend the model and switch decisions to manual processing permanently",
+"Trigger the defined response: investigate, notify the owner, apply the treatment plan",
+"Retrain the model immediately on the most recent production data available",
+"Recalibrate the threshold to reflect the new population, then document the change"
+],
+"Before collecting data to train a new model, what should the governance team confirm FIRST?": [
+0,
+"That the organization has lawful rights to use the data for this purpose",
+"That the data quality meets the thresholds set by the data science team",
+"That data storage and access controls are in place for the training data",
+"That the data is representative of the population the model will serve"
+],
+"Which document BEST records where training data came from and how it was transformed?": [
+2,
+"The model card's intended-use and limits section",
+"The data processing agreement and its annexes",
+"Data lineage and provenance records",
+"The records of processing activities"
+],
+"A company plans to deploy an open-weight model internally. Which risk is MORE significant than with a managed API?": [
+0,
+"The company carries full responsibility for patching, security and monitoring",
+"The vendor may change or retire the model version without notice to customers",
+"Usage-based pricing makes the cost of inference unpredictable at high volumes",
+"Prompts and outputs are sent to a third party, creating data residency concerns"
+],
+"Which adaptation method MOST increases the risk that training data could be memorized and later leaked?": [
+3,
+"Retrieval-augmented generation with access control",
+"Output filtering for personal data",
+"Prompt templates without sensitive data",
+"Fine-tuning on sensitive records"
+],
+"Which is the BEST reason to run a pilot before full deployment of an AI system?": [
+2,
+"Collect user feedback to improve the interface and help text",
+"Reduce licence and support costs during the first year",
+"Observe real-world performance and harms at limited scale",
+"Give the supplier time to finish its own conformity assessment"
+],
+"What should an external communication plan for a public-facing AI system include?": [
+3,
+"The model's architecture, parameters and training data sources",
+"A list of the internal teams and suppliers that built the system",
+"Accuracy benchmarks comparing the system with competitor products",
+"How AI is used, its limits, and how people can raise concerns"
+],
+"Which governance control BEST addresses the risk that an AI system must be stopped quickly?": [
+1,
+"Real-time monitoring dashboards that alert the model owner to anomalies",
+"A documented deactivation procedure with named authority and tested fallback",
+"An SLA requiring the vendor to acknowledge and act on a disable request in four hours",
+"A board-approved AI policy stating that high-risk systems can be paused and reviewed"
+],
+"A deployer reviews an AI vendor's licence. Which term is MOST important to identify?": [
+2,
+"The notice period required to terminate the agreement early",
+"The price per token and the discount tiers for committed volumes",
+"The vendor's use restrictions and its right to train on customer data",
+"The vendor's service availability target and its credit regime"
+],
+"Under the EU AI Act, who is PRIMARILY responsible for the conformity assessment of a high-risk AI system?": [
+0,
+"The provider",
+"The deployer",
+"The importer's customers",
+"The end user"
+],
+"Which deployer obligation applies to high-risk AI systems under the EU AI Act?": [
+2,
+"Register the system in the EU database before it is placed on the market",
+"Establish the quality management system and the technical documentation",
+"Assign human oversight to competent staff and keep the logs it controls",
+"Carry out the conformity assessment and draw up the declaration of conformity"
+],
+"Which team should be involved in AI governance to address employment-related AI risks?": [
+1,
+"Procurement, which manages HR tech vendors",
+"Human resources staff, alongside legal and privacy",
+"The data science team that builds the models",
+"Internal audit, as the third line of defence"
+],
+"What is the BEST way to differentiate AI governance for a small startup versus a large bank?": [
+3,
+"Base the difference on the number of models and users in production",
+"Apply the same controls and committees to both, given that AI risks are the same everywhere",
+"Let the startup self-certify and require the bank to certify",
+"Scale formality to size, maturity, risk tolerance and regulation"
+],
+"A vendor notifies you that its hosted model leaked other customers' prompts. What should you do FIRST?": [
+3,
+"Suspend use of the vendor's service until it publishes a root cause",
+"Notify your regulator and affected customers within 72 hours",
+"Request the vendor's updated SOC 2 report before taking action",
+"Activate incident response to assess whether your data was affected"
+],
+"A data poisoning attack is discovered after release. Which recovery step is MOST appropriate?": [
+1,
+"Raise the model's confidence threshold so poisoned outputs are filtered out",
+"Roll back to the last known-good model and data versions, then retrain",
+"Fine-tune the current model on clean data, then compare its accuracy with the last release",
+"Add output filtering to block the attacker's trigger while investigating"
+],
+"Which is the MOST important lessons-learned output after an AI incident?": [
+3,
+"A detailed timeline of the incident for the regulator, insurer and board",
+"Metrics on detection and response times compared with the SLA",
+"A communications summary for customers and the board of directors",
+"Updated risk register, controls and playbooks based on root cause"
+],
+"An open-source model is downloaded from a public hub. What should be done BEFORE loading it?": [
+2,
+"Load it in a notebook first to confirm that the outputs look right",
+"Check its download count and stars to confirm community trust",
+"Verify its source and integrity and scan it, preferring safe formats",
+"Review its model card for licence terms, intended use and known limits"
+],
+"Which data control MOST directly prevents a model from being trained on data it should not use?": [
+1,
+"Data quality checks for completeness and accuracy before training",
+"Data classification and approval gates on training data sets",
+"Monitoring the model for data drift after it is deployed",
+"Encryption of the data lake at rest with customer-managed keys"
+],
+"How should synthetic data be treated from a privacy perspective?": [
+0,
+"Assess re-identification risk; it can still leak information about real people",
+"Treat it as pseudonymized data under the legal basis of the original data set",
+"Treat it as anonymous by default and release it without restriction",
+"Apply privacy controls if it was generated by a third-party vendor's model and tools"
+],
+"Which test BEST detects whether a model performs poorly for a specific demographic group?": [
+3,
+"Feature importance analysis on the full test set",
+"Counterfactual explanation of individual decisions",
+"Overall accuracy compared with the human baseline",
+"Disaggregated performance evaluation across groups"
+],
+"What is the MAIN risk of data leakage between training and test sets?": [
+1,
+"Exposure of personal data in the test set to model developers",
+"Inflated performance results that will not hold in production",
+"Overfitting to the test set when hyperparameters are tuned",
+"Slower model convergence and higher compute costs in training"
+],
+"Which architectural control BEST prevents an LLM application from reaching internal systems it should not access?": [
+0,
+"Network egress restrictions and allowlisted tool endpoints",
+"A newer model with more safety training and red-teaming",
+"A system prompt listing the internal systems and data it should not use",
+"Output filtering that removes internal hostnames from answers"
+],
+"What is the PRIMARY security benefit of a model registry with approval workflow?": [
+3,
+"All models are documented with model cards and lineage",
+"Model owners can roll back quickly after a failed release",
+"Teams can discover and reuse existing models more easily",
+"Only reviewed and approved model versions reach production"
+],
+"In MAESTRO, which layer covers the agent's interactions with other agents, users and external systems?": [
+0,
+"Agent Ecosystem",
+"Deployment and Infrastructure",
+"Foundation Models",
+"Data Operations"
+],
+"Singapore's Model AI Governance Framework for Agentic AI starts with which dimension?": [
+0,
+"Assessing and bounding risks upfront",
+"Implementing technical controls",
+"Enabling end-user responsibility",
+"Making humans meaningfully accountable"
+],
+"Which joint guidance (May 2025) names data supply chain, maliciously modified data and data drift as the main AI data risks?": [
+2,
+"Deploying AI Systems Securely: Best Practices for Deploying Secure and Resilient AI",
+"Guidelines for Secure AI System Development (NCSC, CISA and partner agencies)",
+"AI Data Security: Best Practices for Securing Data Used to Train and Operate AI Systems",
+"Engaging with Artificial Intelligence: joint guidance on using AI systems securely"
+],
+"Under the revised EU Product Liability Directive (2024/2853), which statement is TRUE?": [
+0,
+"Software, including AI systems, can be a product for liability purposes",
+"Liability is capped at €70 million per product type and defect",
+"Open-source software is excluded, even when it is supplied commercially and for profit",
+"Software is covered when it is embedded in a physical product, not when sold alone"
+],
+"NIST SP 800-218A extends which existing framework for generative AI and dual-use foundation models?": [
+0,
+"The Secure Software Development Framework (SSDF)",
+"The NIST Privacy Framework version 1.0",
+"The NIST AI Risk Management Framework (AI RMF)",
+"The NIST Cybersecurity Framework (CSF) 2.0"
+],
+"The IIA's AI Auditing Framework is organized around which three aspects?": [
+1,
+"Data, models and the AI infrastructure supporting them",
+"Governance, management and the internal audit function",
+"Planning, fieldwork and reporting on AI engagements",
+"Govern, map and measure, as used in the NIST AI RMF"
+],
+"In Moffatt v. Air Canada (2024), why was the airline held liable for its chatbot's answer?": [
+2,
+"The chatbot's statement formed a binding contract, and the airline breached it",
+"The airline failed to label the chatbot as an AI system, as consumer law requires",
+"It is responsible for all information on its website, including the chatbot's",
+"Canadian law makes companies strictly liable for the outputs of their AI tools"
+],
+"In the EchoLeak vulnerability (CVE-2025-32711), what made the attack 'zero-click'?": [
+3,
+"The attacker used stolen session tokens to query Copilot as the victim directly",
+"The crafted email exploited a memory bug in Outlook's preview pane on delivery",
+"Copilot executed a macro hidden in a shared document without asking the user",
+"Copilot retrieved a crafted email and the client auto-fetched an attacker image URL"
+],
+"A team is defining the business problem for a new AI system. Which governance activity BEST fits this stage?": [
+1,
+"Select the model architecture and the cloud platform that will host training and inference",
+"Document intended purpose, affected people and success criteria, and decide if AI is appropriate",
+"Run adversarial testing on a prototype to find prompt injection and data leakage weaknesses",
+"Set monitoring thresholds for drift, cost and fairness that will trigger retraining in production"
+],
+"Which document BEST records the data used to train a model, including sources, collection method, known gaps and intended uses?": [
+1,
+"A model card",
+"A datasheet for the dataset",
+"A data processing agreement",
+"A system security plan"
+],
+"Under the EU AI Act, which requirement applies to the training, validation and testing data of high-risk AI systems?": [
+0,
+"It must be relevant, sufficiently representative and, as far as possible, error-free",
+"It must be published in summary form so that affected people can inspect and challenge it",
+"It must be collected only from sources located inside the European Union or EEA",
+"It must be fully anonymized before it is used for any training, validation or testing"
+],
+"A model will be retrained monthly on new production data. Which control MOST reduces life-cycle risk?": [
+3,
+"Retraining when users complain that outputs have become worse",
+"Retraining done by the original developer, who knows the model and data best",
+"Automated retraining with promotion to production whenever accuracy improves",
+"Retraining gated by data checks, re-validation, approval and a rollback plan"
+],
+"Which test MOST directly checks whether a model still works when inputs differ from the training data, for example noisy scans or new slang?": [
+0,
+"Robustness testing with perturbed and out-of-distribution inputs",
+"Unit testing of the feature-engineering code and data fields",
+"Load testing of the inference endpoint at average and peak traffic volumes",
+"User acceptance testing of the interface with business stakeholders"
+],
+"A risk practitioner reviews an AI project. Which stage is it MOST cost-effective to address a biased training data set?": [
+2,
+"During the annual model review by internal audit",
+"After deployment, once real outcomes are monitored",
+"During data collection and preparation, before training",
+"During user acceptance testing, before go-live"
+],
+"Which acceptance criterion is MOST important to define BEFORE a high-risk model is trained?": [
+0,
+"The model's performance and fairness thresholds for release",
+"The visual design of the dashboard that will display model outputs",
+"The number of training epochs, the batch size and the learning rate schedule to use",
+"The list of features that the data scientists expect to be most useful"
+],
+"A developer wants to use a pre-trained model from a public hub as the base for a regulated product. What should governance require FIRST?": [
+0,
+"Due diligence on licence, provenance, documentation and known limitations",
+"Approval from the data science lead that the model architecture is suitable",
+"Fine-tuning on internal data to overwrite and replace what was learned from public data",
+"A benchmark showing it outperforms the current model on accuracy, speed and cost"
+],
+"Which practice BEST supports reproducibility of a model for later audit or investigation?": [
+1,
+"Documenting the model's accuracy in the release notes for each deployment",
+"Versioning code, data, configuration and the environment for each training run",
+"Storing the team's notebooks in a shared folder with open access",
+"Keeping the final model weights, release notes and accuracy results"
+],
+"In which life-cycle stage should a generative AI system be red-teamed for harmful outputs and misuse?": [
+2,
+"After the first serious incident or complaint in production",
+"During the vendor's own training and tuning of the model",
+"Before release and again after significant changes",
+"During the design stage, before code and prompts exist"
+],
+"A model's precision is high but its recall is low for a fraud use case. What does this MEAN for the business?": [
+2,
+"Most fraud is caught, but many legitimate cases are flagged",
+"The model is overfitting and will fail on new data",
+"Most flagged cases are real fraud, but much fraud is missed",
+"The model is biased against one group of customers"
+],
+"Which statement BEST describes the governance concern with using production personal data to test a new model?": [
+1,
+"Test environments are exempt from data protection rules if access is limited and logged",
+"Testing is a new purpose that needs a lawful basis and data minimization",
+"Personal data is banned from the AI life cycle, including testing",
+"The model's accuracy result, not the test data, is what data protection covers"
+],
+"An organization fine-tunes a foundation model on customer support transcripts. Which risk is MOST specific to this step?": [
+0,
+"The model may memorize and later reveal personal data from the transcripts",
+"The model will lose its general knowledge and need a full retraining to answer other questions",
+"The vendor will gain ownership of the fine-tuned weights and outputs",
+"Fine-tuning removes the safety alignment that the vendor applied"
+],
+"What is the PRIMARY purpose of a model card?": [
+2,
+"Describe the infrastructure and network design used to host the model",
+"Provide the contract terms, support levels and liabilities agreed between vendor and customer",
+"Explain the model's purpose, performance and limits to users and reviewers",
+"Record the versions of training data used during model development"
+],
+"Which activity BEST maps to the MAP function of the NIST AI RMF?": [
+0,
+"Establishing the context, intended purpose and potential impacts of the system",
+"Measuring the system's accuracy, robustness and bias with defined metrics",
+"Setting organizational policies, roles and a culture of risk management",
+"Allocating resources to treat the highest-priority risks that were found"
+],
+"A team plans to measure a hiring model's fairness. What should be decided FIRST?": [
+0,
+"Which fairness definition fits the context and the legal requirements",
+"Which group has the highest approval rate in the historical data",
+"How often the fairness dashboard should refresh and alert",
+"Which open-source fairness toolkit integrates best with the pipeline"
+],
+"Which is the BEST reason to keep a human-readable record of design decisions and trade-offs during AI development?": [
+3,
+"It lets developers reuse earlier decisions, train models faster and shorten later reviews",
+"It replaces the need for technical documentation of the design",
+"It is a condition for copyright protection of the model and its outputs",
+"It supports accountability, audit and impact assessment when questions arise later"
+],
+"An AI system's purpose changes from internal analytics to automated customer eligibility decisions. What should happen?": [
+0,
+"Treat it as a new use: reassess risk, impact and legal requirements before go-live",
+"Continue as before, because the model and its training data have not changed",
+"Inform the customers in the privacy notice and then proceed with the change",
+"Increase monitoring frequency to match the model's higher usage"
+],
+"Which control BEST prevents training data from being changed without detection between collection and training?": [
+2,
+"Removing outliers from the data immediately before each training run",
+"Asking the data owner to confirm by email that the data is unchanged",
+"Hashing and versioning data sets and restricting write access to the data store",
+"Training the model several times and comparing the resulting accuracy"
+],
+"What is the MAIN reason to separate development, test and production environments for AI systems?": [
+0,
+"Prevent untested models or data changes from affecting live decisions",
+"Meet the EU AI Act requirement to use three separate cloud regions",
+"Allow developers to use production data freely for experimentation",
+"Reduce cloud costs by running smaller instances outside production"
+],
+"Which architectural choice MOST reduces the risk that a RAG assistant shows users documents they are not allowed to see?": [
+1,
+"Index documents marked as public and internal, to keep it simple",
+"Enforce the user's own permissions at retrieval time",
+"Tell the model in its system prompt to respect access rights",
+"Encrypt the vector database at rest with managed keys"
+],
+"An AI risk practitioner finds that a model in production has no defined owner. What is the MAIN risk?": [
+1,
+"The model's accuracy will decline faster than for models with owners",
+"No one is accountable for monitoring, changes, incidents and retirement",
+"The model cannot be patched, restarted or scaled by the infrastructure team when needed",
+"Users will not be able to submit feedback on the model's outputs"
+],
+"Which life-cycle control BEST addresses model drift?": [
+1,
+"Locking the model version so that it stays the same after deployment",
+"Ongoing monitoring against baselines, with thresholds that trigger review",
+"Thorough validation before release, signed off by an independent team",
+"A longer training run using a larger set of historical training data"
+],
+"Before deploying a vendor's high-risk AI system in the EU, which deployer action is MOST important?": [
+2,
+"Obtain and review the full training data set to verify the model's quality itself",
+"Repeat the provider's conformity assessment and appoint a notified body of its own choosing",
+"Use it according to the provider's instructions and assign trained human oversight",
+"Register as the provider of the system in the EU database for high-risk systems"
+],
+"An employer in the EU plans to use a high-risk AI system to allocate tasks to staff. Who must it inform BEFORE use?": [
+3,
+"The company's data protection officer and auditors",
+"The provider and the importer of the AI system",
+"The national market surveillance authority and the AI Office",
+"Workers' representatives and the affected workers"
+],
+"Which metric BEST shows whether a deployed AI system is causing harm to the people it affects?": [
+1,
+"The number of API calls, tokens and sessions processed each day",
+"Complaints, appeals and outcome disparities tracked over time",
+"The cost per prediction compared with the original budget",
+"Average response time and error rate of the model under load"
+],
+"A deployer finds a high-risk AI system presents a risk to health, safety or fundamental rights. What should it do under the EU AI Act?": [
+3,
+"Continue using it while the provider investigates the root cause in detail",
+"Retrain the model itself and test it before telling the provider",
+"Notify its customers and leave the authorities to the provider",
+"Suspend use and inform the provider and the market surveillance authority"
+],
+"Employees use an approved AI writing tool. Which ongoing governance activity is MOST important?": [
+2,
+"Re-procure the tool each year to get the best price, features and support",
+"Rely on the vendor to detect and report misuse by employees",
+"Monitor how staff use it against the approved purpose and policy",
+"Survey employees on how much they like the tool"
+],
+"Which is the BEST way to give people affected by an AI-assisted decision a meaningful way to contest it?": [
+3,
+"An automated re-run of the same model on the same input data",
+"A link to the model card describing the model's general accuracy",
+"A form that collects feedback for the next model retraining cycle",
+"A clear route to a human review that can change the outcome"
+],
+"A deployer wants to use a general-purpose AI model for a new customer-facing feature. What should it obtain from the model provider?": [
+3,
+"Exclusive rights to the model for its industry sector",
+"A guarantee that the model will produce correct answers",
+"The complete training data set, the model weights and the source code",
+"Documentation of capabilities, limitations and acceptable use"
+],
+"After deployment, an AI system's users start relying on it for a task it was not validated for. What is the BEST governance response?": [
+0,
+"Assess the new use and either validate it or restrict it with controls",
+"Retrain the model on data from the new task without a new assessment",
+"Allow it, since users have chosen to rely on the system voluntarily",
+"Add a disclaimer to the interface and leave the use unchanged"
+],
+"Which factor is MOST relevant when deciding how much human oversight a deployed AI system needs?": [
+3,
+"How recently the model version was released and tested",
+"The accuracy figure claimed in the product's marketing material",
+"The size and seniority of the operations team",
+"The severity and reversibility of harm from a wrong output"
+],
+"Which statement BEST describes the difference between AI ethics principles and AI governance?": [
+3,
+"Governance applies to developers, while principles apply to deployers",
+"Principles are legally binding, while governance programs are voluntary and internal",
+"They are the same thing, described by different professional bodies",
+"Principles state values; governance puts them into roles, processes and controls"
+],
+"Which is the BEST reason AI governance must be cross-functional?": [
+2,
+"Regulators require several departments to review, approve and sign off each AI system before it is used",
+"Data scientists lack the technical skills needed to evaluate their own models effectively",
+"AI risks span legal, privacy, security, ethics and business, so no single team sees them all",
+"Cross-functional committees approve projects faster than a single accountable function"
+],
+"Which type of AI harm is illustrated by a model that systematically gives lower credit limits to one community?": [
+2,
+"Harm to the organization through loss of intellectual property and trade secrets",
+"Harm to systems through a security vulnerability",
+"Harm to individuals and groups through discrimination",
+"Harm to the environment through energy and water use"
+],
+"What does 'explainability' MOST accurately mean in AI governance?": [
+3,
+"Describing the AI system in marketing material in simple language",
+"Publishing the full source code of the model for anyone to inspect",
+"Ensuring that the model's outputs are correct, consistent and can be trusted",
+"Being able to give a meaningful account of how an output was reached"
+],
+"An organization adopts AI governance principles but has no inventory of AI systems. What is the MAIN weakness?": [
+1,
+"Regulators require an inventory before AI principles can be adopted, published or enforced",
+"Principles cannot be applied to systems the organization does not know it has",
+"The organization cannot calculate the return on investment of its AI use",
+"The principles will be too general to be meaningful to any business unit"
+],
+"An auditor is evaluating an AI governance framework. Which evidence BEST shows that the AI policy is operating, not just documented?": [
+1,
+"A copy of the policy approved by the board, with version history and a review date",
+"Records of AI use cases reviewed, approved or rejected under the policy",
+"An intranet page where employees can read the current AI policy",
+"A training deck explaining the AI policy to new employees"
+],
+"When auditing AI risk management, what should the auditor FIRST confirm?": [
+3,
+"That the risk register is stored in an approved, access-controlled GRC tool",
+"That AI risks have been reduced to a low residual rating and signed off by owners",
+"That the data science team agrees with the ratings in the register",
+"That AI risks are identified and assessed using a defined, consistent method"
+],
+"An auditor finds that AI risk acceptance decisions are made by the data science lead for all systems. What is the MAIN concern?": [
+2,
+"Risk acceptance should be done by the internal audit function",
+"The decisions are not stored in the organization's GRC system yet",
+"Risk is accepted by someone without the authority or independence to do so",
+"The data science lead may not have enough time, budget or staff to review the risks"
+],
+"Which is the BEST criterion for an auditor to assess the privacy controls of an AI system processing EU personal data?": [
+2,
+"The organization's IT service levels and uptime targets",
+"The OWASP Top 10 for LLM Applications list of risks",
+"GDPR requirements and the organization's privacy policies",
+"A signed vendor statement on privacy and a completed questionnaire"
+],
+"An auditor reviewing AI ethics finds the organization's principles have no assigned owner or metrics. What should the auditor recommend?": [
+3,
+"Remove the principles until the organization is ready to enforce them",
+"Ask each AI project team to interpret the principles as they see fit",
+"Rewrite the principles to match a widely used international framework",
+"Assign accountability and define measurable indicators for each principle"
+],
+"Which is the MOST important factor in an auditor's risk-based selection of AI systems for the annual audit plan?": [
+3,
+"The age of each AI system, its version and the date it was last updated",
+"Whether the system was built internally or purchased from a vendor",
+"The number of data scientists assigned to maintain each of the systems",
+"The impact of each system's decisions on people, finances and compliance"
+],
+"An auditor reviews change management for AI models. Which finding is MOST significant?": [
+3,
+"Release notes are published a day after deployment, not before",
+"The change advisory board meets weekly rather than twice a week",
+"Change tickets use free text instead of a structured template",
+"Models are promoted to production without evidence of re-validation"
+],
+"Which evidence BEST supports that a model in production is the version that passed validation?": [
+1,
+"Validation report dated before the deployment ticket was closed",
+"Registry records linking the validated artifact hash to the deployed hash",
+"A screenshot of the model's accuracy dashboard in the production tool",
+"A statement from the ML engineer that the correct model was deployed"
+],
+"When auditing a vendor-supplied AI service, the auditor cannot access the vendor's environment. What is the BEST approach?": [
+3,
+"Ask the vendor's engineers to run the audit tests and send the results to the auditor",
+"Conclude that the service cannot be audited and exclude it from scope",
+"Accept the vendor's questionnaire answers as sufficient audit evidence",
+"Rely on the vendor's independent assurance reports and test the organization's own controls"
+],
+"An auditor tests whether AI incidents are handled properly. Which sample is MOST appropriate?": [
+1,
+"The three incidents that management considers most interesting and complete",
+"Incidents logged in the period and traced from detection to closure",
+"Incidents from the period before the AI policy was introduced and approved",
+"The incidents with the highest severity since the system was deployed"
+],
+"Which operational control is MOST important for an LLM application that can send emails on users' behalf?": [
+1,
+"Using the largest available model to reduce mistakes in drafting",
+"User confirmation before each send, with scoped permissions and logging",
+"Monthly reports to management on emails sent, opened and returned",
+"A system prompt telling the model which emails and recipients are appropriate"
+],
+"An auditor finds that monitoring alerts for model drift are generated but not reviewed. What is the BEST recommendation?": [
+1,
+"Increase the alert threshold so that fewer alerts are produced",
+"Assign alert ownership with response procedures and escalation",
+"Add more drift metrics to improve the monitoring coverage",
+"Remove drift monitoring to cut cost and reduce noise"
+],
+"Which is the BEST evidence that access to production model weights is appropriately restricted?": [
+0,
+"An access list reconciled to approved roles and supported by reviewed access logs",
+"An architecture diagram showing the model storage location",
+"Confirmation from the cloud provider that storage is encrypted",
+"The security policy stating that model weights are confidential"
+],
+"A board asks how it should oversee the organization's growing use of AI. Which approach BEST fits a governance role?": [
+0,
+"Evaluate AI strategy and risk, direct through policy and appetite, and monitor results",
+"Delegate AI decisions to the CIO, who reports back to the board when serious incidents occur",
+"Approve each AI model individually before it is deployed into production use",
+"Require the data science team to present technical model metrics every month"
+],
+"Which is the PRIMARY purpose of an enterprise AI strategy from a governance perspective?": [
+2,
+"Describe the technical architecture of the organization's AI platform",
+"List the AI tools, vendors and licences each department may purchase this year",
+"Link AI investments to enterprise objectives, value and risk appetite",
+"Set targets for AI models and users to be added each quarter"
+],
+"Business units disagree about who may approve high-risk AI use cases. What should governance establish FIRST?": [
+1,
+"A technical standard for model accuracy, robustness and testing that units have to meet",
+"Clear decision rights and escalation paths for AI approvals by risk tier",
+"A shared AI platform so that units use the same tools",
+"A training program on AI ethics and policy for staff"
+],
+"Which body should normally set the organization's AI risk appetite?": [
+0,
+"The board, on management's recommendation",
+"The data science center of excellence",
+"The CISO, as owner of security risk",
+"Internal audit, as the third line of defence"
+],
+"An organization has published responsible AI principles, but projects interpret them differently. What is the BEST governance action?": [
+2,
+"Replace the principles with a shorter list that is easier to remember",
+"Ask each project to write its own interpretation and file it with legal",
+"Translate the principles into policies, standards and required controls by risk tier",
+"Publish the principles more widely across the intranet, newsletters and staff onboarding"
+],
+"Which ISO/IEC standard gives guidance to governing bodies on the governance implications of using AI?": [
+3,
+"ISO/IEC 42006",
+"ISO/IEC 22989",
+"ISO/IEC 27090",
+"ISO/IEC 38507"
+],
+"Which arrangement BEST supports accountability for an AI system that makes customer eligibility decisions?": [
+2,
+"The data science team owns the system because it understands how the model works",
+"Accountability is shared equally across the teams that build, run or use it",
+"A named business executive owns outcomes, with defined roles for build, risk and assurance",
+"The vendor that built the model is accountable through the service agreement"
+],
+"When integrating AI governance into existing enterprise governance, which approach is BEST?": [
+3,
+"Pause existing governance processes for AI until a dedicated AI framework is ready",
+"Create a separate AI governance structure with its own policies, committees, risk register and budget",
+"Leave AI governance to the business units that run the use cases",
+"Extend existing ERM, change, procurement and policy processes with AI-specific requirements"
+],
+"Which architecture principle BEST reduces duplicated AI effort and inconsistent controls across business units?": [
+0,
+"Shared, approved AI platform services with built-in controls that teams reuse",
+"One data science team that does the AI development work for the units",
+"Freedom for each unit to choose its own AI vendor and move quickly",
+"Separate AI solutions built in each unit, designed around local needs and free of vendor lock-in"
+],
+"Which data governance element is MOST important to establish before data is used to train enterprise AI models?": [
+3,
+"A data catalogue that lists the fields, formats and refresh dates of each database",
+"A data lake large enough to hold data from the main business systems",
+"Daily backups of training data stored in a separate cloud region",
+"Data ownership, with accountable owners approving use for each purpose"
+],
+"Why should data lineage be a governance requirement for enterprise AI?": [
+0,
+"It shows where data came from and how it changed, supporting trust, audit and remediation",
+"It removes the need for privacy assessments when data comes from internal systems",
+"It allows models to train faster by skipping quality, format and duplicate checks on known sources",
+"It reduces the storage cost of training data by removing intermediate copies of it"
+],
+"An enterprise architecture review finds several AI solutions calling external models directly from many applications. Which principle is MOST at risk?": [
+1,
+"Use of the most accurate and most cost-effective model available for each individual use case",
+"Consistent policy enforcement and visibility through a common control point",
+"Minimizing the number of AI vendors that the organization contracts with",
+"Freedom for development teams to select the tools they prefer to use"
+],
+"Which is the BEST governance reason to define data quality standards for AI use cases?": [
+3,
+"Higher data quality makes models faster and cheaper to run",
+"Regulators require identical data quality standards, tests and thresholds for AI systems",
+"Data quality standards replace the need for model validation",
+"Model outputs inherit data defects, so quality must match the decision's impact"
+],
+"Which metric BEST shows the board whether AI is delivering value?": [
+0,
+"This year's business outcomes from AI against the approved benefit cases",
+"The total number of AI models in production across the organization",
+"The amount spent on AI platforms and licences compared with last year",
+"The number of employees who used an AI tool last month, and how often they used it in that time"
+],
+"Which is the BEST example of a key risk indicator for enterprise AI governance?": [
+2,
+"Average response time of the enterprise chatbot in seconds",
+"Number of staff who attended the annual AI awareness session",
+"Number of high-risk AI systems overdue for their periodic review",
+"Number of AI use cases approved by the committee this quarter"
+],
+"An AI initiative meets its technical targets but business adoption is low. What should governance examine FIRST?": [
+0,
+"Whether change management, process integration and stakeholder engagement were planned",
+"Whether the model can be retrained to increase its accuracy beyond the target",
+"Whether a different model would have higher benchmark scores",
+"Whether the AI platform has enough compute, storage and bandwidth for more users"
+],
+"What is the MAIN purpose of a periodic governance review of the AI portfolio?": [
+0,
+"Confirm each system still fits strategy, appetite and policy, and decide whether to keep, change or retire it",
+"Count how many AI systems were added to the inventory since the previous review and report the total",
+"Rotate ownership of AI systems between business units so that the review workload is shared",
+"Re-test each model's accuracy using the same data set as its original validation, sign off the result and file it for audit"
+],
+"How should AI performance and risk be reported to the board?": [
+2,
+"Vendor reports on uptime and latency for the AI services used",
+"A full list of AI incidents with technical root-cause analysis",
+"Concise business-level KPIs and KRIs against targets and appetite, with exceptions",
+"Detailed model metrics such as precision, recall, F1 and drift scores for the systems in use"
+],
+"Which governance mechanism BEST ensures lessons from AI incidents improve the overall program?": [
+0,
+"A formal feedback loop that updates policies and controls after each review",
+"Keeping incident details confidential within the team that handled the response",
+"A requirement to discipline the staff involved in each AI incident that occurs",
+"Reporting each incident to the vendor and relying on its product improvements"
+],
+"Several AI agents share one service account with broad permissions. Which ISC2 AI security practice BEST addresses this?": [
+2,
+"Allow one agent to run at a time using the shared account",
+"Store the shared account's credentials in the agents' prompts",
+"Give each agent its own identity with scoped, short-lived credentials",
+"Rotate the shared service account password every thirty days, and store it in a vault"
+],
+"An agent calls internal APIs on behalf of users. How should authorization be enforced?": [
+3,
+"By logging the calls and reviewing them at the end of each month",
+"By the model, which decides whether the request seems appropriate",
+"In the system prompt, which lists the actions the user may take",
+"At each API, using the end user's delegated permissions"
+],
+"Which control BEST protects model weights from tampering between training and deployment?": [
+2,
+"Running regression tests on the model after it is deployed",
+"Encrypting the weights at rest in the model registry storage",
+"Signing artifacts at build and verifying signatures before deployment",
+"Restricting read access to the model registry to data scientists"
+],
+"Which telemetry is MOST important to collect for detecting misuse of an LLM application in production?": [
+2,
+"The number of tokens processed by the model per day across user accounts",
+"CPU, memory and GPU utilization of the inference servers, sampled and stored every five minutes",
+"Prompts, outputs, tool calls, user identity and model version, with privacy controls",
+"Uptime and latency of the model provider's API as reported on its status page"
+],
+"A SOC sees an LLM agent suddenly making many calls to a file-sharing API it rarely uses. What is the BEST FIRST response?": [
+3,
+"Increase the API rate limit so the agent's tasks do not fail",
+"Wait for the next weekly review to see if the behaviour continues",
+"Retrain the agent's model to avoid the file-sharing API, then redeploy it",
+"Contain by suspending the agent's credentials or tool access, then investigate"
+],
+"During forensics on a suspected prompt injection incident, which artifact is MOST valuable?": [
+3,
+"The application's source code and build files from the original release",
+"The published model card for the deployed model version",
+"The model's training data set and its data quality assessment report",
+"The retrieved content and full context sent to the model at the time"
+],
+"Which is the BEST way to protect sensitive training data used in a shared ML pipeline?": [
+1,
+"Remove the data from the pipeline and archive it once the first model is trained",
+"Classify the data, encrypt it, restrict access by role and log access",
+"Rely on the cloud provider's default settings for the storage bucket",
+"Copy the data to each team's workspace, where they can clean, label and test it independently"
+],
+"Where should guardrails such as input and output filters sit in a secure LLM architecture?": [
+0,
+"In a layer outside the model, alongside authorization and egress controls",
+"In the client application running on the user's own device",
+"Inside the system prompt, as instructions and examples that the model has to follow",
+"In the model provider's service, as configured by the vendor"
+],
+"A red team finds a jailbreak that makes a support bot reveal internal procedures. What should the findings report MOST importantly include?": [
+1,
+"The names of the developers who wrote and approved the bot's system prompt",
+"Reproduction steps, impact, risk rating and a recommended, testable mitigation",
+"A full transcript of the test attempts, including failed ones",
+"A comparison of the bot's responses with those of competitors' chatbots"
+],
+"After a mitigation for a prompt-injection finding is deployed, what should happen NEXT?": [
+2,
+"Move on to the next finding and re-test at the annual assessment",
+"Publish the original attack details so other organizations can learn from them",
+"Re-test to validate that the mitigation works and has not broken other functions",
+"Close the finding once the development team confirms the fix was deployed"
+],
+"Which practice BEST secures an MLOps deployment pipeline?": [
+1,
+"Security scans and penetration tests once models are in production",
+"Signed artifacts, gated approvals, least-privilege pipeline identities and audit logs",
+"Letting data scientists push models directly to production to avoid delays",
+"One shared administrator account for the pipeline, with a strong password"
+],
+"Which is the MOST appropriate threat modeling approach for a multi-agent system?": [
+3,
+"A reading of the published safety evaluation of the base model",
+"A generic network diagram review, covering servers, ports and data stores in turn",
+"A review of the user interface and the prompts that users can enter",
+"A layered method such as MAESTRO, combined with OWASP Agentic and MITRE ATLAS"
+],
+"Which recovery step is MOST important after a model compromise is eradicated?": [
+2,
+"Retrain the model using the most recent production data available",
+"Switch to a new vendor's model and skip further testing",
+"Restore from a verified known-good model and data, then monitor closely",
+"Restart the existing model in production, then watch for further alerts"
+],
+"Which vulnerability management practice is MOST specific to AI systems?": [
+0,
+"Inventory models, datasets and AI libraries and check each one for known vulnerabilities",
+"Running the annual penetration test used for traditional web applications",
+"Applying operating system patches to the inference servers on a quarterly schedule",
+"Scanning the web servers, containers and APIs that host the AI application's front end for known CVEs"
+],
+"What is the MAIN security benefit of encrypting embeddings in a vector database?": [
+2,
+"It prevents prompt injection that is hidden inside the retrieved documents",
+"It stops users from retrieving documents that they are not allowed to see",
+"It protects data derived from sensitive documents if the storage is accessed",
+"It improves the accuracy and speed of similarity search across the stored documents"
+],
+"A model learns to flag fraudulent transactions from historical examples labelled 'fraud' or 'not fraud'. Which type of learning is this?": [
+0,
+"Supervised learning",
+"Self-supervised learning",
+"Reinforcement learning",
+"Unsupervised learning"
+],
+"Why can a large language model state false information confidently?": [
+2,
+"It produces false output when the temperature is set to zero",
+"It copies answers from other users' earlier sessions with the model",
+"It generates statistically likely text rather than checking facts",
+"It deliberately misleads users when its training data is incomplete"
+],
+"What does an embedding represent in a retrieval-augmented generation (RAG) system?": [
+0,
+"A numeric vector capturing the meaning of text for similarity search",
+"An encrypted copy of a document stored for later secure retrieval",
+"A compressed archive of the model weights used for faster loading",
+"A digital signature proving that a document is authentic and has not been changed"
+],
+"What is the context window of a large language model?": [
+3,
+"The security boundary separating the model from the tools it can call",
+"The set of users who are permitted to send prompts to a deployed model",
+"The time period covered by the training data and later fine-tuning data of the model",
+"The maximum amount of input and output text the model can handle at once"
+],
+"What is overfitting?": [
+2,
+"A model receives more input than its context window can process",
+"A model is too simple to capture the patterns in its training data",
+"A model fits training data so closely it performs poorly on new data",
+"A model is deployed on hardware larger than it needs to run on"
+],
+"What does raising the 'temperature' setting of an LLM generally do?": [
+3,
+"Makes outputs more accurate and factually grounded",
+"Reduces the cost of each request to the model",
+"Increases the maximum length of each response",
+"Makes outputs more varied and less predictable"
+],
+"What distinguishes an AI agent from a simple chatbot?": [
+1,
+"It uses a larger language model that has been trained on more data than others",
+"It plans and takes actions through tools to achieve a goal, with some autonomy",
+"It answers questions from a fixed set of documents, and cites them to the user",
+"It runs on the user's own device rather than on a remote cloud service"
+],
+"Which statement about fine-tuning versus retrieval-augmented generation (RAG) is MOST accurate?": [
+1,
+"Fine-tuning adds external content at query time; RAG changes model weights",
+"Fine-tuning changes model weights; RAG adds external content at query time",
+"Neither changes model behaviour; both change how outputs are formatted and stored",
+"Both change model weights, but RAG needs much less compute to do so"
+],
+"Which property of AI systems MOST complicates traditional security testing?": [
+1,
+"AI systems do not use networks, so network testing tools do not apply",
+"The same input can produce different outputs, and behaviour emerges from data",
+"AI systems are mostly hosted by third parties that forbid security testing and scanning",
+"AI systems are written in languages that security scanners do not support"
+],
+"Which is the BEST example of a use case where AI is NOT appropriate without strong safeguards?": [
+2,
+"Suggesting draft replies that staff review before sending them to customers",
+"Summarizing internal meeting notes for the people who attended the meeting",
+"Fully automated decisions with significant legal effects on individuals",
+"Classifying support tickets by topic for routing to the right team"
+],
+"In AI security, what does the CIA triad's 'integrity' MOST directly protect?": [
+3,
+"The model's alignment with the organization's ethical principles",
+"The model's ability to respond quickly under heavy request loads",
+"Model weights, prompts and training data from being read by unauthorized people",
+"Training data, model weights and outputs from unauthorized change"
+],
+"A multimodal model accepts images as well as text. Which new security consideration does this MOST directly add?": [
+1,
+"Image inputs make the model immune to text jailbreaks",
+"Instructions hidden in images can act as prompt injection",
+"Images seldom contain personal data, which lowers privacy risk",
+"Image processing reduces the need for output filtering"
+],
+"An analyst adds three worked examples of correctly triaged alerts to a prompt before asking an LLM to triage a new alert. Which prompt engineering technique is this?": [
+2,
+"Zero-shot prompting",
+"Retrieval-augmented generation",
+"Few-shot prompting",
+"Chain-of-thought prompting"
+],
+"What is the PRIMARY security purpose of watermarking AI-generated content?": [
+3,
+"Encrypting generated content for its intended reader",
+"Reducing how much training data the model has to retain over time",
+"Stopping the model from producing harmful or biased content and code",
+"Helping verify where content came from and that it was AI-generated"
+],
+"A team builds a RAG assistant over internal documents. Which data security step matters MOST before indexing?": [
+0,
+"Classify the documents and carry their access permissions into retrieval",
+"Index the full set at once to give the assistant broad and quick answers",
+"Shorten documents so more of them fit into the model's context window",
+"Convert the documents to one format and language so embeddings are consistent"
+],
+"A security team wants a catalogue of AI risks drawn from many published frameworks, organized by cause and by risk domain. Which resource BEST fits?": [
+3,
+"The CVE AI Working Group's records",
+"The OWASP Top 10 for LLM Applications",
+"The MITRE ATT&CK Enterprise matrix",
+"The MIT AI Risk Repository"
+],
+"A public LLM API's costs spike as one client sends very long prompts in rapid succession. Which gateway control BEST addresses this?": [
+2,
+"An output filter for personal data and secrets",
+"A stricter system prompt for users and developers",
+"Rate limits and token limits per client",
+"Encryption of prompts while they are in transit"
+],
+"Logs show one account sending thousands of systematically varied queries to a proprietary model and storing every confidence score. What attack is MOST likely?": [
+3,
+"Training data poisoning",
+"Indirect prompt injection",
+"Membership in a botnet",
+"Model extraction (theft)"
+],
+"An attacker reconstructs recognizable faces from a facial-recognition model by repeatedly querying it. Which compensating control BEST reduces this risk?": [
+3,
+"Add a system prompt telling the model not to reveal faces",
+"Retrain the model on more data so that it becomes more accurate",
+"Move the model to a newer GPU cluster with stronger physical security",
+"Return less detail in each response and limit query rates"
+],
+"Which control protects sensitive data while a model is processing it in a cloud environment?": [
+2,
+"TLS encryption between the client, the gateway and the API endpoint",
+"Hashing the prompts before they are written to logs",
+"Confidential computing in the cloud provider's trusted execution environment",
+"Full-disk encryption on the model server's storage"
+],
+"Before sending support tickets to a third-party LLM for summarization, a team replaces customer names and account numbers with placeholders. Which technique is this?": [
+1,
+"Differential privacy",
+"Masking or redaction",
+"Tokenization for payment",
+"Model watermarking"
+],
+"After deploying new guardrails on a customer chatbot, what should the security team do NEXT?": [
+2,
+"Turn off logging to keep guardrail decisions confidential",
+"Tell customers that the chatbot is now protected against misuse",
+"Test the guardrails with known jailbreak and injection prompts",
+"Remove the system prompt and let the guardrails replace it"
+],
+"A model's accuracy drops sharply after an automated retraining job that pulled data from a public forum. Which attack does this evidence MOST suggest?": [
+1,
+"Model inversion",
+"Data poisoning",
+"Prompt injection",
+"Model extraction"
+],
+"Which monitoring practice for an LLM application BEST balances investigation needs with privacy?": [
+1,
+"Keep full prompts and responses indefinitely as evidence",
+"Log prompts and responses, with redaction, access control and set retention",
+"Log the HTTP status codes and timings, leaving out content, identities and personal data",
+"Leave monitoring to the model provider, which already sees the traffic"
+],
+"A SOC wants its AI assistant to query the SIEM and ticketing system through a standard interface. Which technology is designed for this?": [
+2,
+"A generative adversarial network (GAN)",
+"A vector database storing embeddings",
+"A Model Context Protocol (MCP) server",
+"A content watermarking service"
+],
+"A developer uses an AI plug-in in their IDE to review code for vulnerabilities. What is the MOST important safeguard?": [
+3,
+"Accept the suggested fixes automatically and save review time",
+"Send the full code repository to the model for context",
+"Disable the organization's other code scanners to avoid overlap",
+"Treat findings as suggestions and verify them before acting"
+],
+"Which use of AI in vulnerability management gives the MOST value with the least risk?": [
+1,
+"Replacing the scanning tools with an LLM's own judgment",
+"Summarizing and prioritizing findings for an analyst to confirm",
+"Letting the AI patch production systems and close the tickets itself",
+"Publishing AI-written vulnerability advisories directly"
+],
+"Why do AI-generated phishing emails make traditional user awareness cues less reliable?": [
+3,
+"They include malware attachments, which mail filters detect and block",
+"They target executives and seldom reach other staff",
+"They travel through channels that ordinary email servers do not inspect",
+"They remove spelling errors and can be tailored to each target"
+],
+"A finance clerk receives a video call from what appears to be the CFO asking for an urgent transfer. Which control BEST counters a deepfake in this scenario?": [
+1,
+"Ask the caller to turn their camera on, show ID and confirm who they are",
+"Verify the request through a separate, known channel before paying",
+"Check that the call came from the company's usual video platform",
+"Approve the transfer if the amount is below the usual limit"
+],
+"How does AI MOST change the reconnaissance phase of an attack?": [
+0,
+"It automates collecting and correlating public data about targets",
+"It slows reconnaissance when models refuse security questions",
+"It limits attackers to information that is already in a model's training data",
+"It makes reconnaissance unnecessary by making attacks random and frequent"
+],
+"Which defensive implication follows MOST directly from attackers using AI to generate obfuscated malware variants?": [
+0,
+"Behaviour-based detection matters more, since static signatures miss variants",
+"Signature-based antivirus is now enough for most endpoints, servers and mobile devices",
+"Network monitoring can be reduced if endpoints run anti-malware tools",
+"Malware no longer needs to be sandboxed before being analysed"
+],
+"A team wants an AI agent to draft incident tickets from SIEM alerts. Which design is MOST appropriate?": [
+2,
+"The agent emails customers directly about suspected incidents",
+"The agent gets admin rights across systems to investigate freely",
+"The agent drafts tickets and an analyst reviews them before escalation",
+"The agent closes alerts it judges to be false positives and keeps a weekly count"
+],
+"Where does an AI-assisted security step fit BEST in a CI/CD pipeline?": [
+3,
+"As a replacement for the other testing stages in the pipeline",
+"As a step that rewrites, approves and deploys code by itself",
+"As a nightly job that runs after code is already in production",
+"As an automated review stage that flags issues for people to check"
+],
+"A security team uses a low-code AI workflow to summarize threat-intelligence reports. What is the MAIN risk to manage?": [
+1,
+"Summaries that come out longer than the original source reports",
+"Staff sending sensitive data to unapproved services and trusting unverified summaries",
+"Slow processing and long queues that leave the reports out of date by the time staff read them",
+"Low-code tools that lack connectors to threat-intelligence sources"
+],
+"Which change-management practice is MOST important when an AI agent proposes infrastructure changes?": [
+0,
+"Route each change through the normal approval and rollback process",
+"Apply the changes directly and document them at the end of the month",
+"Skip testing for AI-proposed changes that are generated as code",
+"Let the agent approve its own changes when its confidence is high"
+],
+"An analyst uses a chatbot to help threat-model a new web application. What is the BEST way to use its output?": [
+1,
+"As a reason to skip using frameworks such as STRIDE or MITRE ATLAS",
+"As a starting list of threats, since the team still has to review and complete it",
+"As the final threat model, approved by the project lead",
+"As evidence for auditors that threat modeling has been completed"
+],
+"An organization wants one central team to set AI standards, share good practice and support business units. Which structure is this?": [
+0,
+"An AI Center of Excellence",
+"A data protection authority",
+"A security operations center",
+"A change advisory board"
+],
+"Staff are pasting customer data into personal accounts on public AI chatbots. What is this risk called, and what is the BEST first response?": [
+2,
+"Data poisoning; block AI websites and discipline the users who pasted the data",
+"Model drift; retrain the chatbots on the organization's own data",
+"Shadow AI; provide an approved tool and a clear acceptable-use policy",
+"Hallucination; tell staff to check the chatbot's answers carefully"
+],
+"A company wants to use a US-hosted AI service to process personal data of customers in the EU. Which concern does this MOST directly raise?": [
+3,
+"Model drift and the need for regular retraining",
+"Token limits on the service's public application interface",
+"Prompt injection through the service's web interface",
+"Data sovereignty and cross-border transfer rules"
+],
+"A spam filter starts letting through messages that contain small, deliberate character substitutions. Which attack class does this BEST describe?": [
+1,
+"Model inversion against the filter",
+"Evasion at inference time",
+"Data poisoning during training",
+"Membership inference on emails"
+],
+"Which outcome is the MAIN concern with a membership inference attack?": [
+3,
+"The model is slowed down by a flood of heavy queries",
+"The training data is altered so that the outputs become biased",
+"The model is copied by a competitor through repeated queries",
+"Someone learns a person's record was in the training data"
+],
+"A model behaves normally except when an input contains a specific rare phrase, which makes it approve any request. What is this?": [
+2,
+"An evasion attack that adds random noise to each input",
+"A hallucination caused by a high temperature setting",
+"A backdoor planted through poisoned data",
+"Ordinary model drift that has built up after deployment"
+],
+"Which resource is BEST for mapping how real adversaries have attacked AI systems, organized by tactic?": [
+2,
+"The NIST AI Risk Management Framework",
+"The EU AI Act's Annex III",
+"MITRE ATLAS",
+"ISO/IEC 42001 Annex A"
+],
+"An attacker hides text in a web page so that an AI browsing agent emails the user's files elsewhere. Which threat category is this?": [
+3,
+"Poisoning of the model's training data",
+"Model extraction through the agent's API",
+"Direct prompt injection typed by the user",
+"Indirect prompt injection"
+],
+"Which statement about adversarial examples is MOST accurate for risk assessment?": [
+2,
+"They are prevented by encrypting the model file and its API",
+"They affect image models, while text and audio models resist them",
+"They often transfer between models, so black-box attacks are realistic",
+"They require full access to the model's weights and training data"
+],
+"A risk assessment for a new AI system finds a likely, high-impact risk that exceeds appetite. What should happen NEXT?": [
+1,
+"Ask for a signed statement that the risk is low",
+"Choose and fund a treatment, with an owner and deadline",
+"Record it in the register and review it next year",
+"Accept it, since AI risks can't be fully removed"
+],
+"Which is the BEST key risk indicator for a customer-facing LLM?": [
+2,
+"Total number of models listed in the AI asset inventory",
+"The model's score on a public benchmark measured at launch",
+"Number of flagged or blocked outputs per thousand conversations",
+"Share of employees who have completed AI awareness training"
+],
+"Under the NIST AI RMF, which function covers identifying the context, intended use and potential impacts of an AI system?": [
+0,
+"MAP",
+"MEASURE",
+"GOVERN",
+"MANAGE"
+],
+"Why is inherent versus residual risk especially important to record for AI systems?": [
+1,
+"It lets the organization stop monitoring once controls are in place, tested and signed off",
+"It shows how much the risk relies on controls that can drift",
+"It is needed to calculate a model's accuracy score each quarter",
+"It removes the need for an owner to formally accept the risk"
+],
+"A team wants to fine-tune a popular open-source model downloaded from a public hub. What is the BEST first control?": [
+3,
+"Run it in production first and evaluate it later",
+"Trust it on the strength of its many downloads",
+"Fine-tune it on internal data straight away to save time",
+"Check its provenance and scan the files before loading"
+],
+"What does an AI bill of materials (AI-BOM) MOST help an organization do?": [
+0,
+"Know the models, data and libraries a system depends on",
+"Prove to regulators that a model is free of harmful bias",
+"Calculate the licence, support and hosting fees owed for each AI product",
+"Replace due diligence for third-party AI services"
+],
+"A vendor's AI service updates its underlying model without notice, and output quality changes. Which contract clause would have helped MOST?": [
+3,
+"A discount on the subscription price for paying annually",
+"A clause on where staff and offices are located",
+"A cap on the user accounts the contract allows",
+"Notice from the vendor of material model changes and time to re-test"
+],
+"At which life-cycle stage is it CHEAPEST to address a privacy or fairness concern in an AI system?": [
+2,
+"When the model is retired",
+"During the annual audit",
+"Design and data planning",
+"After deployment, when users complain"
+],
+"A model passed testing six months ago, but the customer population has since changed. What is the BEST action?": [
+3,
+"Retrain it daily on the new data that arrives, and skip re-testing",
+"Replace it with a larger general-purpose model",
+"Keep the model in service on the basis of its original testing",
+"Monitor for drift and re-validate it against current data"
+],
+"A team publishes a model card with each release. What is its PRIMARY purpose?": [
+3,
+"Advertising the model's capabilities to prospective customers",
+"Granting users the licence they need to run the model",
+"Storing the model's weights, code and settings in a portable format",
+"Recording the model's intended use, limits, data and test results"
+],
+"Which test is MOST important before releasing an LLM feature that summarizes customer complaints?": [
+2,
+"Checking that the interface and tone match the brand guidelines",
+"Confirming the model is the newest version on the market",
+"Checking summaries for accuracy, omissions and harm",
+"A load test of the web servers, network and database behind the feature"
+],
+"Which BEST describes a safe way to retire an AI model?": [
+3,
+"Delete the model, its logs and its records as soon as a new one is live",
+"Leave the old endpoint running for users who still need it",
+"Hand the model back to its developer to dispose of as it sees fit",
+"Plan the transition, keep required records, revoke access"
+],
+"A team plans to retrain a model monthly using user feedback. Which control MOST reduces the risk of manipulation?": [
+2,
+"Retrain weekly instead, to fix errors sooner and learn faster",
+"Turn off logging of feedback to protect users' privacy",
+"Validate and filter feedback before using it for training",
+"Accept feedback as it arrives so the model learns faster"
+],
+"Which change to an AI system should trigger a new impact assessment?": [
+1,
+"Moving the system to a new cloud region with the same controls",
+"Using the system for a new purpose or a new group of people",
+"Fixing a wording error in the user interface",
+"Renewing the support contract"
+],
+"Why should training, validation and test data sets be kept separate?": [
+0,
+"So evaluation measures performance on data the model hasn't seen",
+"So that each data set can be stored in a different location",
+"So that privacy laws do not apply to the separate test set",
+"So that the model trains faster on smaller, separate data files"
+],
+"A chatbot starts giving customers dangerous advice after a vendor model update. What is the BEST FIRST action?": [
+3,
+"Ask for a written explanation of the update",
+"Publish a statement and an apology to affected customers",
+"Retrain the model on a new set of safer example answers",
+"Contain it by rolling back or disabling the feature"
+],
+"Which item should an AI incident response plan include that a traditional plan often lacks?": [
+0,
+"Criteria for AI-specific harms such as unsafe outputs",
+"A list of the organization's offices, addresses and contacts",
+"Contact details for the IT help desk and its on-call staff",
+"The password policy that applies to administrator accounts"
+],
+"Under the EU AI Act, which party must report serious incidents involving a high-risk AI system to market surveillance authorities?": [
+1,
+"The cloud hosting company",
+"The provider",
+"The national data protection authority",
+"The end user"
+],
+"During an AI incident, why is preserving the model version and configuration important?": [
+3,
+"It allows the incident to be closed without a formal review",
+"It makes the model run faster once the system has recovered",
+"It is needed to renew the software licence for the next year",
+"It lets investigators reproduce the behaviour that caused harm"
+],
+"After an AI incident is resolved, what should the post-incident review produce?": [
+0,
+"Root causes, control fixes and updated risk assessments",
+"A decision to stop using AI in the affected business unit",
+"A replacement model chosen and deployed by the incident team",
+"A list of staff members to be disciplined, retrained or moved"
+],
+"An AI model used for loan decisions is found to have been rejecting one group unfairly for months. Besides fixing the model, what is MOST important?": [
+3,
+"Delete the model's logs and test data to limit legal claims",
+"Rename the model and relaunch it under a new product name",
+"Wait for customers to complain before taking further action",
+"Review and remediate the affected past decisions"
+],
+"Which metric BEST shows whether AI incident response is improving over time?": [
+0,
+"Mean time to detect and contain AI incidents",
+"AI policies published by the risk team",
+"AI models deployed across the business",
+"Total spending on AI security tools and licences"
+],
+"Which telemetry would MOST help detect an agent misusing its tools in production?": [
+1,
+"Server CPU load, memory use and disk readings",
+"Tool calls with parameters, identity and outcome",
+"The model's training loss curve from development",
+"Daily user log-ins to the application"
+],
+"A security team adds AI-specific detections to its SIEM. Which use case should it prioritize FIRST?": [
+0,
+"An unusual number or pattern of queries from one identity",
+"Changes to desktop settings on the data science team's laptops",
+"An alert each time a model produces an output",
+"The number of emails each day that mention AI tools and vendors"
+],
+"What is the MAIN purpose of an AI asset inventory for security operations?": [
+2,
+"To decide which staff get AI tools and licences",
+"To calculate cost, depreciation and tax for finance",
+"To know what to monitor, patch and protect",
+"To replace the need for access control"
+],
+"An AI security posture review finds several models exposed on public endpoints without authentication. What is the BEST response?": [
+3,
+"Rename the endpoints so that they are harder to find and guess",
+"Add a warning and a disclaimer to each endpoint's documentation",
+"Wait for the next scheduled audit cycle to address it",
+"Require authentication and limit network access"
+],
+"Which practice BEST supports running AI red-team findings through to closure?": [
+0,
+"Track each finding to an owner and a re-tested fix",
+"Run red teaming at launch and move on to other work",
+"Close findings as soon as the developer says they're fixed",
+"Share findings verbally to avoid creating records"
+],
+"Which data governance role is accountable for deciding how a data set may be used to train AI models?": [
+0,
+"The data owner",
+"The help desk",
+"The model's end users",
+"The cloud provider"
+],
+"Why does data lineage matter for governing AI systems?": [
+3,
+"It allows data to be used for training without consent",
+"It replaces the need for separate data quality checks",
+"It increases the model's accuracy and speed over time",
+"It shows where training data came from and how it changed"
+],
+"A business unit wants to train a model on customer data collected for billing. What should governance check FIRST?": [
+0,
+"Whether the new use fits the original purpose and legal basis",
+"Whether the data fits on the team's existing servers and tools",
+"Whether a larger model would give better accuracy on the task",
+"Whether competitors are already doing something similar"
+],
+"Which data quality dimension is MOST at risk when a training set over-represents one region's customers?": [
+1,
+"System availability",
+"Representativeness",
+"Timeliness of updates",
+"Encryption at rest"
+],
+"What is the BEST governance control for synthetic data used to train models?": [
+3,
+"Mix it into production data sets without labelling it as synthetic",
+"Treat it as risk-free and exempt from privacy review",
+"Use it when it is larger and cheaper than the real data set it replaces",
+"Document how it was made and test its fidelity and privacy risk"
+],
+"Which retention practice for prompts and responses BEST balances accountability and privacy?": [
+3,
+"Keep prompts and responses indefinitely in case of later disputes",
+"Let each user decide whether their own records are kept or deleted",
+"Delete prompts and responses immediately after each session ends",
+"A purpose-based retention period with secure deletion"
+],
+"Which architecture principle MOST helps an enterprise govern many AI solutions consistently?": [
+1,
+"Let each team pick and connect to any model directly and freely",
+"Route model access through a shared policy-enforcing platform",
+"Host the models on each department's own servers and laptops",
+"Build each AI solution from scratch to fit its own requirements"
+],
+"An enterprise architecture board reviews a new AI solution. Which question is MOST important from a governance view?": [
+1,
+"Does its user interface follow the latest design and brand trends?",
+"Does it reuse approved patterns and meet AI policy controls?",
+"Does it use the most advanced model currently on the market?",
+"Was it built and delivered faster than the previous project?"
+],
+"Why should AI architecture separate the model from the business rules that authorize actions?": [
+0,
+"So prompts can't override what actions are authorized",
+"So that users can adjust the rules through their prompts",
+"So that the business rules do not need to be documented",
+"So the model can keep running during a power failure"
+],
+"Which design choice BEST supports the ability to switch AI vendors later?": [
+0,
+"An abstraction layer between applications and model providers",
+"Storing prompts in the vendor's own proprietary format",
+"Signing a ten-year exclusive contract with one model provider",
+"Hard-coding one provider's API calls and formats into the applications"
+],
+"Which governance control BEST limits the autonomy of AI agents across an enterprise?": [
+0,
+"A policy setting permitted actions and approval thresholds by risk",
+"Reviewing agent behaviour and costs after an incident has happened",
+"Allowing agents to use the tools that are technically available",
+"Letting each agent set its own limits and goals for the task"
+],
+"Who should be accountable for the actions an AI agent takes in a business process?": [
+3,
+"The security team that monitors the agent's actions and alerts",
+"The vendor that trained the agent's underlying foundation model",
+"The AI model itself, as the maker of the decision",
+"A named owner of the business process the agent serves"
+],
+"Which BEST describes 'least agency' as a governance principle for agents?": [
+0,
+"Give agents only the autonomy and tools a task needs",
+"Use agents for tasks that carry little risk or business value",
+"Give agents many tools to help with more tasks and users",
+"Let agents decide which permissions they need while they are running"
+],
+"Before deploying a vendor's AI system for hiring decisions, which step is MOST important for the deployer?": [
+2,
+"Ask candidates to waive their right to a review by a human",
+"Deploy it first, then use candidate complaints to decide on changes",
+"Assess it in your own context, including bias and oversight",
+"Rely on published claims about the system's fairness"
+],
+"Under the EU AI Act, which is a deployer obligation for a high-risk AI system?": [
+0,
+"Assign human oversight to competent staff",
+"Draw up the system's technical documentation",
+"Carry out the system's conformity assessment",
+"Register the provider's quality management system"
+],
+"Which is the BEST way to tell users they are interacting with an AI system?": [
+3,
+"A line deep in the terms of service",
+"A notice sent after a user complains",
+"An answer that sounds clearly automated",
+"A clear notice at the start"
+],
+"An organization decides whether to build, buy or fine-tune an AI model. Which factor should weigh MOST in a governance review?": [
+1,
+"Which option would give the best publicity and market attention",
+"Which option best meets the use case within risk appetite",
+"Which option uses the largest and most capable model available",
+"Which option the project team prefers and can deliver soonest"
+],
+"An auditor wants evidence that human reviewers actually check an AI system's high-risk outputs. Which evidence is STRONGEST?": [
+2,
+"The policy document that says reviews are required and logged",
+"A slide deck from the system's launch presentation",
+"Review logs matched to a sample of decisions",
+"An interview with the team lead about the review process"
+],
+"Which is the BEST reason to audit an AI system's training data?": [
+0,
+"To confirm it is lawful, relevant and representative",
+"To count the files, records and fields the data set contains",
+"To help set the model's price and licence terms before launch",
+"To find the cheapest place to store it over the long term"
+],
+"Which body should approve the organization's AI risk appetite?": [
+0,
+"The board or its delegated committee",
+"The company that supplies the main model",
+"The project team that builds the system",
+"Each data scientist for their own models"
+],
+"An organization has AI policies but projects keep bypassing them. What is the MOST likely root cause?": [
+1,
+"The policies use too few technical terms, definitions and examples",
+"No clear ownership, intake process or enforcement",
+"There are too few AI vendors and tools to choose from in the market",
+"The models in use are not large or capable enough yet"
+]
+};
+QUIZ.forEach(q=>{const b=QBAL[q.q]; if(b){q.a=b[0]; q.o=b.slice(1);}});
 /* ============================================================
    CASE STUDIES — facts checked 19 Dec 2026 against the linked sources
    ============================================================ */
@@ -5484,8 +7834,9 @@ function labs(el,[id]){
   LB[L.id]=LB[L.id]||{};
   const st=LB[L.id], idx=LABS.indexOf(L), next=LABS[(idx+1)%LABS.length];
   let body="";
-  if(L.id==="logs") body=`<div class="tbl"><table><tr><th>Client</th><th>Requests / hour</th><th>Avg input tokens</th><th>Avg output tokens</th><th>Filters</th><th>Sample prompts</th><th>What does it show?</th></tr>
-    ${L.rows.map((r,i)=>`<tr><td><b>${r.c}</b></td><td>${r.r}</td><td>${r.i}</td><td>${r.o}</td><td class="small">${r.f}</td><td class="small">${esc(r.s)}</td><td><select data-i="${i}" aria-label="Finding for ${r.c}"><option value="">Choose…</option>${LAB_ATTACKS.map((a,k)=>`<option value="${k}" ${st[i]==k&&st[i]!==""?"selected":""}>${a}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`;
+  if(L.id==="logs"){ if(!st.ord) st.ord=shuffle(LAB_ATTACKS.map((_,i)=>i));
+   body=`<div class="tbl"><table><tr><th>Client</th><th>Requests / hour</th><th>Avg input tokens</th><th>Avg output tokens</th><th>Filters</th><th>Sample prompts</th><th>What does it show?</th></tr>
+    ${L.rows.map((r,i)=>`<tr><td><b>${r.c}</b></td><td>${r.r}</td><td>${r.i}</td><td>${r.o}</td><td class="small">${r.f}</td><td class="small">${esc(r.s)}</td><td><select data-i="${i}" aria-label="Finding for ${r.c}"><option value="">Choose…</option>${st.ord.map(k=>`<option value="${k}" ${st[i]==k&&st[i]!==""?"selected":""}>${LAB_ATTACKS[k]}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`;}
   if(L.id==="gateway") body=`<div class="card"><div class="grid g3">
     ${GW_RULES.slice(0,3).map(([k,lab])=>`<label>${lab}<br><input type="number" min="0" step="1" data-k="${k}" value="${st[k]??""}" style="width:100%"></label>`).join("")}</div>
     <div class="dr-ctls" style="margin-top:10px">${GW_RULES.slice(3).map(([k,lab])=>`<label class="dr-ctl"><input type="checkbox" data-k="${k}" ${st[k]?"checked":""}> <span>${lab}</span></label>`).join("")}</div></div>`;
@@ -5559,6 +7910,7 @@ function progress(el,[cert]){
    WHAT'S CHANGED (app changelog and watch list) and PRINTABLE HANDBOOK
    ============================================================ */
 const CHANGELOG=[
+ ["22 Dec 2026","Practice questions: removed answer patterns. Options were revised in 223 of the 335 questions so that the right answer no longer stands out by length, wording or list-style phrasing, and correct answers are now spread evenly across A to D in the PDF, EPUB and search results. The questions and explanations are unchanged. The choices in the gateway-log hands-on task are now shuffled too."],
  ["21 Dec 2026","Framework library: added AIUC-1, the private-sector certification standard for AI agents (Q4 2026 release), with its six domains, certification process, links to other frameworks and limits. The library now has 29 pages."],
  ["21 Dec 2026","Dashboard and README now open with a one-sentence statement of the problem the app solves, followed by six feature lines."],
  ["21 Dec 2026","Verification pass on the expanded modules. Corrected: AAISM's AI security tools item is supporting task 19 (review and implement AI security tools), with no separate task on using AI in security operations; AAIR items 20 and 23 are now cited as AAIR's 'other skills tested' with their exact wording; Canada now includes Bill C-36 (tabled 15 June 2026) and the June 2026 national AI strategy. All 22 MITRE ATLAS IDs in the modules, the OWASP 2026 LLM and Agentic IDs, and the EU AI Act articles, dates and fines were checked and are unchanged."],
