@@ -246,6 +246,10 @@ main.wide{max-width:none;padding:14px 18px 20px}
 a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.chip:focus-visible,.card.click:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--accent);color:#0b1220;padding:8px 12px;border-radius:8px}
 .skip:focus{left:8px}
+#labBody>*+*{margin-top:12px}
+#labBody input[type=number]{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+#labBody caption{padding:8px 10px}
+@media(max-width:700px){.lab-cl table,.lab-cl tbody,.lab-cl tr,.lab-cl td{display:block;width:auto;min-width:0}.lab-cl tr:first-child{display:none}.lab-cl tr{padding:8px 0;border-bottom:1px solid var(--line)}.lab-cl td{border:0;padding:3px 12px}.lab-cl td[data-l]:not([data-l=""])::before{content:attr(data-l) ": ";font-weight:600}.lab-cl select{width:100%;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -7820,14 +7824,17 @@ const GW_RULES=[
  ["budget","Monthly spending cap with alerts",v=>v===true,"On: limits the damage from runaway use or abuse."]
 ];
 const LB={};
+const labRef=x=>x.obj?`SecAI+ objective ${x.obj}`:x.ref;
+const labCerts=x=>x.certs||["SECAI","ISC2AI","AAISM"];
+const labIsOrder=L=>(L.kind||L.id)==="order";
 function labSave(id,pct){S.pbq=S.pbq||{};S.pbq[id]=Math.max(S.pbq[id]||0,pct);save();}
 function labs(el,[id]){
   S.pbq=S.pbq||{};
   const L=LABS.find(x=>x.id===id);
   if(!L){
     el.innerHTML=`<h1>Hands-on tasks</h1>
-    <p class="lead">Performance-based practice in the style of the CompTIA SecAI+ exam: read evidence, configure controls, match, order and classify. Each task is scored and explained. These are original tasks written against the CY0-001 objectives, not real exam items.</p>
-    <div class="grid g2">${LABS.map((x,i)=>`<a class="card click" href="#/labs/${x.id}" style="text-decoration:none;color:inherit"><div class="small muted">Task ${i+1} · SecAI+ objective ${x.obj} · about ${x.time}</div><h3 style="margin:4px 0 6px">${esc(x.title)}</h3><div>${tag("SECAI")} ${tag("ISC2AI")} ${tag("AAISM")}</div><p class="small" style="margin:8px 0 0">${S.pbq[x.id]!=null?`Best score: <b>${S.pbq[x.id]}%</b>`:"Not attempted yet"}</p></a>`).join("")}</div>
+    <p class="lead">${LABS.length} practical tasks: read evidence, configure controls, calculate, match, order and classify. Each one is scored and explained. The first five follow the style of the performance-based items on the CompTIA SecAI+ exam; the rest practise governance, risk, audit, law and agent security for the other credentials. All are original, not real exam items.</p>
+    <div class="grid g2">${LABS.map((x,i)=>`<a class="card click" href="#/labs/${x.id}" style="text-decoration:none;color:inherit"><div class="small muted">Task ${i+1} · ${labRef(x)} · about ${x.time}</div><h3 style="margin:4px 0 6px">${esc(x.title)}</h3><div>${labCerts(x).map(tag).join(" ")}</div><p class="small" style="margin:8px 0 0">${S.pbq[x.id]!=null?`Best score: <b>${S.pbq[x.id]}%</b>`:"Not attempted yet"}</p></a>`).join("")}</div>
     <div class="callout tip"><b class="h">Exam tip</b>Performance-based items usually come first on CompTIA exams and take longer. Many candidates flag them, answer the multiple-choice questions, then come back with the time that's left.</div>`;
     return;
   }
@@ -7842,11 +7849,19 @@ function labs(el,[id]){
     <div class="dr-ctls" style="margin-top:10px">${GW_RULES.slice(3).map(([k,lab])=>`<label class="dr-ctl"><input type="checkbox" data-k="${k}" ${st[k]?"checked":""}> <span>${lab}</span></label>`).join("")}</div></div>`;
   if(L.id==="match"){ if(!st.opts) st.opts=shuffle(L.pairs.map((_,i)=>i));
     body=`<div class="tbl"><table><tr><th>Attack evidence</th><th>Compensating control</th></tr>${L.pairs.map((p,i)=>`<tr><td>${esc(p[0])}</td><td><select data-i="${i}" style="width:100%" aria-label="Control for evidence ${i+1}"><option value="">Choose…</option>${st.opts.map(k=>`<option value="${k}" ${st[i]==k&&st[i]!==""?"selected":""}>${esc(L.pairs[k][1])}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`;}
-  if(L.id==="order"){ if(!st.seq){let s;do{s=shuffle(L.steps.map((_,i)=>i));}while(s.every((v,i)=>v===i));st.seq=s;}
+  if(labIsOrder(L)){ if(!st.seq){let s;do{s=shuffle(L.steps.map((_,i)=>i));}while(s.every((v,i)=>v===i));st.seq=s;}
     body=`<ol class="lab-order">${st.seq.map((k,pos)=>`<li><span>${esc(L.steps[k])}</span><span class="lab-mv"><button class="btn" data-up="${pos}" ${pos===0?"disabled":""} aria-label="Move up">↑</button><button class="btn" data-dn="${pos}" ${pos===st.seq.length-1?"disabled":""} aria-label="Move down">↓</button></span></li>`).join("")}</ol>`;}
   if(L.id==="data") body=`<div class="tbl"><table><tr><th>Field</th><th>Treatment</th></tr>${L.fields.map((f,i)=>`<tr><td><b>${f[0]}</b></td><td><select data-i="${i}" style="width:100%" aria-label="Treatment for ${f[0]}"><option value="">Choose…</option>${L.opts.map((o,k)=>`<option value="${k}" ${st[i]==k&&st[i]!==""?"selected":""}>${o}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`;
+  if(L.kind==="classify"){
+    if(!st.rows) st.rows=shuffle(L.rows.map((_,i)=>i));
+    if(!st.ch) st.ch=L.shuffleChoices?shuffle(L.choices.map((_,i)=>i)):L.choices.map((_,i)=>i);
+    body=`${L.pre||""}<div class="tbl lab-cl"><table><tr>${L.cols.map(c=>`<th>${c}</th>`).join("")}<th>${L.ask}</th></tr>${st.rows.map(i=>{const r=L.rows[i];return `<tr>${r.c.map((x,k)=>`<td data-l="${k?esc(L.cols[k]):""}">${k?esc(x):`<b>${esc(x)}</b>`}</td>`).join("")}<td><select data-i="${i}" aria-label="${esc(L.ask)}: ${esc(r.c[0])}"><option value="">Choose…</option>${st.ch.map(k=>`<option value="${k}" ${st[i]==k&&st[i]!==""?"selected":""}>${esc(L.choices[k])}</option>`).join("")}</select></td></tr>`;}).join("")}</table></div>`;
+  }
+  if(L.kind==="numbers") body=`${L.pre}<div class="card"><div class="grid g2">${L.fields.map(f=>`<label>${esc(f.label)}<br><input type="number" step="any" data-k="${f.k}" value="${st[f.k]??""}" style="width:100%"></label>`).join("")}</div></div>`;
+  if(L.kind==="checks"){ if(!st.rows) st.rows=shuffle(L.checks.map((_,i)=>i));
+    body=`<div class="card"><div class="dr-ctls">${st.rows.map(i=>`<label class="dr-ctl ${st["c"+i]?"on":""}"><input type="checkbox" data-k="c${i}" ${st["c"+i]?"checked":""}> <span>${esc(L.checks[i][0])}</span></label>`).join("")}</div></div>`; }
   el.innerHTML=`<p class="small"><a href="#/labs">← All hands-on tasks</a></p>
-  <h1>${esc(L.title)}</h1><div>${tag("SECAI")} <span class="small muted">SecAI+ objective ${L.obj} · Task ${idx+1} of ${LABS.length}${S.pbq[L.id]!=null?` · Your best: ${S.pbq[L.id]}%`:""}</span></div>
+  <h1>${esc(L.title)}</h1><div>${labCerts(L).map(tag).join(" ")} <span class="small muted">${labRef(L)} · Task ${idx+1} of ${LABS.length}${S.pbq[L.id]!=null?` · Your best: ${S.pbq[L.id]}%`:""}</span></div>
   <div class="callout"><b class="h">Scenario</b>${esc(L.intro)}</div>
   <div id="labBody">${body}</div>
   <div class="row" style="margin-top:12px"><button class="btn primary" id="labCheck">Check my answers</button><button class="btn" id="labReset">↺ Start over</button><a class="btn" href="#/labs/${next.id}">Next task →</a></div>
@@ -7861,14 +7876,135 @@ function labs(el,[id]){
     if(L.id==="logs") items=L.rows.map((r,i)=>({ok:st[i]!==undefined&&st[i]!==""&&+st[i]===r.a,label:r.c,ans:LAB_ATTACKS[r.a],why:r.why}));
     if(L.id==="gateway") items=GW_RULES.map(([k,lab,test,why])=>{const v=k==="rate"||k==="inTok"||k==="outTok"?(st[k]===""||st[k]==null?NaN:+st[k]):!!st[k];return {ok:test(v),label:lab,ans:"",why};});
     if(L.id==="match") items=L.pairs.map((p,i)=>({ok:st[i]!==undefined&&st[i]!==""&&+st[i]===i,label:p[0],ans:p[1],why:""}));
-    if(L.id==="order") items=st.seq.map((k,pos)=>({ok:k===pos,label:`Position ${pos+1}`,ans:L.steps[pos],why:""}));
+    if(labIsOrder(L)) items=st.seq.map((k,pos)=>({ok:k===pos,label:`Position ${pos+1}`,ans:L.steps[pos],why:""}));
     if(L.id==="data") items=L.fields.map((f,i)=>({ok:st[i]!==undefined&&st[i]!==""&&f[1].includes(+st[i]),label:f[0],ans:f[1].map(x=>L.opts[x]).join(" or "),why:f[2]}));
+    if(L.kind==="classify") items=st.rows.map(i=>{const r=L.rows[i];return {ok:st[i]!==undefined&&st[i]!==""&&+st[i]===r.a,label:r.c[0],ans:L.choices[r.a],why:r.why};});
+    if(L.kind==="numbers") items=L.fields.map(f=>{const v=st[f.k];return {ok:v!==undefined&&v!==""&&Math.abs(v-f.v)<=(f.tol??0.1)+1e-9,label:f.label,ans:String(f.v),why:f.why};});
+    if(L.kind==="checks") items=st.rows.map(i=>{const [t,on,why]=L.checks[i];return {ok:!!st["c"+i]===on,label:t,ans:on?"Allow":"Leave out",why};});
     const n=items.filter(x=>x.ok).length, pct=Math.round(100*n/items.length); labSave(L.id,pct);
     $("#labRes",el).innerHTML=`<div class="callout ${pct>=80?"good":pct>=50?"tip":"red"}"><b class="h">Score: ${n} of ${items.length} (${pct}%)</b>${pct>=80?"Well done.":"Review the explanations below, then try again."}</div>
-     <ul class="lab-fb">${items.map(x=>`<li class="${x.ok?"ok":"no"}"><b>${x.ok?"✓":"✗"} ${esc(x.label)}</b>${x.ans?`<div class="small">${L.id==="order"?"Belongs here: ":"Answer: "}${esc(x.ans)}</div>`:""}${x.why?`<div class="small muted">${esc(x.why)}</div>`:""}</li>`).join("")}</ul>`;
+     <ul class="lab-fb">${items.map(x=>`<li class="${x.ok?"ok":"no"}"><b>${x.ok?"✓":"✗"} ${esc(x.label)}</b>${x.ans?`<div class="small">${labIsOrder(L)?"Belongs here: ":"Answer: "}${esc(x.ans)}</div>`:""}${x.why?`<div class="small muted">${esc(x.why)}</div>`:""}</li>`).join("")}</ul>`;
     $("#labRes",el).scrollIntoView({block:"nearest"});
   };
 }
+/* ============================================================
+   HANDS-ON TASKS, part 2: governance, risk, audit, law and agent security.
+   kind: classify (table + one choice per row), numbers, checks, order.
+   Rows are shuffled on each attempt by labs() in 07h-labs.js.
+   ============================================================ */
+LABS.push(
+{id:"euai", kind:"classify", certs:["AIGP","CRAGE","TAISE"], ref:"EU AI Act classification", title:"Sort AI systems into EU AI Act tiers", time:"6 min",
+ intro:"Your company is building its AI inventory for the EU market. Choose the tier that drives the obligations for each system. Assume no exemption applies unless the description says so.",
+ cols:["System"], ask:"Which tier?",
+ choices:["Prohibited practice (Art. 5)","High risk (Annex III)","Transparency duties (Art. 50)","Minimal risk"],
+ rows:[
+  {c:["Call-centre software that infers staff emotions from their voices to rate engagement"],a:0,why:"Art. 5(1)(f) bans inferring emotions in the workplace, except for medical or safety reasons. Rating engagement is neither."},
+  {c:["A service that builds a face-recognition database by scraping photos from the web without targeting"],a:0,why:"Art. 5(1)(e) bans creating or expanding facial recognition databases through untargeted scraping."},
+  {c:["A tool that filters and ranks job applications for recruiters"],a:1,why:"Annex III point 4(a) covers recruitment and selection, including filtering applications and evaluating candidates."},
+  {c:["A model that scores consumers' creditworthiness for loan decisions"],a:1,why:"Annex III point 5(b) covers evaluating the creditworthiness of natural persons."},
+  {c:["A system that evaluates students' learning outcomes and sets their grades"],a:1,why:"Annex III point 3(b) covers systems used to evaluate learning outcomes in education."},
+  {c:["A model used only to detect financial fraud in card payments"],a:3,why:"This is the trap: Annex III point 5(b) expressly leaves out AI used to detect financial fraud. Data protection and sector rules still apply."},
+  {c:["A website chatbot that answers parcel-delivery questions"],a:2,why:"Art. 50(1): people must be informed that they are interacting with an AI system, unless that is obvious."},
+  {c:["A marketing tool that creates realistic video of a real person saying things they never said, with their consent"],a:2,why:"Art. 50(4): deployers must disclose that deepfake content was artificially generated or manipulated. Consent does not remove that duty."},
+  {c:["An email spam filter"],a:3,why:"No Art. 5, Annex III or Art. 50 trigger. Voluntary codes of conduct are encouraged (Art. 95)."}
+ ]},
+{id:"metrics", kind:"numbers", certs:["AIGP","AAIA","AAIR","SECAI","CRAGE"], ref:"Model performance and fairness", title:"Calculate model performance and fairness", time:"8 min",
+ intro:"Two models are up for review. Work out each figure. Give percentages to one decimal place.",
+ pre:`<div class="tbl"><table><caption style="text-align:left"><b>Fraud model</b>: 10,000 transactions, 200 of them fraudulent</caption><tr><th></th><th>Flagged as fraud</th><th>Not flagged</th></tr><tr><th>Actual fraud</th><td>160</td><td>40</td></tr><tr><th>Legitimate</th><td>240</td><td>9,560</td></tr></table></div><div class="tbl"><table><caption style="text-align:left"><b>Hiring screen</b></caption><tr><th></th><th>Applicants</th><th>Selected</th></tr><tr><th>Group A</th><td>200</td><td>90</td></tr><tr><th>Group B</th><td>150</td><td>45</td></tr></table></div>`,
+ fields:[
+  {k:"acc",label:"Fraud model: accuracy (%)",v:97.2,why:"(160 + 9,560) ÷ 10,000. It looks excellent, but a model that never flags fraud would score 98.0%, so accuracy misleads when fraud is rare."},
+  {k:"prec",label:"Fraud model: precision (%)",v:40,why:"160 ÷ (160 + 240). Six in ten alerts are false alarms, which drives analyst workload."},
+  {k:"rec",label:"Fraud model: recall (%)",v:80,why:"160 ÷ (160 + 40). One in five frauds is missed."},
+  {k:"fpr",label:"Fraud model: false positive rate (%)",v:2.4,why:"240 ÷ (240 + 9,560) = 2.449%. It looks small, but it still means 240 false alarms, because legitimate transactions are so common."},
+  {k:"ratio",label:"Hiring screen: Group B's selection rate as a share of Group A's (%)",v:66.7,why:"Group A: 90 ÷ 200 = 45%. Group B: 45 ÷ 150 = 30%. 30 ÷ 45 = 66.7%, below the four-fifths (80%) screen, so investigate possible adverse impact."},
+  {k:"need",label:"Hiring screen: fewest Group B selections needed to reach four-fifths",v:54,tol:0,why:"80% of 45% is 36%, and 36% of 150 is 54. This shows the size of the gap; it isn't a quota or a fix."}
+ ]},
+{id:"evidence", kind:"classify", certs:["AAIA","CRAGE","AAISM"], ref:"Audit evidence", title:"Grade the audit evidence", time:"6 min",
+ intro:"You're auditing one control: \"A trained reviewer checks each high-impact AI decision before it takes effect.\" Decide what each item tells you about that control.",
+ cols:["Evidence"], ask:"What does it show?",
+ choices:["Operating effectiveness","Design or implementation only","An unverified claim","Not relevant to this control"],
+ rows:[
+  {c:["Your re-performance of 40 randomly sampled decisions, each traced to a reviewer and a time before it took effect"],a:0,why:"Evidence you produced yourself, across a sample, showing that the control worked in practice."},
+  {c:["Review logs for the full year that you extracted directly and checked for completeness, matched to decision dates"],a:0,why:"Complete, system-generated records covering the period show the control operating over time."},
+  {c:["The approved procedure that describes the review step"],a:1,why:"A procedure shows what should happen, not what did."},
+  {c:["A walkthrough of one decision, where you see the workflow stop until a reviewer signs"],a:1,why:"One case confirms the control exists as designed. It can't show that it worked throughout the period."},
+  {c:["An email from the team lead: \"We always review these before release\""],a:2,why:"Inquiry alone is weak evidence. Corroborate it with records or re-performance."},
+  {c:["The vendor's brochure, which says the product is \"human-in-the-loop by design\""],a:2,why:"Marketing is not evidence about how your organization runs the control."},
+  {c:["A penetration test report on the web server"],a:3,why:"Useful for other controls, but it says nothing about human review."},
+  {c:["The model's accuracy on its validation data set"],a:3,why:"Model quality is a separate question from whether people reviewed the decisions."}
+ ]},
+{id:"appetite", kind:"classify", certs:["AAIR","AAIG","CRAGE","AAISM"], ref:"Risk response", title:"Apply risk appetite to an AI risk register", time:"7 min",
+ intro:"Decide the next step for each risk, using the policy below. Scores are likelihood × impact, each from 1 to 5.",
+ pre:`<div class="card"><b>Risk policy</b><ol style="margin:6px 0 0"><li>Use the residual score, unless the controls have not been tested. Then use the inherent score.</li><li>1–6: the business owner accepts and monitors. 7–14: treat further. 15–19: escalate to the risk committee. 20–25: stop.</li><li>If the law prohibits the use, stop, whatever the score.</li></ol></div>`,
+ cols:["Risk","Inherent","Residual","Controls tested?"], ask:"Next step",
+ choices:["Accept and monitor","Treat further","Escalate to the risk committee","Stop"],
+ rows:[
+  {c:["Chatbot gives wrong opening hours","3 × 2","2 × 2","Yes"],a:0,why:"Residual 4 is within appetite."},
+  {c:["Internal document search misses relevant files","3 × 2","3 × 1","Yes"],a:0,why:"Residual 3 is within appetite."},
+  {c:["Support bot reveals another customer's order","4 × 5","2 × 5","Yes"],a:1,why:"Residual 10 falls in the 7–14 band. Look at the impact as well: permission checks at retrieval would lower it further."},
+  {c:["Vendor changes its model without notice","4 × 3","3 × 3","Yes"],a:1,why:"Residual 9 needs further treatment, such as a notice clause and regression tests."},
+  {c:["Credit model drifts without anyone noticing","4 × 4","2 × 3","No"],a:2,why:"The controls are untested, so the inherent score of 16 applies, not the residual 6. Escalate."},
+  {c:["Résumé screener disadvantages older applicants","4 × 5","3 × 5","Yes"],a:2,why:"Residual 15 is in the escalation band."},
+  {c:["Agent can issue refunds with no limit","5 × 4","5 × 4","Yes"],a:3,why:"Residual 20 means stop. The equal scores show that the current controls don't reduce the risk."},
+  {c:["Emotion recognition used to monitor staff in EU offices","2 × 3","1 × 3","Yes"],a:3,why:"The score is low, but EU AI Act Art. 5(1)(f) prohibits this use at work unless it is for medical or safety reasons. The legal rule overrides the score."}
+ ]},
+{id:"agency", kind:"checks", certs:["AAISM","ISC2AI","SECAI","TAISE"], ref:"Least agency (OWASP Agentic ASI02, ASI03)", title:"Set an agent's permissions", time:"5 min",
+ intro:"A support agent will read the shared support mailbox, look up order status, open tickets and draft replies. A person sends every reply. Tick only what the agent should have.",
+ checks:[
+  ["Read the shared support mailbox",true,"Needed for the task."],
+  ["Read every employee's mailbox",false,"Far beyond the task. It would widen the damage from any hijack."],
+  ["Create draft replies",true,"The core of the task."],
+  ["Send email without approval",false,"A person sends every reply. Autonomous sending would give an injected email a way to leak data."],
+  ["Look up an order's status (read-only)",true,"Needed, and read-only is enough."],
+  ["Change or cancel orders",false,"Not part of the task."],
+  ["Open support tickets",true,"Needed for the task."],
+  ["Fetch any web address found in an email",false,"Links in untrusted email are a route for injection and data theft."],
+  ["Its own identity with short-lived credentials",true,"Makes its actions traceable and its access easy to revoke (ASI03)."],
+  ["The support manager's login",false,"Shared or inherited human credentials give excess privilege and hide who acted (ASI03)."],
+  ["A log of each tool call",true,"Needed to detect misuse and investigate incidents."],
+  ["An off switch with a named owner",true,"Someone must be able to stop the agent quickly."]
+ ]},
+{id:"intake", kind:"classify", certs:["ISC2AI","SECAI","AAISM","AAIR"], ref:"AI supply chain", title:"Review third-party AI components", time:"6 min",
+ intro:"Teams want to use these components in a commercial product. Apply the intake policy to each one.",
+ pre:`<div class="card"><b>Intake policy</b><ul style="margin:6px 0 0"><li><b>Block</b> if the publisher is unverified, the hash or signature check fails, the file format can run code when loaded, or the licence rules out commercial use.</li><li><b>Approve with conditions</b> if nothing above applies but documentation is missing.</li><li><b>Approve</b> if every check passes.</li></ul></div>`,
+ cols:["Component","Publisher","Format","Hash or signature","Licence","Documentation"], ask:"Decision",
+ choices:["Approve","Approve with conditions","Block"],
+ rows:[
+  {c:["Text classifier","Verified","Safetensors","Matches","Apache 2.0","Complete model card"],a:0,why:"Every check passes. Record it in the AI-BOM."},
+  {c:["Product review data set","Verified","CSV","Matches","CC BY 4.0","Complete datasheet"],a:0,why:"CC BY 4.0 allows commercial use with attribution, and the other checks pass."},
+  {c:["Embedding model","Verified","Safetensors","Matches","MIT","No training-data information"],a:1,why:"Safe to load and licensed, but the documentation gap needs an owner, a deadline and extra testing."},
+  {c:["MCP server for the ticketing system","Verified","Signed container","Valid","Apache 2.0","Tool permissions not listed"],a:1,why:"Integrity is fine. Get the list of tool permissions before connecting it to an agent."},
+  {c:["Image model","Verified","Pickle","Matches","Apache 2.0","Complete model card"],a:2,why:"Pickle can run code when loaded. A matching hash proves the file is unchanged, not that it is safe. Ask for a safetensors version."},
+  {c:["Language model","Verified","Safetensors","Does not match","MIT","Complete model card"],a:2,why:"A failed hash check means the file isn't the one the publisher released: corrupted, outdated or tampered with."},
+  {c:["Speech model","Verified","Safetensors","Matches","CC BY-NC 4.0","Complete model card"],a:2,why:"NC means non-commercial, so it can't go into a commercial product."},
+  {c:["Popular chat model re-upload","Unverified","Safetensors","No hash published","Apache 2.0","Copied from the original"],a:2,why:"Unverified publisher and no way to check integrity. Get it from the original publisher."}
+ ]},
+{id:"roles", kind:"classify", shuffleChoices:true, certs:["AAIG","CRAGE","AIGP","AAIR"], ref:"Decision rights and accountability", title:"Assign AI governance roles", time:"5 min",
+ intro:"An insurer is setting up governance for its AI claims-triage system. Match each responsibility to the role that should hold it. Each role is used once.",
+ cols:["Responsibility"], ask:"Role",
+ choices:["Board","AI governance committee","Business owner of claims","Development team","Independent validation","Internal audit","Data protection officer"],
+ rows:[
+  {c:["Approves the organization's AI risk appetite"],a:0,why:"Appetite is set at the top, usually on management's recommendation."},
+  {c:["Reviews high-risk use cases across business units and settles disagreements about them"],a:1,why:"A cross-functional body applies the policy consistently across units."},
+  {c:["Answers for the system's outcomes and accepts its residual risk within appetite"],a:2,why:"Accountability sits with the owner of the business process, not with the people who build or secure the system."},
+  {c:["Documents the training data and fixes defects found in testing"],a:3,why:"Builders are responsible for the quality and documentation of what they build."},
+  {c:["Challenges the model's design and results before release, without having built it"],a:4,why:"Effective challenge comes from people who didn't develop the model."},
+  {c:["Gives the board assurance that AI governance is working, without running any of it"],a:5,why:"The third line stays independent by not designing or operating controls."},
+  {c:["Advises on the DPIA and monitors compliance with the GDPR"],a:6,why:"GDPR Art. 39 gives the data protection officer these tasks. The controller stays responsible for the DPIA itself (Art. 35)."}
+ ]},
+{id:"gates", kind:"order", certs:["AIGP","TAISE","CRAGE","AAIA"], ref:"AI life-cycle governance", title:"Put the life-cycle gates in order", time:"4 min",
+ intro:"A new high-impact AI system is going through your governance process. Put the gates in the order they should happen.",
+ steps:[
+  "Intake: register the use case in the AI inventory and name a business owner",
+  "Classification: set the risk tier and legal category, and decide whether to go ahead",
+  "Impact assessment: identify who could be harmed, and set acceptance criteria",
+  "Build: prepare the data and develop the model against those criteria",
+  "Validation: independent testing and red teaming of the finished build",
+  "Release: the owner approves go-live on the validation results, with rollback ready",
+  "Operation: monitor drift, incidents and complaints, and reassess after major changes",
+  "Retirement: revoke access, and keep or delete records under the retention policy"
+ ]}
+);
 /* ============================================================
    WEAK AREAS: combines quiz, mock, drill and hands-on results by exam domain
    ============================================================ */
@@ -7899,7 +8035,7 @@ function progress(el,[cert]){
     ${untried.length?`<p class="small"><b>Not enough answers yet:</b> ${untried.map(x=>`<a href="#" data-prac="${x.t}">${esc(TOPIC_NAMES[x.t]||x.t)}</a>`).join(" · ")}</p>`:""}</div>
    <div class="card"><h3 style="margin-top:0">Hands-on practice</h3><ul class="small">
      ${dr.length?`<li>Scenario drills for ${esc(C.name)}: ${drDone.length}/${dr.length} attempted${drAvg!=null?`, average best ${drAvg}%`:""}. <a href="#/drills">Open drills</a></li>`:""}
-     <li>Hands-on tasks${k==="SECAI"?" (closest to SecAI+ performance-based items)":""}: ${labDone.length}/${LABS.length} attempted${labDone.length?`, average best ${Math.round(labDone.reduce((a,x)=>a+S.pbq[x.id],0)/labDone.length)}%`:""}. <a href="#/labs">Open tasks</a></li>
+     <li>Hands-on tasks${k==="SECAI"?" (the first five are closest to SecAI+ performance-based items)":""}: ${labDone.length}/${LABS.length} attempted${labDone.length?`, average best ${Math.round(labDone.reduce((a,x)=>a+S.pbq[x.id],0)/labDone.length)}%`:""}. <a href="#/labs">Open tasks</a></li>
      <li>Flashcards due today: ${srsDue().length}. <a href="#/flash">Review them</a></li>
      <li><a href="#/study/${k}">Six-week plan and cheat sheet for ${esc(C.name)}</a></li></ul>
      ${PREREQ[k]&&PREREQ[k].gate?`<p class="small" style="color:var(--bad)">⚠ ${esc(PREREQ[k].short)}.</p>`:""}</div>
@@ -7910,6 +8046,7 @@ function progress(el,[cert]){
    WHAT'S CHANGED (app changelog and watch list) and PRINTABLE HANDBOOK
    ============================================================ */
 const CHANGELOG=[
+ ["22 Dec 2026","Hands-on tasks: 8 new ones, for 13 in total. They cover EU AI Act tiers, model performance and fairness calculations, audit evidence, risk appetite decisions, agent permissions, third-party component intake, governance roles and life-cycle gates, so there is now practical work for all nine credentials."],
  ["22 Dec 2026","Practice questions: removed answer patterns. Options were revised in 223 of the 335 questions so that the right answer no longer stands out by length, wording or list-style phrasing, and correct answers are now spread evenly across A to D in the PDF, EPUB and search results. The questions and explanations are unchanged. The choices in the gateway-log hands-on task are now shuffled too."],
  ["21 Dec 2026","Framework library: added AIUC-1, the private-sector certification standard for AI agents (Q4 2026 release), with its six domains, certification process, links to other frameworks and limits. The library now has 29 pages."],
  ["21 Dec 2026","Dashboard and README now open with a one-sentence statement of the problem the app solves, followed by six feature lines."],

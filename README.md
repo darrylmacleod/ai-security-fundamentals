@@ -77,7 +77,7 @@ The sidebar groups everything into four sections: **Learn** (learning modules an
 | **Flashcards** | 165 glossary terms with spaced repetition (1, 3, 7, 14 and 30-day intervals) |
 | **Practice quiz & mock exams** | 335 scenario questions in practice or exam mode, plus timed mock exams for each credential, weighted by domain, with a score for each domain |
 | **Scenario drills** | 12 drills on prompt injection, tool abuse, poisoning, model extraction and denial of wallet. Find where the attack enters and where harm happens in a simulated trace, pick up to three controls, then replay the attack. The debrief scores you out of 5 and maps the drill to OWASP and MITRE ATLAS |
-| **Hands-on tasks** | 5 performance-based tasks in the style of CompTIA SecAI+: read AI gateway logs, configure a gateway policy, match attacks to controls, order an incident response, and protect a training data set |
+| **Hands-on tasks** | 13 scored tasks. Five follow the style of CompTIA SecAI+ performance-based items: read AI gateway logs, configure a gateway, match attacks to controls, order an incident response, and protect a training data set. Eight more cover EU AI Act tiers, model performance and fairness calculations, audit evidence, risk appetite, agent permissions, third-party component intake, governance roles and life-cycle gates |
 | **Weak areas** | Your quiz and mock results grouped by the exam domains of any credential, with links to the module, targeted questions and drills |
 | **Study plans & cheat sheets** | For each credential: an eligibility check, what to study for each domain, a six-week plan and a printable one-page cheat sheet |
 | **Glossary** | The 165 terms, searchable and filterable by credential |
@@ -144,7 +144,7 @@ The app is built from source parts in `src/`. Edit those, then rebuild:
 cd src
 cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-data.js 02-certs-modules.js 02b-newcerts.js 02c-secai.js 02d-taise.js 02e-crage.js 02f-deep0.js 02f-deep1.js 02f-deep2.js 02f-deep3.js 02f-deep4.js \
     04-glossary.js 04b-glossary2.js 05-quiz.js 05b-quiz2.js 05c-quizfix.js 05d-quiz3.js 05e-quiz4.js 05f-quiz5.js 05g-quiz6.js 05h-quizbalance.js \
-    07-features.js 07b-newcerts.js 07c-atlas.js 07d-aigov.js 07e-drills.js 07f-secai.js 07g-prereq.js 07h-labs.js 07i-progress.js 07j-changes.js 07k-taise.js 07l-crage.js 07m-search.js 06-app.js \
+    07-features.js 07b-newcerts.js 07c-atlas.js 07d-aigov.js 07e-drills.js 07f-secai.js 07g-prereq.js 07h-labs.js 07n-labs2.js 07i-progress.js 07j-changes.js 07k-taise.js 07l-crage.js 07m-search.js 06-app.js \
     > ../ai-security-fundamentals.html
 ```
 
@@ -168,7 +168,7 @@ cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-
 | `07d-aigov.js` | The AIGov data flow builder, embedded unmodified and run in its own frame |
 | `07e-drills.js` | Scenario drills: control catalog, the 12 drills and the drill player |
 | `07g-prereq.js` | Exam prerequisites for each credential |
-| `07h-labs.js` | Hands-on tasks (SecAI+-style performance-based practice) |
+| `07h-labs.js`, `07n-labs2.js` | Hands-on tasks: the first five and the task engine, then the eight added later |
 | `07i-progress.js` | Weak-areas dashboard |
 | `07j-changes.js` | What's changed page (changelog and watch list) and the printable handbook |
 | `07m-search.js` | App-wide search |
