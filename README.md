@@ -7,7 +7,7 @@
 - **Learn it once:** 16 study modules with plain explanations, worked examples, exam traps and self-checks.
 - **Practise like the exam:** 335 scenario questions, flashcards, 12 hands-on attack drills and timed mock exams weighted to each exam's domains.
 - **Target your credential:** all nine credentials below, mapped domain by domain, with prerequisites shown up front and your weak areas tracked.
-- **Look things up fast:** the full MITRE ATLAS matrix, both OWASP Top 10s, 30 law and framework pages, real case studies and a glossary, all searchable.
+- **Look things up fast:** the full MITRE ATLAS matrix, both OWASP Top 10s, 31 law and framework pages, real case studies and a glossary, all searchable.
 - **Trust what you read:** facts checked against primary sources and dated, with a log of every change.
 - **Free and private:** one HTML file that works offline, with no sign-up; your progress stays in your browser. PDF and EPUB editions are included.
 
@@ -25,9 +25,9 @@ The credentials it covers:
 | Cloud Security Alliance with Northeastern University | **TAISE**: Trusted AI Safety Expert certificate | Live since 22 October 2025 |
 | EC-Council | **C\|RAGE**: Certified Responsible AI Governance & Ethics (exam 612-51) | Launched 10 February 2026; ANAB-accredited under ISO/IEC 17024 |
 
-It also covers the **OWASP Top 10 for Agentic Applications (2026)**, the **OWASP Top 10 for LLM Applications** (2025 and 2026 editions), the full **MITRE ATLAS** knowledge base and 30 laws, standards and frameworks.
+It also covers the **OWASP Top 10 for Agentic Applications (2026)**, the **OWASP Top 10 for LLM Applications** (2025 and 2026 editions), the full **MITRE ATLAS** knowledge base and 31 laws, standards and frameworks.
 
-Exam facts, laws and framework details were checked against primary sources on 19 and 20 December 2026; the study modules were expanded on 21 and 23 December 2026, and framework pages updated since then show their own date. Each framework page and case study links to its source.
+Exam facts, laws and framework details were checked against primary sources on 19 and 20 December 2026; the study modules were expanded on 21, 23 and 25 December 2026, and framework pages updated since then show their own date. Each framework page and case study links to its source.
 
 > This is an independent study aid. ISACA, IAPP, ISC2, CompTIA, the Cloud Security Alliance, EC-Council, OWASP and MITRE have not endorsed it and it has no affiliation with them. All quiz questions are original practice items, not real exam questions. The tools are learning aids, not legal advice.
 
@@ -40,7 +40,7 @@ Exam facts, laws and framework details were checked against primary sources on 1
 
 > **Opening it from GitHub?** GitHub shows HTML files as source code instead of running them. Download the file first, or open the GitHub Pages link if the repository provides one.
 
-**Prefer to read or print?** `ai-security-fundamentals.pdf` (264 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the reference and study content: credentials, modules with their self-checks, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards, search and the interactive tools work only in the app.
+**Prefer to read or print?** `ai-security-fundamentals.pdf` (275 pages, with bookmarks) and `ai-security-fundamentals.epub` (for Apple Books, Kobo and other e-readers) hold the reference and study content: credentials, modules with their self-checks, OWASP lists, frameworks, MITRE ATLAS in summary, case studies, drills, all 335 practice questions with an answer key, and the glossary. Mock exams, flashcards, search and the interactive tools work only in the app.
 
 ---
 
@@ -62,13 +62,13 @@ The sidebar groups everything into four sections: **Learn** (learning modules an
 | Area | Contents |
 |---|---|
 | **Dashboard** | The problem this app solves, your progress, a Start here path, and all nine exam outlines with weights, exam facts and prerequisites. Open a card's domains, and "Study" links go to the modules that teach it |
-| **Learning modules** | 16 study modules from AI foundations to deployment, about 21,400 words in all. Each has an overview, study notes, a worked example, exam traps, a self-check with answers, an exam lens for each credential and a topic quiz |
+| **Learning modules** | 16 study modules from AI foundations to deployment, about 23,000 words in all. Each has an overview, study notes, a worked example, exam traps, a self-check with answers, an exam lens for each credential and a topic quiz |
 | **Search** | Searches everything: credentials, module sections, frameworks, OWASP, every ATLAS ID, case studies, drills, glossary terms and practice questions (questions show their answer in the results). Press `/` or `Ctrl`/`⌘`+`K`. Switched off during mock exams and exam-mode quizzes |
 | **OWASP Agentic Top 10** | ASI01–ASI10 with scenarios, mitigations, LLM Top 10 mapping and a least-agency control checklist |
 | **OWASP LLM Top 10** | 2026 edition side by side with 2025 |
 | **Threats & controls** | Attack classes (NIST AI 100-2, 2025 edition) with the matching controls |
-| **MITRE ATLAS matrix** | The full ATLAS knowledge base (release 2026.11): 16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations and 85 case studies. Search and filter by platform and maturity, then click through to descriptions, how each mitigation applies, and step-by-step attack procedures. ATLAS IDs anywhere in the app link into it |
-| **Framework library** | 30 source-linked pages covering laws, risk frameworks, ISO standards and security frameworks. Each page has its issuer, status, structure, how the exams use it and the date it was checked |
+| **MITRE ATLAS matrix** | The full ATLAS knowledge base (release 2026.12): 17 tactics, 141 techniques, 99 sub-techniques, 44 mitigations and 85 case studies. Search and filter by platform and maturity, then click through to descriptions, how each mitigation applies, and step-by-step attack procedures. ATLAS IDs anywhere in the app link into it |
+| **Framework library** | 31 source-linked pages covering laws, risk frameworks, ISO standards and security frameworks. Each page has its issuer, status, structure, how the exams use it and the date it was checked |
 | **Cert crosswalk** | Where each theme appears in all nine credentials, plus a NIST AI RMF / ISO 42001 / EU AI Act mapping |
 | **Case studies** | 10 verified real-world incidents, each mapped to OWASP, ATLAS and framework items |
 | **Architecture diagrams** | An LLM app that retrieves documents and calls tools, and a multi-agent system. Both mark trust boundaries and number each threat point |
@@ -143,7 +143,7 @@ The app is built from source parts in `src/`. Edit those, then rebuild:
 
 ```bash
 cd src
-cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-data.js 02-certs-modules.js 02b-newcerts.js 02c-secai.js 02d-taise.js 02e-crage.js 02f-deep0.js 02f-deep1.js 02f-deep2.js 02f-deep3.js 02f-deep4.js 02g-deep5.js \
+cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-data.js 02-certs-modules.js 02b-newcerts.js 02c-secai.js 02d-taise.js 02e-crage.js 02f-deep0.js 02f-deep1.js 02f-deep2.js 02f-deep3.js 02f-deep4.js 02g-deep5.js 02h-deep6.js \
     04-glossary.js 04b-glossary2.js 05-quiz.js 05b-quiz2.js 05c-quizfix.js 05d-quiz3.js 05e-quiz4.js 05f-quiz5.js 05g-quiz6.js 05h-quizbalance.js \
     07-features.js 07b-newcerts.js 07c-atlas.js 07d-aigov.js 07e-drills.js 07f-secai.js 07g-prereq.js 07h-labs.js 07n-labs2.js 07i-progress.js 07j-changes.js 07k-taise.js 07l-crage.js 07m-search.js 06a-icons.js 06-app.js \
     > ../ai-security-fundamentals.html
@@ -159,7 +159,7 @@ cat 01-head.html 03-reference.js 03b-frameworks.js 03c-frameworks2.js 03d-atlas-
 | `02b-newcerts.js` | AAIG and ISC2 AI Security outlines, module lenses and crosswalk columns |
 | `02c-secai.js`, `02d-taise.js`, `02e-crage.js` | SecAI+, TAISE and C\|RAGE outlines, module lenses and crosswalk columns |
 | `02f-deep0.js` to `02f-deep4.js` | The modules' study notes, worked examples, exam traps and self-checks. `02f-deep0.js` holds the helpers and must come first |
-| `02g-deep5.js` | Further study notes for the eight shortest modules, inserted before "What examiners look for" |
+| `02g-deep5.js`, `02h-deep6.js` | Further study notes for the shorter modules, inserted before "What examiners look for" |
 | `04-glossary.js`, `04b-glossary2.js` | Glossary and flashcard terms |
 | `05-quiz.js`, `05b-quiz2.js`, `05d-quiz3.js`, `05e-quiz4.js`, `05f-quiz5.js`, `05g-quiz6.js` | Question bank (`{q, o[4], a, e, c[], t}`) |
 | `05c-quizfix.js` | Revised options that keep the correct answer from standing out by length |
